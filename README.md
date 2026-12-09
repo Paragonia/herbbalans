@@ -23,8 +23,10 @@ Make sure Hugo is [installed](https://gohugo.io/installation/)
 ```
 brew install hugo
 brew install sass/sass/sass
-brew install node
+nvm install   # Node.js 24, from .nvmrc (install nvm first: https://github.com/nvm-sh/nvm)
 npm install
 ```
+
+The site uses Node.js 24, both locally and in GitHub Actions. Run `nvm use` in this folder to switch to it.
 
 Homebrew moet installeren

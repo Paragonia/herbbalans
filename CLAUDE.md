@@ -18,6 +18,8 @@ in an agent's private memory.
 
 - Hugo 0.172.0 in CI. Sass is compiled with **Dart Sass** (`css.Sass` with `transpiler: dartsass`); newer
   Hugo no longer includes LibSass. Locally you need `brew install sass/sass/sass`.
+- Node.js 24 everywhere: `.nvmrc` for nvm locally, `engines` in `package.json`, and `actions/setup-node` in CI.
+  Keep the GitHub actions on versions that run on Node 24.
 - Bootstrap comes from npm and is mounted in `hugo.toml` (`node_modules/bootstrap/scss` → `assets/sass/bootstrap`).
   Its deprecation warnings are silenced in `themes/herbbalans/layouts/partials/head/css.html`.
 
