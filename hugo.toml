@@ -15,7 +15,7 @@ disableKinds = ["taxonomy", "term", "rss"]
 # Main menu: the site's main areas. Massage and Blog get weights 20 and 30 once those pages exist.
 [[menus.main]]
   name = "Leefstijlcoaching"
-  url = "/"
+  url = "/leefstijl/"
   weight = 10
 [[menus.main]]
   name = "Over mij"

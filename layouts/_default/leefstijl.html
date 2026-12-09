@@ -1,0 +1,22 @@
+{{ define "main" }}
+
+{{ partial "header/sticky-nav.html" . }}
+
+<article>
+<div class="bg-hero">
+    <div class="overlay-hero">
+        <header>{{ partial "header/navbar.html" . }}</header>
+        {{ partial "index/hero.html" . }}
+    </div>
+</div>
+
+{{ partial "index/about.html" . }}
+{{ partial "index/quote.html" . }}
+{{ partial "index/proces.html" . }}
+{{ partial "index/klachten.html" . }}
+{{ partial "index/tarieven.html" . }}
+{{ partial "index/ervaringen.html" . }}
+{{ partial "index/faq.html" . }}
+</article>
+
+{{ end }}

@@ -70,8 +70,11 @@ in an agent's private memory.
 
 ## Structure and accessibility
 
-- The site is a single page. The `faq`, `klachten` and `proces` pages are only content for the home page: a
-  `cascade` in `hugo.toml` stops Hugo from publishing them as separate pages, and taxonomies and RSS are disabled.
+- Main areas are pages: lifestyle coaching at `/leefstijl/` (`content/leefstijl.md`, with its sections' texts in the front
+  matter and `layouts/_default/leefstijl.html`) and `/over-mij/`. Contact details stay in the home page's front matter.
+- The `faq`, `klachten` and `proces` pages are only content for the lifestyle coaching page: a `cascade` in `hugo.toml`
+  stops Hugo from publishing them as separate pages, and taxonomies and RSS are disabled. Select such pages with an
+  exact match (`where .Site.RegularPages "Section" "klachten"`), never with `"in"`: that also matches top-level pages.
 - The menu has two levels, both in `hugo.toml`. The main menu (`[[menus.main]]`, `partials/header/menu-links.html`)
   lists the main areas and marks the current page; only link pages that exist. A page with sections names its
   section menu with `sectionMenu` in its front matter (for example `[[menus.leefstijlcoaching]]`, with `#id` links in
@@ -87,7 +90,7 @@ in an agent's private memory.
 - Pages other than the home page use `partials/page-banner.html` (the template's inner page banner: header, title and
   breadcrumb) and put their content in `.page-content`, a readable text column. `layouts/404.html` uses the same layout;
   GitHub Pages shows it for every unknown address, so all its links and assets must use root-relative URLs.
-- The home page is one `<article>` with a `<section>` per block, section titles as `<h2>` and item titles as
+- The lifestyle coaching page is one `<article>` with a `<section>` per block, section titles as `<h2>` and item titles as
   `<h3>`, so Safari Reader, search engines and screen readers see the whole page. Headings that replace the
   template's `div`/`span` titles use `.heading-plain` to keep the original layout.
 - Keep the page free of axe-core violations. Small green text uses `--color-main-dark` (the template green fails contrast on cream),
@@ -97,7 +100,7 @@ in an agent's private memory.
 
 ## Content
 
-- **Klachten** (`content/klachten/`): `title` and `summary` show in the block on the home page, ordered by `weight`;
+- **Klachten** (`content/klachten/`): `title` and `summary` show in the block on the lifestyle coaching page, ordered by `weight`;
   only the first 6 are shown, each with a fixed icon. Body text below the front matter makes the block
   clickable: it unfolds into a panel below its row without changing the size of other blocks.
 - Writing tone: personal and warm, addressing the reader as "je", while showing factual knowledge.
