@@ -692,3 +692,32 @@ article [id],
         font-size: 20px;
     }
 }
+
+// Footer: compact but with room to breathe. The template stacked two paddings and gave every line a full paragraph margin.
+.site-footer {
+    .width-base {
+        padding-top: 56px;
+        padding-bottom: 48px;
+    }
+
+    .footer-padding {
+        padding: 0;
+    }
+
+    .footer-logo {
+        width: 160px;
+        height: 80px;
+        object-position: left center;
+    }
+
+    p {
+        margin-bottom: .5rem;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .site-footer .width-base {
+        padding-top: 40px;
+        padding-bottom: 32px;
+    }
+}

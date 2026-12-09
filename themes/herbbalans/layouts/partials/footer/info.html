@@ -1,7 +1,7 @@
 <!-- Footer Start -->
 {{ $contact := site.Home.Params.contact }}
 {{ $links := partial "contact-links.html" . }}
-<div class="bg-darker w-100" id="contact">
+<div class="bg-darker w-100 site-footer" id="contact">
     <div class="width-base">
         <div class="container px-0 footer-padding">
             <div class="row row-cols-1 row-cols-lg-2 g-3">
@@ -31,9 +31,9 @@
                     </div>
                 </div>
             </div>
-            <div class="row mt-5">
+            <div class="row mt-4 pt-lg-2">
                 <div class="col-12 col-lg-4">
-                    <h3 class="text-subtitle c-white mb-4">{{ $contact.openingtime.title }}</h3>
+                    <h3 class="text-subtitle c-white mb-3">{{ $contact.openingtime.title }}</h3>
                     {{ with $contact.openingtime.items }}
                         {{ range . }}
                             <div class="mb-2">
@@ -46,7 +46,7 @@
                 <div class="col-12 col-lg-1"></div>
                 <div class="col-12 col-lg-3">
                     <div>
-                        <h3 class="text-subtitle c-white mb-3 mb-lg-4 mt-5 mt-lg-0">
+                        <h3 class="text-subtitle c-white mb-3 mt-4 mt-lg-0">
                             {{ $contact.address.title }}
                         </h3>
                         <div>
@@ -62,7 +62,7 @@
                 </div>
                 <div class="col-12 col-lg-3">
                     <div>
-                        <h3 class="text-subtitle c-white mb-3 mb-lg-4 mt-5 mt-lg-0">{{ $contact.title }}</h3>
+                        <h3 class="text-subtitle c-white mb-3 mt-4 mt-lg-0">{{ $contact.title }}</h3>
                         <div>
                             <p class="text-silver"><a href="{{ $links.mail }}"><i class="fa-regular fa-envelope me-2 fs-16" aria-hidden="true"></i>{{ $contact.email }}</a></p>
                             <p class="text-silver"><a href="{{ $links.tel }}"><i class="fa-solid fa-phone me-2 fs-16" aria-hidden="true"></i>{{ $contact.phone }}</a></p>
