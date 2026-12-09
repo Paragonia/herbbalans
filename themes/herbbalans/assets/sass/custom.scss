@@ -116,16 +116,29 @@
 
 .klacht-expandable {
     cursor: pointer;
-    border-radius: var(--klacht-radius) var(--klacht-radius) 0 0;
-    transition: background-color .4s var(--klacht-ease), border-color .4s var(--klacht-ease);
+    isolation: isolate;
+    transition: border-color .4s var(--klacht-ease);
 
-    &:hover {
+    // The tint lives on its own layer, so its rounded corners don't bend the divider lines
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border-radius: var(--klacht-radius) var(--klacht-radius) 0 0;
+        transition: background-color .4s var(--klacht-ease);
+    }
+
+    &:hover::before {
         background-color: rgba(var(--warm-shade), .3);
     }
 
     &.is-open {
-        background-color: var(--klacht-tint);
         border-bottom-color: transparent !important;
+
+        &::before {
+            background-color: var(--klacht-tint);
+        }
     }
 
     &:has(.klacht-toggle:focus-visible) {
