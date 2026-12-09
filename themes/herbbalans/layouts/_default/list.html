@@ -1,8 +1,16 @@
 {{ define "main" }}
-  <h1>{{ .Title }}</h1>
-  {{ .Content }}
-  {{ range .Pages }}
-    <h2><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h2>
-    {{ .Summary }}
-  {{ end }}
+{{ partial "page-banner.html" (dict "page" .) }}
+<article class="bg-subtle w-100">
+    <div class="width-base">
+        <div class="container page-content">
+            {{ .Content }}
+            {{ range .Pages }}
+                <section class="mt-5">
+                    <h2><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h2>
+                    <p>{{ .Summary }}</p>
+                </section>
+            {{ end }}
+        </div>
+    </div>
+</article>
 {{ end }}

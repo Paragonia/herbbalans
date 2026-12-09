@@ -1,0 +1,23 @@
+{{- /*
+The banner at the top of every page except the home page: the header with menu, the page title and a
+breadcrumb trail back to the home page, in the template's inner page style.
+
+@context {page} page The current page.
+@context {string} title The title to show; defaults to the page title.
+*/ -}}
+{{- $title := .title | default .page.Title }}
+{{ partial "header/sticky-nav.html" .page }}
+<div class="bg-hero page-banner">
+    <div class="overlay-hero">
+        <header>{{ partial "header/navbar.html" .page }}</header>
+        <div class="container-lg text-center c-white page-banner-title">
+            <h1 class="philosopher banner-title">{{ $title }}</h1>
+            <nav aria-label="Kruimelpad">
+                <ol class="breadcrumb-trail philosopher fs-14">
+                    <li><a href="{{ "/" | relURL }}">HOME</a></li>
+                    <li aria-current="page">{{ upper $title }}</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+</div>

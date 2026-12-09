@@ -485,3 +485,90 @@ article [id],
 #contact {
     scroll-margin-top: var(--sticky-nav-height);
 }
+
+// Pages other than the home page: a banner in the template's inner page style, with a smaller logo
+.page-banner {
+    .overlay-hero {
+        background: rgba(var(--warm-shade), .55);
+        padding-bottom: 72px;
+    }
+
+    .header-logo {
+        width: 240px;
+        height: 110px;
+    }
+}
+
+.page-banner-title {
+    padding-top: 24px;
+}
+
+.breadcrumb-trail {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--color-cream);
+
+    li + li::before {
+        content: "\2192";
+        margin-right: 12px;
+    }
+
+    a {
+        color: inherit;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+    }
+}
+
+// Readable text on inner pages
+.page-content {
+    max-width: 46rem;
+    font-family: 'Lato';
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--heading-color);
+
+    h2 {
+        font-size: 36px;
+        margin: 2.5rem 0 1rem;
+    }
+
+    h3 {
+        font-size: 26px;
+        margin: 2rem 0 .75rem;
+    }
+
+    a {
+        color: var(--color-main-dark);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 16px;
+    }
+
+    > :first-child {
+        margin-top: 0;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .page-banner .banner-title {
+        font-size: 40px;
+    }
+
+    .page-content {
+        font-size: 16px;
+
+        h2 {
+            font-size: 28px;
+        }
+    }
+}
