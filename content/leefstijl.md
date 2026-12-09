@@ -20,7 +20,7 @@ about:
     
 process:
   section: "AANPAK"
-  title: "Stappen tot genezing"
+  title: "Stappen naar je balans"
 
 quote:
     title: "Meester Herborist en orthomoleculair adviseur"
