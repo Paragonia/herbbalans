@@ -1,11 +1,13 @@
 <!-- Footer Start -->
+{{ $contact := site.Home.Params.contact }}
+{{ $links := partial "contact-links.html" . }}
 <div class="bg-darker w-100">
     <div class="width-base">
         <div class="container px-0 footer-padding">
             <div class="row row-cols-1 row-cols-lg-2 g-3">
                 <div class="col">
                     <div>
-                        <a href="#">
+                        <a href="{{ "/" | relURL }}">
                             {{ with resources.Get "images/logo-light.png" }}
                             {{ with .Resize (printf "%dx%d webp" .Width .Height) }}
                             <img
@@ -19,18 +21,24 @@
                     </div>
                     <div class="d-flex gap-2 py-2">
                 <span class="icon-circle-32 bg-grey">
-                    <a href="{{ .Params.contact.facebook }}" target="_blank">
-                        <i class="fa-brands fa-facebook-f"></i>
+                    <a href="{{ $contact.facebook }}" target="_blank" rel="noopener" aria-label="HerbBalans op Facebook">
+                        <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
                     </a>
                 </span>
                     </div>
 
                 </div>
+                <div class="col d-flex justify-content-lg-end align-items-lg-end">
+                    <div>
+                        <h3 class="text-subtitle c-white mb-3">Plan een gratis kennismaking</h3>
+                        {{ partial "contact-buttons.html" (dict "variant" "light") }}
+                    </div>
+                </div>
             </div>
             <div class="row mt-5">
                 <div class="col-12 col-lg-4">
-                    <h3 class="text-subtitle c-white mb-4">{{ .Params.contact.openingtime.title }}</h3>
-                    {{ with .Params.contact.openingtime.items }}
+                    <h3 class="text-subtitle c-white mb-4">{{ $contact.openingtime.title }}</h3>
+                    {{ with $contact.openingtime.items }}
                         {{ range . }}
                             <div class="mb-2">
                                 <i class="fa-regular fa-clock" style="color: #c7c7c7"></i>
@@ -43,10 +51,10 @@
                 <div class="col-12 col-lg-3">
                     <div>
                         <h3 class="text-subtitle c-white mb-3 mb-lg-4 mt-5 mt-lg-0">
-                            {{ .Params.contact.address.title }}
+                            {{ $contact.address.title }}
                         </h3>
                         <div>
-                            {{ with .Params.contact.address.items }}
+                            {{ with $contact.address.items }}
                                 {{ range . }}
                                     <p class="text-silver">
                                         {{ title . }}
@@ -58,11 +66,12 @@
                 </div>
                 <div class="col-12 col-lg-3">
                     <div>
-                        <h3 class="text-subtitle c-white mb-3 mb-lg-4 mt-5 mt-lg-0">{{ .Params.contact.title }}</h3>
+                        <h3 class="text-subtitle c-white mb-3 mb-lg-4 mt-5 mt-lg-0">{{ $contact.title }}</h3>
                         <div>
-                            <p class="text-silver"><i class="fa-regular fa-envelope me-2 fs-16"></i>{{ .Params.contact.email }}</p>
-                            <p class="text-silver"><i class="fa-solid fa-phone me-2 fs-16"></i>{{ .Params.contact.phone }}</p>
-                            <p class="text-silver"><i class="fa-solid fa-building me-2 fs-16"></i>KVK {{ .Params.contact.kvk }}</p>
+                            <p class="text-silver"><a href="{{ $links.mail }}"><i class="fa-regular fa-envelope me-2 fs-16" aria-hidden="true"></i>{{ $contact.email }}</a></p>
+                            <p class="text-silver"><a href="{{ $links.tel }}"><i class="fa-solid fa-phone me-2 fs-16" aria-hidden="true"></i>{{ $contact.phone }}</a></p>
+                            <p class="text-silver"><a href="{{ $links.whatsapp }}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp me-2 fs-16" aria-hidden="true"></i>WhatsApp</a></p>
+                            <p class="text-silver"><i class="fa-solid fa-building me-2 fs-16" aria-hidden="true"></i>KVK {{ $contact.kvk }}</p>
                         </div>
                     </div>
                 </div>

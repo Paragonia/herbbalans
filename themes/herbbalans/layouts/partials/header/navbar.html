@@ -1,30 +1,36 @@
 <!-- Navbar Start -->
+{{ $contact := site.Home.Params.contact }}
+{{ $links := partial "contact-links.html" . }}
 <div
         class="container d-none d-lg-flex justify-content-between border-hero"
 >
     <div class="d-flex gap-2 py-2">
         <div class="icon-circle-32">
-            <a href="{{ .Params.contact.facebook }}" target="_blank" class="icon-circle-32">
-                <i class="fa-brands fa-facebook-f"></i>
+            <a href="{{ $contact.facebook }}" target="_blank" rel="noopener" class="icon-circle-32" aria-label="HerbBalans op Facebook">
+                <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
             </a>
         </div>
     </div>
     <div
-            class="d-flex gap-3 align-items-center justify-content-center lato c-white"
+            class="d-flex gap-3 align-items-center justify-content-center lato c-white contact-bar"
     >
-        <div>
-            <i class="fa-regular fa-envelope fs-16"></i
-            ><span class="ms-2 fs-13">{{ .Params.contact.email }}</span>
-        </div>
-        <div>
-            <i class="fa-solid fa-phone me-2 fs-16"></i
-            ><span class="fs-13">{{ .Params.contact.phone }}</span>
-        </div>
+        <a href="{{ $links.mail }}">
+            <i class="fa-regular fa-envelope fs-16" aria-hidden="true"></i
+            ><span class="ms-2 fs-13">{{ $contact.email }}</span>
+        </a>
+        <a href="{{ $links.tel }}">
+            <i class="fa-solid fa-phone me-2 fs-16" aria-hidden="true"></i
+            ><span class="fs-13">{{ $contact.phone }}</span>
+        </a>
+        <a href="{{ $links.whatsapp }}" target="_blank" rel="noopener">
+            <i class="fa-brands fa-whatsapp me-2 fs-16" aria-hidden="true"></i
+            ><span class="fs-13">WhatsApp</span>
+        </a>
     </div>
 </div>
 <nav class="navbar navbar-expand-lg navbar-dark lato">
     <div class="container-lg d-flex">
-        <a class="navbar-brand ms-0 ms-sm-3 ms-lg-0" href="#">
+        <a class="navbar-brand ms-0 ms-sm-3 ms-lg-0" href="{{ "/" | relURL }}">
             {{ with resources.Get "images/logo-light.png" }}
             {{ with .Resize (printf "%dx%d webp" .Width .Height) }}
             <img
@@ -64,6 +70,12 @@
                         aria-label="Close"
                 ></button>
             </div>
+        </div>
+
+        <div class="d-none d-lg-flex align-self-start">
+            <a href="{{ $links.whatsapp }}" class="btn-light" target="_blank" rel="noopener">
+                <i class="fa-brands fa-whatsapp me-2" aria-hidden="true"></i>Plan een kennismaking
+            </a>
         </div>
     </div>
 </nav>

@@ -66,7 +66,8 @@
 }
 
 .bg-hero, .bg-darker {
-    a {
+    // Buttons keep their own colours
+    a:not([class*="btn-"]) {
         text-decoration: none; /* Remove underline from links */
         cursor: pointer; /* Change cursor to pointer on hover */
 
@@ -234,5 +235,94 @@
 
     .klacht-panel-close {
         display: none;
+    }
+}
+
+// Contact buttons, in the template's rounded style. The darker green keeps white text readable.
+:root {
+    --color-button: #4A7A55;
+}
+
+.btn-light,
+.btn-dark,
+.btn-outline-light,
+.btn-outline-dark {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 50px;
+    padding: 12px 24px;
+    font-family: 'Lato';
+    font-size: 14px;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: background-color .3s ease, color .3s ease, border-color .3s ease;
+
+    &:focus-visible {
+        outline: 2px solid var(--color-cream);
+        outline-offset: 3px;
+    }
+}
+
+.btn-light,
+.btn-dark {
+    background-color: var(--color-button);
+    border: 1px solid var(--color-button);
+    color: white;
+}
+
+.btn-dark:focus-visible,
+.btn-outline-dark:focus-visible {
+    outline-color: var(--color-button);
+}
+
+.btn-outline-light {
+    border: 1px solid var(--color-cream);
+    color: var(--color-cream);
+
+    &:hover {
+        background-color: var(--color-cream);
+        color: var(--color-darker);
+    }
+}
+
+.btn-outline-dark {
+    border: 1px solid var(--color-button);
+    color: var(--color-button);
+
+    &:hover {
+        background-color: var(--color-button);
+        color: white;
+    }
+}
+
+.btn-light:hover {
+    background-color: var(--color-cream);
+    border-color: var(--color-cream);
+    color: var(--color-darker);
+}
+
+.btn-dark:hover {
+    background-color: var(--color-darker);
+    border-color: var(--color-darker);
+    color: white;
+}
+
+// Contact details in the top bar and footer are links, but look like the text they replaced
+.contact-bar a,
+footer .text-silver a {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+        text-decoration: underline;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .btn-light,
+    .btn-dark,
+    .btn-outline-light,
+    .btn-outline-dark {
+        padding: 10px 16px;
     }
 }

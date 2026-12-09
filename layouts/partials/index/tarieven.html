@@ -24,8 +24,14 @@
                     Korte kennismaking van ongeveer 15 minuten, waarin ik mijn aanpak toelicht.
                   </p>
                 </div>
-                <div class="d-flex justify-content-between align-items-start border-top pt-3">
+                <div class="d-flex flex-wrap gap-3 justify-content-between align-items-center border-top pt-3">
                   <div class="lato c-semi-black fs-18">gratis</div>
+                  {{ $links := partial "contact-links.html" . }}
+                  <div>
+                    <a href="{{ $links.whatsapp }}" class="btn-dark" target="_blank" rel="noopener">
+                      <i class="fa-brands fa-whatsapp me-2" aria-hidden="true"></i>Plan je kennismaking
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>

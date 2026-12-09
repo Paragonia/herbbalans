@@ -1,0 +1,16 @@
+{{- /*
+Returns the links for contacting HerbBalans, built from the contact details on the home page,
+so they work on every page.
+
+@returns {map} tel, whatsapp and mail URLs
+*/ -}}
+{{- $contact := site.Home.Params.contact }}
+{{- $digits := replaceRE `\D` "" $contact.phone }}
+{{- $international := printf "31%s" (strings.TrimPrefix "0" $digits) }}
+{{- $message := "Hallo Monika, ik wil graag een gratis kennismaking plannen." }}
+{{- /* Encode spaces as %20: mail apps show a "+" literally */}}
+{{- return dict
+    "tel" (printf "tel:+%s" $international | safeURL)
+    "whatsapp" (printf "https://wa.me/%s?text=%s" $international (replace (urlquery $message) "+" "%20"))
+    "mail" (printf "mailto:%s?subject=%s" $contact.email (replace (urlquery "Gratis kennismaking") "+" "%20"))
+-}}

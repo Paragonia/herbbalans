@@ -40,6 +40,17 @@ in an agent's private memory.
   The green `logo.png` is for light backgrounds. Use a soft warm glow, not a hard black shadow.
 - Resize images to the size they are shown at, for example a 160px avatar from a 480px crop, not the full-size original.
 
+## Contact
+
+- No contact form: visitors plan a free introduction via WhatsApp, phone or email buttons
+  (`partials/contact-buttons.html`). This means no spam and no health information passing through a third-party form service.
+  If a form is ever added, prefer an EU provider with a data processing agreement (for example Tally).
+- Contact details live once, in the front matter of `content/_index.md`. Templates read them through
+  `site.Home.Params.contact` so they work on every page, and `partials/contact-links.html` builds the
+  `tel:`, `mailto:` and WhatsApp links. `tel:` URLs need `safeURL`, and spaces in link text must be encoded as `%20`, not `+`.
+- Buttons follow the template's rounded `btn-light`/`btn-dark` style, but use `--color-button` (#4A7A55),
+  because the template green is too light for white text.
+
 ## Behaviour
 
 - **Never scroll or jump the page on its own.** No `scrollIntoView`, `window.scrollTo` or anchor jumps in

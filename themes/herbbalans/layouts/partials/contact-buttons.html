@@ -1,0 +1,18 @@
+{{- /*
+Buttons to plan a free introduction via WhatsApp, phone or email.
+
+@context {string} variant "light" on dark backgrounds, "dark" on light backgrounds.
+*/ -}}
+{{- $links := partial "contact-links.html" . }}
+{{- $outline := cond (eq .variant "dark") "btn-outline-dark" "btn-outline-light" }}
+<div class="contact-buttons d-flex flex-wrap gap-2">
+    <a href="{{ $links.whatsapp }}" class="btn-{{ .variant }}" target="_blank" rel="noopener">
+        <i class="fa-brands fa-whatsapp me-2" aria-hidden="true"></i>WhatsApp
+    </a>
+    <a href="{{ $links.tel }}" class="{{ $outline }}">
+        <i class="fa-solid fa-phone me-2" aria-hidden="true"></i>Bellen
+    </a>
+    <a href="{{ $links.mail }}" class="{{ $outline }}">
+        <i class="fa-regular fa-envelope me-2" aria-hidden="true"></i>Mailen
+    </a>
+</div>
