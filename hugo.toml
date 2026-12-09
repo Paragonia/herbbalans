@@ -5,7 +5,7 @@ theme = "herbbalans"
 # Dates in front matter without a time zone are Dutch time, so posts dated ahead appear at the right moment
 timeZone = "Europe/Amsterdam"
 
-# Everything is shown on the home page: don't publish the separate, unstyled pages
+# The faq, klachten and proces pages are only content for /leefstijl/: don't publish them as separate pages
 disableKinds = ["taxonomy", "term", "rss"]
 
 [[cascade]]
