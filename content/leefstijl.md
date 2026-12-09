@@ -7,7 +7,6 @@ layout: leefstijl
 sectionMenu: leefstijlcoaching
 
 about:
-  section: "DOEL"
   title: "Herstellen van je inwendige balans"
   subtitle: "Samen met jou ga ik op zoek naar de oorzaak van je klachten, zonder meteen iets voor te schrijven."
   items:
@@ -19,7 +18,6 @@ about:
         description: "Het streven is om je inwendige balans te herstellen."
     
 process:
-  section: "AANPAK"
   title: "Stappen naar je balans"
 
 quote:
@@ -27,10 +25,8 @@ quote:
     text: "Mijn missie is om mensen te helpen begrijpen wat de bron is van hun klachten, en deze klachten op natuurlijke wijze, door leefstijl en/of kruiden, te behandelen." 
 
 klachten:
-  section: "WAARMEE IK JE HELP"
   title: "Ik zoek naar duurzame oplossingen voor klachten als"
   
 faq:
-  section: "MEER WETEN?"
   title: "Veelgestelde vragen"
 ---

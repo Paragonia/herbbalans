@@ -2,11 +2,7 @@
 <section id="aanbod" class="bg-semi-white w-100">
     <div class="width-base">
         <div class="container">
-            <div class="fade-in">
-                <span class="icon-circle-17-main"><i class="fa-solid fa-plus c-main"></i></span>
-                <span class="ms-2 philosopher fs-14 c-main">{{ .Params.Aanbod.Section }}</span>
-            </div>
-            <h2 class="title-about heading-plain c-semi-black mt-4 mb-5">{{ .Params.Aanbod.Title }}</h2>
+            <h2 class="title-about heading-plain c-semi-black mb-5">{{ .Params.Aanbod.Title }}</h2>
             <div class="row row-cols-1 row-cols-md-2 g-4">
                 {{ range .Params.Aanbod.Items }}
                     {{ $item := . }}

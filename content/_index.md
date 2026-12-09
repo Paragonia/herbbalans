@@ -2,18 +2,15 @@
 title: "HerbBalans"
 description: "Herstel je balans met de kracht van natuur"
 hero:
-  section: "WELKOM"
   title: "Herstel je balans met de kracht van natuur"
   subtitle: "Bij HerbBalans help ik je om je inwendige balans te herstellen. Het belangrijkste hierbij is terug naar de basis, terug naar de natuur, terug naar jezelf. Je eigen balans."
 
 overMij:
-  section: "OVER MIJ"
   title: "Meester Herborist en orthomoleculair adviseur"
   link: "Meer over mij"
 
 # The services, each with a card; add massage here once its page exists
 aanbod:
-  section: "AANBOD"
   title: "Waarmee ik je kan helpen"
   items:
     - page: "/leefstijl"
