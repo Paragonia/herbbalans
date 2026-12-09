@@ -572,3 +572,9 @@ article [id],
         }
     }
 }
+
+// The klachten block is shifted up 200px over the section above; take that space back below it as well,
+// so it doesn't leave an empty band
+.choose-position {
+    margin-bottom: -200px;
+}
