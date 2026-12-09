@@ -240,7 +240,7 @@
 
 // Contact buttons, in the template's rounded style. The darker green keeps white text readable.
 :root {
-    --color-button: #4A7A55;
+    --color-main-dark: #4A7A55;
 }
 
 .btn-light,
@@ -265,14 +265,14 @@
 
 .btn-light,
 .btn-dark {
-    background-color: var(--color-button);
-    border: 1px solid var(--color-button);
+    background-color: var(--color-main-dark);
+    border: 1px solid var(--color-main-dark);
     color: white;
 }
 
 .btn-dark:focus-visible,
 .btn-outline-dark:focus-visible {
-    outline-color: var(--color-button);
+    outline-color: var(--color-main-dark);
 }
 
 .btn-outline-light {
@@ -286,11 +286,11 @@
 }
 
 .btn-outline-dark {
-    border: 1px solid var(--color-button);
-    color: var(--color-button);
+    border: 1px solid var(--color-main-dark);
+    color: var(--color-main-dark);
 
     &:hover {
-        background-color: var(--color-button);
+        background-color: var(--color-main-dark);
         color: white;
     }
 }
@@ -325,4 +325,29 @@ footer .text-silver a {
     .btn-outline-dark {
         padding: 10px 16px;
     }
+}
+
+// Fade-in only hides content when the head script enabled it (scripts run, no reduced motion)
+.fade-in {
+    opacity: 1;
+}
+
+.js-fade .fade-in:not(.visible) {
+    opacity: 0;
+}
+
+// The template green is too light for small text on cream
+.c-main {
+    color: var(--color-main-dark);
+}
+
+.icon-circle-17-main {
+    border-color: var(--color-main-dark);
+}
+
+// The template removes the focus ring from the FAQ; keyboard users need to see where they are
+.accordion-button:focus-visible {
+    outline: 2px solid var(--color-main-dark);
+    outline-offset: 2px;
+    z-index: 3;
 }

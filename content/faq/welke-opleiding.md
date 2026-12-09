@@ -3,7 +3,7 @@ title: "Welke opleiding heb ik gevolgd?"
 weight: 40
 ---
 
-Ik ben opgeleid tot herborist en orthomoleculair voedingsadviseur. Ik ben tevens lid van het [herboristengilde](https://herboristengilde.nl)</a>.
+Ik ben opgeleid tot herborist en orthomoleculair voedingsadviseur. Ik ben tevens lid van het [herboristengilde](https://herboristengilde.nl).
 
 2023-2020
 : Herborist bij de Sprenk

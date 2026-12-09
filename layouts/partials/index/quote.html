@@ -4,7 +4,7 @@
         <div class="py-5 d-flex flex-column gap-4">
             <div class="fade-in">
                 <div class="d-flex justify-content-center">
-                    <img src="icon/testimonial-icon.png" alt="testimonial quote" />
+                    <img src="icon/testimonial-icon.png" alt="" />
                 </div>
                 <p class="fs-22 lato c-cream text-center ceo-quote mt-3 mb-4">
                     {{ .Params.Quote.Text }}
@@ -16,7 +16,7 @@
                     {{ with .Fill "480x480 webp" }}
                     <img
                             src="{{ .RelPermalink }}"
-                            alt="avatar"
+                            alt="Monika Bartok"
                             class="avatar"
                     />
                     {{ end }}
@@ -27,7 +27,7 @@
                     {{ with .Resize (printf "%dx%d webp" .Width .Height) }}
                     <img
                             src="{{ .RelPermalink }}"
-                            alt="signature"
+                            alt=""
                             class="signature"
                     />
                     {{ end }}

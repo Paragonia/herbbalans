@@ -3,6 +3,15 @@ locale = 'nl'
 title = 'HerbBalans'
 theme = "herbbalans"
 
+# Everything is shown on the home page: don't publish the separate, unstyled pages
+disableKinds = ["taxonomy", "term", "rss"]
+
+[[cascade]]
+  [cascade.build]
+    render = "never"
+  [cascade.target]
+    path = "{/faq,/faq/**,/klachten,/klachten/**,/proces,/proces/**}"
+
 [module]
   [[module.mounts]]
     source = "node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"
