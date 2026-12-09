@@ -21,7 +21,36 @@
     color: var(--color-cream);
 }
 
-// Hero: shade only behind the text, so the photo stays bright on the right
+// The header photo is the same on every page: the banners on other pages show the top strip of the home page's
+// hero. So every page scales the photo by the same rule instead of "cover", which would scale it to each box:
+// as tall as --hero-height (the tallest the home hero gets in that width range), and at least as wide as the screen.
+// Measured maxima: 999px (<576), 912px (576-991), 1123px (992-1199), 1027px (1200+). When the home hero's content
+// changes, check that --hero-height is still at least as tall as the hero at every width.
+:root {
+    --hero-height: 1010px;
+    --hero-photo-ratio: 1.481; // bg-1.jpg is 3199 x 2160
+}
+
+@media (min-width: 576px) {
+    :root { --hero-height: 930px; }
+}
+
+@media (min-width: 992px) {
+    :root { --hero-height: 1140px; }
+}
+
+@media (min-width: 1200px) {
+    :root { --hero-height: 1040px; }
+}
+
+.bg-hero {
+    background-size: max(100%, calc(var(--hero-height) * var(--hero-photo-ratio))) auto;
+    background-position: 0 0;
+    background-repeat: no-repeat;
+    background-color: rgb(var(--warm-shade));
+}
+
+// Shade only behind the text, so the photo stays bright on the right. The same on every page.
 .overlay-hero {
     background: linear-gradient(90deg,
         rgba(var(--warm-shade), .8) 0%,
@@ -30,12 +59,14 @@
         rgba(var(--warm-shade), 0) 100%);
 }
 
+// On a phone the shade runs from top to bottom, measured over the home hero's height, so a shorter banner
+// gets exactly the top part of it
 @media (max-width: 767.98px) {
     .overlay-hero {
         background: linear-gradient(180deg,
-            rgba(var(--warm-shade), .55) 0%,
-            rgba(var(--warm-shade), .4) 35%,
-            rgba(var(--warm-shade), .68) 100%);
+            rgba(var(--warm-shade), .55) 0,
+            rgba(var(--warm-shade), .4) calc(var(--hero-height) * .35),
+            rgba(var(--warm-shade), .68) var(--hero-height));
     }
 }
 
@@ -489,7 +520,6 @@ article [id],
 // Pages other than the home page: a banner in the template's inner page style, with a smaller logo
 .page-banner {
     .overlay-hero {
-        background: rgba(var(--warm-shade), .55);
         padding-bottom: 48px;
     }
 

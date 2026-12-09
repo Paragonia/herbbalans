@@ -37,6 +37,10 @@ in an agent's private memory.
 - **Warm and sunny, never muddy.** Photos get a warm brown shade (`--warm-shade` in `custom.scss`), not the
   template's flat dark green overlay. Shade only where text sits (a gradient or oval behind the text) and
   let the rest of the photo stay bright.
+- The header photo (`bg-1.jpg`) and its warm gradient look the same on every page: banners on other pages show the
+  top strip of the home page's hero. All pages scale the photo by the same rule, based on `--hero-height` in
+  `custom.scss` (the tallest the home hero gets per width range), not `cover`. When the home hero's content or the
+  photo changes, check `--hero-height` and `--hero-photo-ratio` so the photo still covers the hero at every width.
 - Improve photos at build time with Hugo image filters (see `.bg-ceo` in `overrides.css`); never edit the
   originals in `assets/images/`.
 - On dark backgrounds use the honey-cream logo `logo-light.png` and cream text (`--color-cream`, `.c-cream`).
