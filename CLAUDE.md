@@ -20,6 +20,7 @@ in an agent's private memory.
   Hugo no longer includes LibSass. Locally you need `brew install sass/sass/sass`.
 - Node.js 24 everywhere: `.nvmrc` for nvm locally, `engines` in `package.json`, and `actions/setup-node` in CI.
   Keep the GitHub actions on versions that run on Node 24.
+- Dates are Dutch time: `timeZone = "Europe/Amsterdam"` in `hugo.toml` and `TZ: Europe/Amsterdam` in the workflow.
 - Bootstrap comes from npm and is mounted in `hugo.toml` (`node_modules/bootstrap/scss` → `assets/sass/bootstrap`).
   Its deprecation warnings are silenced in `themes/herbbalans/layouts/partials/head/css.html`.
 
@@ -95,6 +96,8 @@ in an agent's private memory.
 - Only the home page has the large hero with the welcome text and subheading. Every other page, including the service
   pages (lifestyle coaching, later massage) and the blog, gets the same shorter banner, so the top of the site stays
   recognisable.
+- Give every page a `title` and `description` in its front matter: `head.html` uses them for the browser title,
+  search engines and link previews (WhatsApp, Facebook, LinkedIn), with a canonical address per page.
 - Pages other than the home page use `partials/page-banner.html` (the template's inner page banner: header and title;
   no breadcrumb, since the site is one level deep and the menu marks the current page) and put their content in `.page-content`, a readable text column. `layouts/404.html` uses the same layout;
   GitHub Pages shows it for every unknown address, so all its links and assets must use root-relative URLs.
