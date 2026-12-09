@@ -14,36 +14,10 @@
   {{ end }}
 {{ end }}
 
-@media (min-width: 450px) {
-  {{ with resources.Get "images/rates-1.png" }}
-    {{ with .Resize (printf "%dx%d webp" .Width .Height) }}
-      .bg-service-1 {
-          background-image: linear-gradient(rgba(var(--warm-shade), .3), rgba(var(--warm-shade), .3)), url('{{ .RelPermalink }}');
-      }
-    {{ end }}
+{{ with resources.Get "images/rates.jpg" }}
+  {{ with .Resize "1600x webp q80" }}
+    .rates-grid {
+      --rates-photo: url('{{ .RelPermalink }}');
+    }
   {{ end }}
-
-  {{ with resources.Get "images/rates-2.png" }}
-    {{ with .Resize (printf "%dx%d webp" .Width .Height) }}
-      .bg-service-2 {
-          background-image: linear-gradient(rgba(var(--warm-shade), .3), rgba(var(--warm-shade), .3)), url('{{ .RelPermalink }}');
-      }
-    {{ end }}
-  {{ end }}
-
-  {{ with resources.Get "images/rates-3.png" }}
-    {{ with .Resize (printf "%dx%d webp" .Width .Height) }}
-      .bg-service-3 {
-          background-image: linear-gradient(rgba(var(--warm-shade), .3), rgba(var(--warm-shade), .3)), url('{{ .RelPermalink }}');
-      }
-    {{ end }}
-  {{ end }}
-
-  {{ with resources.Get "images/rates-4.png" }}
-    {{ with .Resize (printf "%dx%d webp" .Width .Height) }}
-      .bg-service-4 {
-          background-image: linear-gradient(rgba(var(--warm-shade), .3), rgba(var(--warm-shade), .3)), url('{{ .RelPermalink }}');
-      }
-    {{ end }}
-  {{ end }}
-}
+{{ end }}
