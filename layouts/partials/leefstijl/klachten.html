@@ -34,7 +34,7 @@
                     <div class="col klacht {{ if $expandable }}klacht-expandable {{ end }}d-flex flex-column align-items-center border-bottom {{index $styles $index}} border-white">
                         <div class="mt-4">
                             <img
-                                    src="{{index $icons $index}}"
+                                    src="{{ index $icons $index | relURL }}"
                                     width="52"
                                     height="52"
                                     alt=""

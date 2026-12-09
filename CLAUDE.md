@@ -13,6 +13,8 @@ in an agent's private memory.
 - Check visual changes in a real browser at desktop (1440px) and phone (390px) width before calling
   them done. Sections use a `fade-in` effect, so force `.fade-in` elements visible before taking screenshots.
 - When restructuring markup, the rendered page should stay pixel-identical unless a visual change is intended.
+- Check every page (also at phone width) for files that fail to load and images that don't show, not only the page
+  you changed: a partial moved to another page broke its images once.
 
 ## Build
 
@@ -100,6 +102,8 @@ in an agent's private memory.
 - Every page has the same header (top bar, menu row with the small logo, and the section row where a page has one).
   Below it, the home page shows the welcome text and contact buttons; every other page, including the service pages
   (lifestyle coaching, later massage) and the blog, shows its title. This keeps the top of the site recognisable.
+- Link images and other files root-relative (`{{ "img/x.png" | relURL }}` or a resource's `.RelPermalink`), never
+  relative to the page (`img/x.png`): a relative path breaks as soon as a partial is used on a page at another address.
 - Give every page a `title` and `description` in its front matter: `head.html` uses them for the browser title,
   search engines and link previews (WhatsApp, Facebook, LinkedIn), with a canonical address per page.
 - Pages other than the home page use `partials/page-banner.html` (the template's inner page banner: header and title;

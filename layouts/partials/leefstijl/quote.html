@@ -4,7 +4,7 @@
         <div class="py-5 d-flex flex-column gap-4">
             <div class="fade-in">
                 <div class="d-flex justify-content-center">
-                    <img src="icon/testimonial-icon.png" alt="" />
+                    <img src="{{ "icon/testimonial-icon.png" | relURL }}" alt="" />
                 </div>
                 <p class="fs-22 lato c-cream text-center ceo-quote mt-3 mb-4">
                     {{ .Params.Quote.Text }}
