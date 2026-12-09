@@ -249,6 +249,7 @@
 // Contact buttons, in the template's rounded style. The darker green keeps white text readable.
 :root {
     --color-main-dark: #4A7A55;
+    --color-sun: #F2C35B;
 }
 
 .btn-light,
@@ -271,7 +272,14 @@
     }
 }
 
-.btn-light,
+// On dark backgrounds the main button is cream, which stands out from the photo (the green blended in);
+// on light backgrounds it is green
+.btn-light {
+    background-color: var(--color-cream);
+    border: 1px solid var(--color-cream);
+    color: var(--color-darker);
+}
+
 .btn-dark {
     background-color: var(--color-main-dark);
     border: 1px solid var(--color-main-dark);
@@ -288,7 +296,8 @@
     color: var(--color-cream);
 
     &:hover {
-        background-color: var(--color-cream);
+        background-color: var(--color-sun);
+        border-color: var(--color-sun);
         color: var(--color-darker);
     }
 }
@@ -303,9 +312,10 @@
     }
 }
 
+// Buttons on dark backgrounds turn the golden yellow of the flower in the header photo on hover
 .btn-light:hover {
-    background-color: var(--color-cream);
-    border-color: var(--color-cream);
+    background-color: var(--color-sun);
+    border-color: var(--color-sun);
     color: var(--color-darker);
 }
 

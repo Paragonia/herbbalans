@@ -61,8 +61,10 @@ in an agent's private memory.
   `site.Home.Params.contact` so they work on every page, and `partials/contact-links.html` builds the
   `tel:`, `mailto:` and WhatsApp links. Social media links are the ordered `contact.social` list there, sorted by
   number of users in the Netherlands (Facebook, Instagram, LinkedIn), and rendered by `partials/social-links.html`. `tel:` URLs need `safeURL`, and spaces in link text must be encoded as `%20`, not `+`.
-- Buttons follow the template's rounded `btn-light`/`btn-dark` style, but use `--color-main-dark` (#4A7A55),
-  because the template green is too light for white text.
+- Buttons follow the template's rounded `btn-light`/`btn-dark` style. On dark backgrounds (`btn-light`) the main
+  button is cream with dark green text, because green blends into the photo; on light backgrounds (`btn-dark`) it is
+  `--color-main-dark` (#4A7A55), because the template green is too light for white text. Buttons on dark backgrounds
+  turn `--color-sun` (the golden yellow of the flower in the header photo) on hover.
 
 ## Behaviour
 
