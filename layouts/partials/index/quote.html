@@ -6,14 +6,14 @@
                 <div class="d-flex justify-content-center">
                     <img src="icon/testimonial-icon.png" alt="testimonial quote" />
                 </div>
-                <p class="fs-22 lato c-silver text-center ceo-quote mt-3 mb-4">
+                <p class="fs-22 lato c-cream text-center ceo-quote mt-3 mb-4">
                     {{ .Params.Quote.Text }}
                 </p>
             </div>
             <div>
                 <div class="d-flex justify-content-center fade-in">
                     {{ with resources.Get "images/monika.png" }}
-                    {{ with .Resize (printf "%dx%d webp" .Width .Height) }}
+                    {{ with .Fill "480x480 webp" }}
                     <img
                             src="{{ .RelPermalink }}"
                             alt="avatar"
@@ -33,7 +33,7 @@
                     {{ end }}
                     {{ end }}
                 </div>
-                <p class="fs-16 lato c-silver text-center mt-2 mt-md-4 fade-in">
+                <p class="fs-16 lato c-cream text-center mt-2 mt-md-4 fade-in">
                     {{ .Params.Quote.Title }}
                 </p>
             </div>
