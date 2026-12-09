@@ -72,14 +72,17 @@ in an agent's private memory.
 
 - The site is a single page. The `faq`, `klachten` and `proces` pages are only content for the home page: a
   `cascade` in `hugo.toml` stops Hugo from publishing them as separate pages, and taxonomies and RSS are disabled.
-- The menu (`[[menus.main]]` in `hugo.toml`) has one item per home page section, in page order, linking to the
-  section's `id`. On large screens it sits in its own row right below the top line, with the "Plan een kennismaking"
-  button, and the large logo goes on the row below (the template's spot beside the logo is too narrow). On a phone the
-  template's menu button opens a side panel with the same links and the contact buttons.
+- The menu has two levels, both in `hugo.toml`. The main menu (`[[menus.main]]`, `partials/header/menu-links.html`)
+  lists the main areas and marks the current page; only link pages that exist. A page with sections names its
+  section menu with `sectionMenu` in its front matter (for example `[[menus.leefstijlcoaching]]`, with `#id` links in
+  page order), rendered by `partials/header/section-links.html`. On large screens the main menu and the "Plan een
+  kennismaking" button sit right below the top line, the section menu as a quieter row below them, and the large
+  logo below that. On a phone the template's menu button opens a side panel with the main menu, the page's sections
+  under "Op deze pagina", and the contact buttons.
 - Once the large header has scrolled out of view, a compact menu bar (`partials/header/sticky-nav.html`) slides in at
   the top. It lies over the page so the content never shifts, is `inert` while hidden, and sections get a
-  `scroll-margin-top` of `--sticky-nav-height` so menu links stop just below it. Both menus share
-  `partials/header/menu-links.html`. Keep the bar solid: a see-through bar with `backdrop-filter` flickers in Safari
+  `scroll-margin-top` of `--sticky-nav-height` so menu links stop just below it. There is room for one menu: the
+  page's sections if it has them, otherwise the main menu. Keep the bar solid: a see-through bar with `backdrop-filter` flickers in Safari
   while sections fade in underneath.
 - Pages other than the home page use `partials/page-banner.html` (the template's inner page banner: header, title and
   breadcrumb) and put their content in `.page-content`, a readable text column. `layouts/404.html` uses the same layout;

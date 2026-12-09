@@ -12,38 +12,48 @@ disableKinds = ["taxonomy", "term", "rss"]
   [cascade.target]
     path = "{/faq,/faq/**,/klachten,/klachten/**,/proces,/proces/**}"
 
-# The menu links to the sections of the home page, in page order
+# Main menu: the site's main areas. Massage and Blog get weights 20 and 30 once those pages exist.
 [[menus.main]]
-  name = "Doel"
-  url = "/#doel"
+  name = "Leefstijlcoaching"
+  url = "/"
   weight = 10
 [[menus.main]]
-  name = "Missie"
-  url = "/#missie"
-  weight = 20
-[[menus.main]]
-  name = "Aanpak"
-  url = "/#aanpak"
-  weight = 30
-[[menus.main]]
-  name = "Klachten"
-  url = "/#klachten"
+  name = "Over mij"
+  url = "/over-mij/"
   weight = 40
-[[menus.main]]
+
+# Section menu of the lifestyle coaching page, in page order; the page picks it with sectionMenu in its front matter
+[[menus.leefstijlcoaching]]
+  name = "Doel"
+  url = "#doel"
+  weight = 10
+[[menus.leefstijlcoaching]]
+  name = "Missie"
+  url = "#missie"
+  weight = 20
+[[menus.leefstijlcoaching]]
+  name = "Aanpak"
+  url = "#aanpak"
+  weight = 30
+[[menus.leefstijlcoaching]]
+  name = "Klachten"
+  url = "#klachten"
+  weight = 40
+[[menus.leefstijlcoaching]]
   name = "Tarieven"
-  url = "/#tarieven"
+  url = "#tarieven"
   weight = 50
-[[menus.main]]
+[[menus.leefstijlcoaching]]
   name = "Ervaringen"
-  url = "/#ervaringen"
+  url = "#ervaringen"
   weight = 60
-[[menus.main]]
+[[menus.leefstijlcoaching]]
   name = "Vragen"
-  url = "/#vragen"
+  url = "#vragen"
   weight = 70
-[[menus.main]]
+[[menus.leefstijlcoaching]]
   name = "Contact"
-  url = "/#contact"
+  url = "#contact"
   weight = 80
 
 [module]

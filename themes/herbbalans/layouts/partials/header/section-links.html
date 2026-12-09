@@ -1,0 +1,12 @@
+{{- /* The section menu of the current page, if it has one: sectionMenu in the front matter names a menu in hugo.toml. */ -}}
+{{- with .Params.sectionMenu }}
+{{- with index site.Menus . }}
+<ul class="navbar-nav section-menu gap-lg-4">
+    {{- range . }}
+    <li class="nav-item">
+        <a class="nav-link" href="{{ .URL }}">{{ .Name }}</a>
+    </li>
+    {{- end }}
+</ul>
+{{- end }}
+{{- end }}

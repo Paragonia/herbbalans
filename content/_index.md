@@ -1,6 +1,8 @@
 ---
 title: "HerbBalans"
 description: "Herstel je balans met de kracht van natuur"
+# The section menu shown on this page (see hugo.toml)
+sectionMenu: leefstijlcoaching
 
 hero:
   section: "HERBBALANS"
