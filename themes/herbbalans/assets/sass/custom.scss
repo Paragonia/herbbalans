@@ -676,10 +676,11 @@ footer .text-silver a {
         padding: 0;
     }
 
+    // The same small horizontal logo as in the header
     .footer-logo {
-        width: 160px;
-        height: 80px;
-        object-position: left center;
+        display: block;
+        width: auto;
+        height: 40px;
     }
 
     p {

@@ -51,7 +51,9 @@ in an agent's private memory.
   originals in `assets/images/`.
 - On dark backgrounds use the honey-cream logo `logo-light.png` and cream text (`--color-cream`, `.c-cream`).
   The header is the same on every page: the small `logo-light-horizontal.png` (the same shapes, scale beside the text)
-  at the start of the menu row, also in the compact menu bar. The large stacked logo appears only in the footer.
+  at the start of the menu row, also in the compact menu bar and in the footer.
+- The footer has no contact buttons: its Contact column lists the same channels, and the call to action is already in
+  the header, the compact bar and on the pages. Keep it compact.
   The green `logo.png` is for light backgrounds. Use a soft warm glow, not a hard black shadow.
 - Resize images to the size they are shown at, for example a 160px avatar from a 480px crop, not the full-size original.
 
