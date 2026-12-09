@@ -47,7 +47,8 @@ in an agent's private memory.
   If a form is ever added, prefer an EU provider with a data processing agreement (for example Tally).
 - Contact details live once, in the front matter of `content/_index.md`. Templates read them through
   `site.Home.Params.contact` so they work on every page, and `partials/contact-links.html` builds the
-  `tel:`, `mailto:` and WhatsApp links. `tel:` URLs need `safeURL`, and spaces in link text must be encoded as `%20`, not `+`.
+  `tel:`, `mailto:` and WhatsApp links. Social media links are the ordered `contact.social` list there, sorted by
+  number of users in the Netherlands (Facebook, Instagram, LinkedIn), and rendered by `partials/social-links.html`. `tel:` URLs need `safeURL`, and spaces in link text must be encoded as `%20`, not `+`.
 - Buttons follow the template's rounded `btn-light`/`btn-dark` style, but use `--color-main-dark` (#4A7A55),
   because the template green is too light for white text.
 

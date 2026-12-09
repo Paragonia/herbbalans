@@ -66,8 +66,8 @@
 }
 
 .bg-hero, .bg-darker {
-    // Buttons keep their own colours
-    a:not([class*="btn-"]) {
+    // Buttons and the round social icons keep their own colours
+    a:not([class*="btn-"]):not(.icon-circle-32) {
         text-decoration: none; /* Remove underline from links */
         cursor: pointer; /* Change cursor to pointer on hover */
 

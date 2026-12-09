@@ -5,11 +5,7 @@
         class="container d-none d-lg-flex justify-content-between border-hero"
 >
     <div class="d-flex gap-2 py-2">
-        <div class="icon-circle-32">
-            <a href="{{ $contact.facebook }}" target="_blank" rel="noopener" class="icon-circle-32" aria-label="HerbBalans op Facebook">
-                <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
-            </a>
-        </div>
+        {{ partial "social-links.html" (dict "class" "") }}
     </div>
     <div
             class="d-flex gap-3 align-items-center justify-content-center lato c-white contact-bar"

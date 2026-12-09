@@ -1,0 +1,12 @@
+{{- /*
+Round buttons linking to the HerbBalans social media pages, in the order of the home page's contact details.
+
+Each link may set a `label` for screen readers; it defaults to "HerbBalans op <name>".
+
+@context {string} class Extra classes for each button, for example "bg-grey" in the footer.
+*/ -}}
+{{- range site.Home.Params.contact.social }}
+    <a href="{{ .url }}" target="_blank" rel="noopener" class="icon-circle-32 {{ $.class }}" aria-label="{{ .label | default (printf "HerbBalans op %s" .name) }}">
+        <i class="fa-brands {{ .icon }}" aria-hidden="true"></i>
+    </a>
+{{- end }}

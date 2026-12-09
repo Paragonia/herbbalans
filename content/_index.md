@@ -39,7 +39,18 @@ contact:
   title: "Contact"
   email: "herbbalans@gmail.com"
   phone: "06 42 41 42 76"
-  facebook: "https://www.facebook.com/herbbalans"
+  # Ordered by number of users in the Netherlands
+  social:
+    - name: "Facebook"
+      url: "https://www.facebook.com/people/HerbBalans/61597388697528"
+      icon: "fa-facebook-f"
+    - name: "Instagram"
+      url: "https://www.instagram.com/herbbalans"
+      icon: "fa-instagram"
+    - name: "LinkedIn"
+      label: "Monika Bartok op LinkedIn"
+      url: "https://www.linkedin.com/in/monika-bartok-540921453/"
+      icon: "fa-linkedin"
   kvk: "91871816"
 
   address:
