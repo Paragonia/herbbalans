@@ -27,7 +27,7 @@ quote:
     text: "Mijn missie is om vrouwen te helpen begrijpen wat de bron is van hun klachten, en deze klachten op natuurlijke wijze, door leefstijl en/of kruiden, te behandelen." 
 
 klachten:
-  section: "WAAROM VOOR MIJ KIEZEN"
+  section: "WAARMEE IK JE HELP"
   title: "Ik zoek naar duurzame oplossingen voor klachten als"
   
 faq:

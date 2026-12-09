@@ -2,7 +2,7 @@
 title: "HerbBalans"
 description: "Herstel je balans met de kracht van natuur"
 hero:
-  section: "HERBBALANS"
+  section: "WELKOM"
   title: "Herstel je balans met de kracht van natuur"
   subtitle: "Bij HerbBalans helpen we je om je interne balans te herstellen. Het belangrijkste hierbij is terug naar de basis, terug naar de natuur, terug naar jezelf. Je eigen balans."
 
