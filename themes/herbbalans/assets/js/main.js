@@ -150,7 +150,8 @@ document.addEventListener("DOMContentLoaded", () => {
     setActive(null);
     closing.animate([{ height: `${closing.offsetHeight}px` }, { height: "0px" }], timing)
       .finished.catch(() => {}).then(() => closing.remove());
-    if (focus) cell.querySelector(".klacht-toggle").focus();
+    // Never scroll the page; the visitor decides where to look
+    if (focus) cell.querySelector(".klacht-toggle").focus({ preventScroll: true });
   };
 
   const open = (cell) => {
@@ -169,9 +170,7 @@ document.addEventListener("DOMContentLoaded", () => {
     place(cell);
     panel.setAttribute("aria-label", cell.querySelector(".klacht-toggle").textContent.trim());
     fill(cell);
-    resize(0, panel.offsetHeight).then(() => {
-      if (panel && active === cell) panel.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" });
-    });
+    resize(0, panel.offsetHeight);
   };
 
   grid.querySelectorAll(".klacht-expandable").forEach((cell) => {
