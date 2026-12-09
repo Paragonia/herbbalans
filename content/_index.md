@@ -47,6 +47,6 @@ contact:
   openingtime:
     title: "Openingstijden"
     items:
-        item1: "Maandag - Vrijdag : Op afspraak"
+        item1: "Maandag t/m vrijdag, op afspraak"
 ---
 
