@@ -4,6 +4,14 @@
 
 - All text is in the [content](https://github.com/Paragonia/herbbalans/tree/main/content) folder
 
+## Theme
+
+The theme in `themes/herbbalans` is based on the purchased ThemeForest template
+*Wivana - Ayurveda Treatment & Spa HTML Template* by Zaderon Studio (documentation dated Nov 24, 2024).
+The license does not allow redistributing it, so the original is not in this repository.
+Download it from the Envato account that bought it and put the `HTML_Template` folder in
+`reference/wivana-template/` (ignored by git) to use it as a reference.
+
 ## Running locally
 
 Make sure Hugo is [installed](https://gohugo.io/installation/)

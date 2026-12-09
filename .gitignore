@@ -9,3 +9,6 @@
 # IntelliJ
 /.idea
 *.iml
+
+# Purchased ThemeForest template (licensed, must not be published)
+/reference
