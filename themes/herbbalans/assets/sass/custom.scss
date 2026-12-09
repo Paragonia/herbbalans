@@ -84,20 +84,6 @@
     }
 }
 
-.accordion-item {
-    // Links in FAQ answers: dark enough to read on white, and underlined so they don't rely on colour alone
-    a {
-        color: var(--color-main-dark);
-        text-decoration: underline;
-        text-underline-offset: 3px;
-        transition: background-color .3s ease, color .3s ease;
-
-        &:hover {
-            color: var(--bs-text);
-            transition: background-color .3s ease, color .3s ease;
-        }
-    }
-}
 
 
 // Headings that replace the template's div/p/span titles, so they keep the same layout
@@ -106,11 +92,6 @@
     margin-bottom: 0;
 }
 
-// The FAQ questions are h3 for structure, but must not pick up the theme's h3 font
-.accordion-header {
-    font: inherit;
-    letter-spacing: inherit;
-}
 
 // Klachten: a block with extra text unfolds into a panel below its row
 .klachten-grid {
@@ -363,12 +344,6 @@ footer .text-silver a {
     border-color: var(--color-main-dark);
 }
 
-// The template removes the focus ring from the FAQ; keyboard users need to see where they are
-.accordion-button:focus-visible {
-    outline: 2px solid var(--color-main-dark);
-    outline-offset: 2px;
-    z-index: 3;
-}
 
 // Menu: the same on every page. On large screens the small logo, the main menu and the button right below the top line;
 // on a phone the logo and the template's menu button, which opens a panel from the side

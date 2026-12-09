@@ -23,6 +23,4 @@ process:
 klachten:
   title: "Ik zoek naar duurzame oplossingen voor klachten als"
   
-faq:
-  title: "Veelgestelde vragen"
 ---

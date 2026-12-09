@@ -5,14 +5,14 @@ theme = "herbbalans"
 # Dates in front matter without a time zone are Dutch time, so posts dated ahead appear at the right moment
 timeZone = "Europe/Amsterdam"
 
-# The faq, klachten and proces pages are only content for /leefstijl/: don't publish them as separate pages
+# The klachten and proces pages are only content for /leefstijl/: don't publish them as separate pages
 disableKinds = ["taxonomy", "term", "rss"]
 
 [[cascade]]
   [cascade.build]
     render = "never"
   [cascade.target]
-    path = "{/faq,/faq/**,/klachten,/klachten/**,/proces,/proces/**}"
+    path = "{/klachten,/klachten/**,/proces,/proces/**}"
 
 # Main menu: the site's main areas. Massage and Blog get weights 20 and 30 once those pages exist.
 [[menus.main]]
@@ -45,10 +45,6 @@ disableKinds = ["taxonomy", "term", "rss"]
   name = "Ervaringen"
   url = "#ervaringen"
   weight = 60
-[[menus.leefstijlcoaching]]
-  name = "Vragen"
-  url = "#vragen"
-  weight = 70
 [[menus.leefstijlcoaching]]
   name = "Contact"
   url = "#contact"

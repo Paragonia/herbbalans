@@ -87,7 +87,7 @@ in an agent's private memory.
 - The home page is a short welcome (`layouts/index.html`, `layouts/partials/home/`): the hero, an Over mij teaser
   (portrait and `summary` from `content/over-mij.md`) and a card per service (`aanbod.items` in `content/_index.md`;
   add massage there once its page exists). Old links to `/#section` forward to `/leefstijl/#section`.
-- The `faq`, `klachten` and `proces` pages are only content for the lifestyle coaching page: a `cascade` in `hugo.toml`
+- The `klachten` and `proces` pages are only content for the lifestyle coaching page: a `cascade` in `hugo.toml`
   stops Hugo from publishing them as separate pages, and taxonomies and RSS are disabled. Select such pages with an
   exact match (`where .Site.RegularPages "Section" "klachten"`), never with `"in"`: that also matches top-level pages.
 - The menu has two levels, both in `hugo.toml`. The main menu (`[[menus.main]]`, `partials/header/menu-links.html`)
