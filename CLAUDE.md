@@ -1,0 +1,63 @@
+# HerbBalans website
+
+Hugo site for HerbBalans, a lifestyle coaching and herbalist practice. Content is in Dutch.
+Pushing to `main` deploys straight to https://herbbalans.nl via GitHub Pages (`.github/workflows/hugo.yaml`).
+
+This file holds the decisions and lessons learned for this project. Every agent working on the site
+must follow them. When a new decision is made, add it here (with a short "why") instead of keeping it
+in an agent's private memory.
+
+## Workflow
+
+- Commit only when asked, and never push without being asked: a push to `main` goes live immediately.
+- Check visual changes in a real browser at desktop (1440px) and phone (390px) width before calling
+  them done. Sections use a `fade-in` effect, so force `.fade-in` elements visible before taking screenshots.
+- When restructuring markup, the rendered page should stay pixel-identical unless a visual change is intended.
+
+## Build
+
+- Hugo 0.172.0 in CI. Sass is compiled with **Dart Sass** (`css.Sass` with `transpiler: dartsass`); newer
+  Hugo no longer includes LibSass. Locally you need `brew install sass/sass/sass`.
+- Bootstrap comes from npm and is mounted in `hugo.toml` (`node_modules/bootstrap/scss` → `assets/sass/bootstrap`).
+  Its deprecation warnings are silenced in `themes/herbbalans/layouts/partials/head/css.html`.
+
+## Theme and the purchased template
+
+- The theme is based on the ThemeForest template *Wivana* (see README). Its license forbids redistribution,
+  and this repository is public: **never commit the template files**. A local copy may live in
+  `reference/wivana-template/`, which is git-ignored.
+- Leave the template's own styles (`assets/sass/theme/style.scss`, `border.scss`) as they are. Put site changes
+  in `assets/sass/custom.scss`, and in `assets/css/overrides.css` when they need Hugo-processed image URLs.
+
+## Design
+
+- **Warm and sunny, never muddy.** Photos get a warm brown shade (`--warm-shade` in `custom.scss`), not the
+  template's flat dark green overlay. Shade only where text sits (a gradient or oval behind the text) and
+  let the rest of the photo stay bright.
+- Improve photos at build time with Hugo image filters (see `.bg-ceo` in `overrides.css`); never edit the
+  originals in `assets/images/`.
+- On dark backgrounds use the honey-cream logo `logo-light.png` and cream text (`--color-cream`, `.c-cream`).
+  The green `logo.png` is for light backgrounds. Use a soft warm glow, not a hard black shadow.
+- Resize images to the size they are shown at, for example a 160px avatar from a 480px crop, not the full-size original.
+
+## Behaviour
+
+- **Never scroll or jump the page on its own.** No `scrollIntoView`, `window.scrollTo` or anchor jumps in
+  interactions, and use `focus({ preventScroll: true })` when moving focus. Content expands in place and the
+  visitor decides when to scroll. Bootstrap enables `scroll-behavior: smooth`, so when testing, set up
+  scroll positions with `behavior: 'instant'` before measuring.
+- Respect `prefers-reduced-motion` in animations.
+
+## Structure and accessibility
+
+- The home page is one `<article>` with a `<section>` per block, section titles as `<h2>` and item titles as
+  `<h3>`, so Safari Reader, search engines and screen readers see the whole page. Headings that replace the
+  template's `div`/`span` titles use `.heading-plain` to keep the original layout.
+
+## Content
+
+- **Klachten** (`content/klachten/`): `title` and `summary` show in the block on the home page, ordered by `weight`;
+  only the first 6 are shown, each with a fixed icon. Body text below the front matter makes the block
+  clickable: it unfolds into a panel below its row without changing the size of other blocks.
+- Writing tone: personal and warm, addressing the reader as "je", while showing factual knowledge.
+  Check Dutch grammar and readability when adding text.
