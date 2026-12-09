@@ -17,6 +17,7 @@ Download it from the Envato account that bought it and put the `HTML_Template` f
 Make sure Hugo is [installed](https://gohugo.io/installation/)
 
 - `hugo server -D --disableFastRender`
+- Open http://localhost:1313
 
 ## Tools
 ```
