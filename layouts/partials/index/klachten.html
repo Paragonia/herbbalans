@@ -29,7 +29,7 @@
                     "border-bottom border-lg-bottom-0"
                     "border-lg-left border-bottom border-lg-bottom-0"
                 }}
-                {{ range $index, $element := first 6 (sort (where .Site.RegularPages "Section" "in" "klachten") "Weight") }}
+                {{ range $index, $element := first 6 (sort (where .Site.RegularPages "Section" "klachten") "Weight") }}
                     {{ $expandable := $element.Content }}
                     <div class="col klacht {{ if $expandable }}klacht-expandable {{ end }}d-flex flex-column align-items-center border-bottom {{index $styles $index}} border-white">
                         <div class="mt-4">

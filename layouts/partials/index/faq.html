@@ -27,7 +27,7 @@
                         </h2>
                     </div>
                     <div class="accordion mt-5" id="wivanaAccordion">
-                        {{ range $index, $element := sort (where .Site.RegularPages "Section" "in" "faq") "Weight" }}
+                        {{ range $index, $element := sort (where .Site.RegularPages "Section" "faq") "Weight" }}
                             <div class="accordion-item fade-in" data-delay="{{ math.Mul $index 100 }}">
                                 <h3 class="accordion-header" id="heading{{$index}}">
                                     <button
