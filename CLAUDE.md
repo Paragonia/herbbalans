@@ -90,6 +90,9 @@ in an agent's private memory.
   `scroll-margin-top` of `--sticky-nav-height` so menu links stop just below it. There is room for one menu: the
   page's sections if it has them, otherwise the main menu. Keep the bar solid: a see-through bar with `backdrop-filter` flickers in Safari
   while sections fade in underneath.
+- Only the home page has the large hero with the welcome text and subheading. Every other page, including the service
+  pages (lifestyle coaching, later massage) and the blog, gets the same shorter banner, so the top of the site stays
+  recognisable.
 - Pages other than the home page use `partials/page-banner.html` (the template's inner page banner: header and title;
   no breadcrumb, since the site is one level deep and the menu marks the current page) and put their content in `.page-content`, a readable text column. `layouts/404.html` uses the same layout;
   GitHub Pages shows it for every unknown address, so all its links and assets must use root-relative URLs.

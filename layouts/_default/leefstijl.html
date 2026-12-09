@@ -1,15 +1,8 @@
 {{ define "main" }}
-
-{{ partial "header/sticky-nav.html" . }}
+{{- /* The same banner as every page except the home page; the sections follow */}}
+{{ partial "page-banner.html" (dict "page" .) }}
 
 <article>
-<div class="bg-hero">
-    <div class="overlay-hero">
-        <header>{{ partial "header/navbar.html" . }}</header>
-        {{ partial "index/hero.html" . }}
-    </div>
-</div>
-
 {{ partial "index/about.html" . }}
 {{ partial "index/quote.html" . }}
 {{ partial "index/proces.html" . }}
