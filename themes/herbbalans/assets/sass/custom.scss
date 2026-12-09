@@ -24,23 +24,23 @@
 // The header photo is the same on every page: the banners on other pages show the top strip of the home page's
 // hero. So every page scales the photo by the same rule instead of "cover", which would scale it to each box:
 // as tall as --hero-height (the tallest the home hero gets in that width range), and at least as wide as the screen.
-// Measured maxima: 999px (<576), 912px (576-991), 1123px (992-1199), 1027px (1200+). When the home hero's content
+// Measured maxima: 810px (<576), 723px (576-991), 877px (992-1199), 781px (1200+). When the home hero's content
 // changes, check that --hero-height is still at least as tall as the hero at every width.
 :root {
-    --hero-height: 1010px;
+    --hero-height: 820px;
     --hero-photo-ratio: 1.481; // bg-1.jpg is 3199 x 2160
 }
 
 @media (min-width: 576px) {
-    :root { --hero-height: 930px; }
+    :root { --hero-height: 735px; }
 }
 
 @media (min-width: 992px) {
-    :root { --hero-height: 1140px; }
+    :root { --hero-height: 890px; }
 }
 
 @media (min-width: 1200px) {
-    :root { --hero-height: 1040px; }
+    :root { --hero-height: 795px; }
 }
 
 .bg-hero {
@@ -68,10 +68,6 @@
             rgba(var(--warm-shade), .4) calc(var(--hero-height) * .35),
             rgba(var(--warm-shade), .68) var(--hero-height));
     }
-}
-
-.header-logo {
-    filter: drop-shadow(0 1px 8px rgba(var(--warm-shade), .35));
 }
 
 // Zoom in on the photo so the bee sits beside the portrait instead of behind it
@@ -379,8 +375,8 @@ footer .text-silver a {
     z-index: 3;
 }
 
-// Menu: on large screens a row of links with the button, right below the top line, and the logo below it;
-// on a phone the template's menu button opens a panel from the side
+// Menu: the same on every page. On large screens the small logo, the main menu and the button right below the top line;
+// on a phone the logo and the template's menu button, which opens a panel from the side
 .site-nav {
     .nav-link {
         font-family: 'Lato';
@@ -401,19 +397,14 @@ footer .text-silver a {
     }
 
     .navbar-toggler {
-        align-self: flex-start;
-        margin-top: 1.25rem;
+        align-self: center;
     }
 }
 
 @media (min-width: 992px) {
-    // Bootstrap turns off wrapping here; we need it to put the logo on its own row
+    // Bootstrap turns off wrapping here; we need it to put the section menu on its own row
     .site-nav > .container-lg {
         flex-wrap: wrap;
-    }
-
-    .site-nav .navbar-brand:not(.brand-small) {
-        flex-basis: 100%;
     }
 
     .site-nav .btn-light {
@@ -521,11 +512,6 @@ article [id],
 .page-banner {
     .overlay-hero {
         padding-bottom: 48px;
-    }
-
-    .header-logo {
-        width: 240px;
-        height: 110px;
     }
 }
 
@@ -696,11 +682,6 @@ article [id],
     .site-nav .brand-small {
         flex: 1 1 0;
         padding: 12px 0;
-    }
-
-    .site-nav .brand-small ~ .navbar-toggler {
-        margin-top: 0;
-        align-self: center;
     }
 }
 

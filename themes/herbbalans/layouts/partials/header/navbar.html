@@ -25,23 +25,10 @@
     </div>
 </div>
 <nav class="navbar navbar-expand-lg navbar-dark lato site-nav" aria-label="Hoofdmenu">
-    {{- /* On large screens: the main menu and button, then the page's section menu, then on the home page the large logo.
+    {{- /* The same on every page. On large screens: logo, main menu and button, then the page's section menu.
            On a phone: logo and menu button */}}
     <div class="container-lg">
-        {{- /* The large logo only on the home page; elsewhere a small horizontal one at the start of the menu row */}}
-        {{ if .IsHome }}
-        <a class="navbar-brand ms-0 ms-sm-3 ms-lg-0 order-lg-4" href="{{ "/" | relURL }}">
-            {{ with resources.Get "images/logo-light.png" }}
-            {{ with .Resize (printf "%dx%d webp" .Width .Height) }}
-            <img
-                    src="{{ .RelPermalink }}"
-                    alt="HerbBalans logo"
-                    class="d-inline-block align-text-top header-logo"
-            />
-            {{ end }}
-            {{ end }}
-        </a>
-        {{ else }}
+        {{- /* The small horizontal logo at the start of the menu row, on every page */}}
         <a class="navbar-brand brand-small ms-0 ms-sm-3 ms-lg-0 order-lg-0" href="{{ "/" | relURL }}">
             {{ with resources.Get "images/logo-light-horizontal.png" }}
             {{ with .Resize "400x webp" }}
@@ -49,7 +36,6 @@
             {{ end }}
             {{ end }}
         </a>
-        {{ end }}
 
         <button
                 class="navbar-toggler me-3"

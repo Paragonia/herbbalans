@@ -44,8 +44,8 @@ in an agent's private memory.
 - Improve photos at build time with Hugo image filters (see `.bg-ceo` in `overrides.css`); never edit the
   originals in `assets/images/`.
 - On dark backgrounds use the honey-cream logo `logo-light.png` and cream text (`--color-cream`, `.c-cream`).
-  The large stacked logo appears only on the home page; other pages and the compact menu bar use the small
-  `logo-light-horizontal.png` (the same shapes, scale beside the text) at the start of the menu row.
+  The header is the same on every page: the small `logo-light-horizontal.png` (the same shapes, scale beside the text)
+  at the start of the menu row, also in the compact menu bar. The large stacked logo appears only in the footer.
   The green `logo.png` is for light backgrounds. Use a soft warm glow, not a hard black shadow.
 - Resize images to the size they are shown at, for example a 160px avatar from a 480px crop, not the full-size original.
 
@@ -97,9 +97,9 @@ in an agent's private memory.
   `scroll-margin-top` of `--sticky-nav-height` so menu links stop just below it. There is room for one menu: the
   page's sections if it has them, otherwise the main menu. Keep the bar solid: a see-through bar with `backdrop-filter` flickers in Safari
   while sections fade in underneath.
-- Only the home page has the large hero with the welcome text and subheading. Every other page, including the service
-  pages (lifestyle coaching, later massage) and the blog, gets the same shorter banner, so the top of the site stays
-  recognisable.
+- Every page has the same header (top bar, menu row with the small logo, and the section row where a page has one).
+  Below it, the home page shows the welcome text and contact buttons; every other page, including the service pages
+  (lifestyle coaching, later massage) and the blog, shows its title. This keeps the top of the site recognisable.
 - Give every page a `title` and `description` in its front matter: `head.html` uses them for the browser title,
   search engines and link previews (WhatsApp, Facebook, LinkedIn), with a canonical address per page.
 - Pages other than the home page use `partials/page-banner.html` (the template's inner page banner: header and title;
