@@ -43,7 +43,8 @@ in an agent's private memory.
   top strip of the home page's hero. All pages scale the photo by the same rule, based on `--hero-height` in
   `custom.scss` (the tallest the home hero gets per width range), not `cover`. When the home hero's content or the
   photo changes, check `--hero-height` and `--hero-photo-ratio` so the photo still covers the hero at every width.
-- Improve photos at build time with Hugo image filters (see `.bg-ceo` in `overrides.css`); never edit the
+- Improve photos at build time with Hugo image filters in `overrides.css` (for example `images.Sigmoid` against haze,
+  `images.Saturation` and `images.ColorBalance` for warmth); never edit the
   originals in `assets/images/`.
 - On dark backgrounds use the honey-cream logo `logo-light.png` and cream text (`--color-cream`, `.c-cream`).
   The header is the same on every page: the small `logo-light-horizontal.png` (the same shapes, scale beside the text)

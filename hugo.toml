@@ -30,10 +30,6 @@ disableKinds = ["taxonomy", "term", "rss"]
   url = "#doel"
   weight = 10
 [[menus.leefstijlcoaching]]
-  name = "Missie"
-  url = "#missie"
-  weight = 20
-[[menus.leefstijlcoaching]]
   name = "Aanpak"
   url = "#aanpak"
   weight = 30

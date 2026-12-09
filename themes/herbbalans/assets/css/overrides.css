@@ -6,23 +6,6 @@
   {{ end }}
 {{ end }}
 
-{{ with resources.Get "images/ceo.jpg" }}
-  {{/* Clear the haze from the photo: an S-curve for deeper darks and brighter highlights, more colour, a little warmer */}}
-  {{ with .Filter (images.Sigmoid 0.5 8) (images.Saturation 30) (images.ColorBalance 8 3 -6) }}
-    {{ with .Resize "2048x webp q80" }}
-      {{/* Shade only directly behind the text, like the hero, so the rest of the photo stays bright */}}
-      .bg-ceo {
-        background-image: radial-gradient(ellipse 36% 80% at 50% 50%, rgba(var(--warm-shade), .55) 0%, rgba(var(--warm-shade), .4) 50%, rgba(var(--warm-shade), 0) 100%), url('{{ .RelPermalink }}');
-      }
-      @media (max-width: 767.98px) {
-        .bg-ceo {
-          background-image: linear-gradient(180deg, rgba(var(--warm-shade), .5) 0%, rgba(var(--warm-shade), .42) 45%, rgba(var(--warm-shade), .2) 62%, rgba(var(--warm-shade), .38) 100%), url('{{ .RelPermalink }}');
-        }
-      }
-    {{ end }}
-  {{ end }}
-{{ end }}
-
 {{ with resources.Get "images/choose.jpg" }}
   {{ with .Resize (printf "%dx%d webp" .Width .Height) }}
     .bg-choose-us {

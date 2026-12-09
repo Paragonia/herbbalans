@@ -20,10 +20,6 @@ about:
 process:
   title: "Stappen naar je balans"
 
-quote:
-    title: "Meester Herborist en orthomoleculair adviseur"
-    text: "Mijn missie is om mensen te helpen begrijpen wat de bron is van hun klachten, en deze klachten op natuurlijke wijze, door leefstijl en/of kruiden, te behandelen." 
-
 klachten:
   title: "Ik zoek naar duurzame oplossingen voor klachten als"
   

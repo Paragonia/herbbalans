@@ -70,24 +70,6 @@
     }
 }
 
-// Zoom in on the photo so the bee sits beside the portrait instead of behind it
-.bg-ceo {
-    background-size: 160% auto;
-    background-position: 16% 57%;
-}
-
-@media (max-width: 767.98px) {
-    .bg-ceo {
-        background-size: cover;
-        background-position: 31% center;
-    }
-}
-
-// Quote over a bright photo: a soft warm shadow keeps the text readable
-.bg-ceo .c-cream {
-    text-shadow: 0 1px 12px rgba(var(--warm-shade), .75), 0 0 2px rgba(var(--warm-shade), .5);
-}
-
 .bg-hero, .bg-darker {
     // Buttons, the round social icons and the menu keep their own colours
     a:not([class*="btn-"]):not(.icon-circle-32):not(.nav-link) {
@@ -703,4 +685,25 @@ article [id],
     font-size: 16px;
     line-height: 1.7;
     color: var(--heading-color);
+}
+
+// A quote in page text, such as the mission on Over mij
+.page-content blockquote {
+    margin: 2rem 0;
+    padding: .25rem 0 .25rem 1.5rem;
+    border-left: 3px solid var(--color-main-dark);
+    font-family: 'Philosopher';
+    font-size: 24px;
+    line-height: 1.45;
+    color: var(--heading-color);
+
+    p:last-child {
+        margin-bottom: 0;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .page-content blockquote {
+        font-size: 20px;
+    }
 }

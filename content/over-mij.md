@@ -10,6 +10,8 @@ contactButtons: true
 
 Hoi, ik ben Monika Bartok, Meester Herborist en orthomoleculair adviseur. In mijn praktijk in Twisk, of online, help ik mensen hun klachten te begrijpen en ze op een natuurlijke manier aan te pakken.
 
+> Mijn missie is om mensen te helpen begrijpen wat de bron is van hun klachten, en deze klachten op natuurlijke wijze, door leefstijl en/of kruiden, te behandelen.
+
 ## Mijn aanpak
 
 Ik ga samen met jou op zoek naar de oorzaak van je klachten. Het belangrijkste is terug naar de basis: terug naar de natuur, terug naar jezelf. Zo werken we aan je eigen balans, op een manier die bij jou past en die je volhoudt.
