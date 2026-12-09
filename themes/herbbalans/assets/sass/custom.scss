@@ -440,11 +440,12 @@ footer .text-silver a {
     right: 0;
     z-index: 1030;
     height: var(--sticky-nav-height);
-    background-color: rgba(var(--warm-shade), .9);
-    backdrop-filter: blur(8px);
+    // A solid colour: a see-through, blurred bar flickers in Safari while the sections below fade in
+    background-color: #3A3022;
     box-shadow: 0 2px 16px rgba(var(--warm-shade), .25);
     transform: translateY(-100%);
     transition: transform .35s ease;
+    will-change: transform;
 
     &.is-visible {
         transform: none;

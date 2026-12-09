@@ -77,7 +77,8 @@ in an agent's private memory.
 - Once the large header has scrolled out of view, a compact menu bar (`partials/header/sticky-nav.html`) slides in at
   the top. It lies over the page so the content never shifts, is `inert` while hidden, and sections get a
   `scroll-margin-top` of `--sticky-nav-height` so menu links stop just below it. Both menus share
-  `partials/header/menu-links.html`.
+  `partials/header/menu-links.html`. Keep the bar solid: a see-through bar with `backdrop-filter` flickers in Safari
+  while sections fade in underneath.
 - The home page is one `<article>` with a `<section>` per block, section titles as `<h2>` and item titles as
   `<h3>`, so Safari Reader, search engines and screen readers see the whole page. Headings that replace the
   template's `div`/`span` titles use `.heading-plain` to keep the original layout.
