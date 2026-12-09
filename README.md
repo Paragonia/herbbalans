@@ -19,6 +19,15 @@ Make sure Hugo is [installed](https://gohugo.io/installation/)
 - `hugo server -D --disableFastRender`
 - Open http://localhost:1313
 
+## Checking links
+
+Before deploying, GitHub checks the built site for broken internal links and images. To run the same check locally:
+
+```
+hugo -d /tmp/herbbalans
+python3 tools/check-links.py /tmp/herbbalans https://herbbalans.nl/
+```
+
 ## Tools
 ```
 brew install hugo

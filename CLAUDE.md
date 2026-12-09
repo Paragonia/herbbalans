@@ -13,8 +13,10 @@ in an agent's private memory.
 - Check visual changes in a real browser at desktop (1440px) and phone (390px) width before calling
   them done. Sections use a `fade-in` effect, so force `.fade-in` elements visible before taking screenshots.
 - When restructuring markup, the rendered page should stay pixel-identical unless a visual change is intended.
-- Check every page (also at phone width) for files that fail to load and images that don't show, not only the page
-  you changed: a partial moved to another page broke its images once.
+- `tools/check-links.py` checks the built site for internal links, images, anchors and stylesheet `url()`s that point
+  nowhere. The GitHub workflow runs it after building and stops the deploy when something is broken; run it locally
+  too (`hugo -d /tmp/site && python3 tools/check-links.py /tmp/site https://herbbalans.nl/`). It once caught icons that
+  broke when a partial moved to another page. Still check the pages visually at desktop and phone width.
 
 ## Build
 
@@ -31,7 +33,8 @@ in an agent's private memory.
 - The theme is based on the ThemeForest template *Wivana* (see README). Its license forbids redistribution,
   and this repository is public: **never commit the template files**. A local copy may live in
   `reference/wivana-template/`, which is git-ignored.
-- Leave the template's own styles (`assets/sass/theme/style.scss`, `border.scss`) as they are. Put site changes
+- Leave the template's own styles (`assets/sass/theme/style.scss`, `border.scss`) as they are; only fix outright bugs
+  there (such as a wrong image path). Put site changes
   in `assets/sass/custom.scss`, and in `assets/css/overrides.css` when they need Hugo-processed image URLs.
 
 ## Design

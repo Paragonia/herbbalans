@@ -65,6 +65,9 @@ jobs:
             --gc \
             --minify \
             --baseURL "https://herbbalans.nl/"
+      - name: Check links
+        # Stops the deploy when a page links to an image, page or anchor that doesn't exist
+        run: python3 tools/check-links.py public https://herbbalans.nl/
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
