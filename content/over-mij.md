@@ -1,8 +1,8 @@
 ---
 title: "Over mij"
 description: "Monika Bartok, herborist en orthomoleculair adviseur in Twisk"
-# Draft: only visible with `hugo server -D`, not published until the text is final
-draft: true
+image: "images/monika.png"
+imageAlt: "Monika Bartok"
 contactButtons: true
 ---
 

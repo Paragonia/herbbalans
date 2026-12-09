@@ -3,6 +3,14 @@
 <article class="bg-subtle w-100">
     <div class="width-base">
         <div class="container page-content">
+            {{- /* An optional image beside the start of the text: image (in assets) and imageAlt in the front matter */}}
+            {{ with .Params.image }}
+                {{ with resources.Get . }}
+                    {{ with .Fill "640x640 webp" }}
+                        <img src="{{ .RelPermalink }}" alt="{{ $.Params.imageAlt }}" width="320" height="320" class="page-portrait" />
+                    {{ end }}
+                {{ end }}
+            {{ end }}
             {{ .Content }}
             {{- /* Set contactButtons: true in the front matter to end the page with the contact buttons */}}
             {{ if .Params.contactButtons }}
