@@ -200,3 +200,53 @@ document.addEventListener("DOMContentLoaded", () => {
   const toggler = document.querySelector(".navbar-toggler");
   toggler.focus = () => HTMLElement.prototype.focus.call(toggler, { preventScroll: true });
 });
+
+// Menu links glide to their section at a calm pace instead of jumping, so the visitor keeps their bearings.
+// The browser's own smooth scroll is too fast over a long page. Visitors who prefer reduced motion go there directly.
+document.addEventListener("DOMContentLoaded", () => {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  let frame = null;
+
+  const stop = () => {
+    if (frame) cancelAnimationFrame(frame);
+    frame = null;
+  };
+  // The visitor takes over as soon as they scroll themselves
+  ["wheel", "touchstart", "keydown"].forEach((type) => window.addEventListener(type, stop, { passive: true }));
+
+  const glideTo = (target) => {
+    stop();
+    const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+    const maxY = document.documentElement.scrollHeight - window.innerHeight;
+    const to = Math.min(maxY, Math.max(0, target.getBoundingClientRect().top + window.scrollY - margin));
+    const from = window.scrollY;
+    const distance = to - from;
+    if (reduceMotion.matches || Math.abs(distance) < 2) {
+      window.scrollTo({ top: to, behavior: "instant" });
+      return;
+    }
+    const duration = Math.min(1200, Math.max(500, 400 + Math.abs(distance) * 0.12));
+    const start = performance.now();
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / duration);
+      window.scrollTo({ top: from + distance * easeInOut(t), behavior: "instant" });
+      frame = t < 1 ? requestAnimationFrame(step) : null;
+    };
+    frame = requestAnimationFrame(step);
+  };
+
+  document.querySelectorAll(".site-nav .nav-link").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      const url = new URL(link.href);
+      const target = url.pathname === location.pathname && url.hash && document.getElementById(url.hash.slice(1));
+      if (!target) return;
+      event.preventDefault();
+      history.pushState(null, "", url.hash);
+      glideTo(target);
+      // Keyboard and screen reader users continue from the chosen section
+      if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+      target.focus({ preventScroll: true });
+    });
+  });
+});

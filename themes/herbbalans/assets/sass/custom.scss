@@ -422,3 +422,8 @@ footer .text-silver a {
         }
     }
 }
+
+// Sections receive focus after a menu link, for keyboard users; that focus needs no visible ring
+[id][tabindex="-1"]:focus {
+    outline: none;
+}

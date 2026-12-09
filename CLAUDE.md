@@ -59,7 +59,9 @@ in an agent's private memory.
   visitor decides when to scroll. Bootstrap enables `scroll-behavior: smooth`, so when testing, set up
   scroll positions with `behavior: 'instant'` before measuring.
 - Respect `prefers-reduced-motion` in animations.
-- Menu links are a visitor's explicit choice, so jumping to a section is fine there. On a phone, Bootstrap puts focus back on
+- Menu links are a visitor's explicit choice, so moving to a section is fine there. They glide at a calm,
+  distance-based pace (`main.js`), because the browser's own smooth scroll is too fast on this long page; the glide
+  stops as soon as the visitor scrolls, and visitors who prefer reduced motion go there directly. On a phone, Bootstrap puts focus back on
   the menu button when the panel closes; `main.js` makes that focus move without scrolling, so the page stays on the chosen section.
 - Content must be visible without JavaScript. The `fade-in` effect only hides content when a script in
   `head.html` has added `js-fade` to `<html>`, which happens only if scripts run and the visitor doesn't prefer reduced motion.
