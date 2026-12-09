@@ -6,11 +6,11 @@
                 <div class="col">
                     <div>
                         <a href="#">
-                            {{ with resources.Get "images/logo.png" }}
+                            {{ with resources.Get "images/logo-light.png" }}
                             {{ with .Resize (printf "%dx%d webp" .Width .Height) }}
                             <img
                                     src="{{ .RelPermalink }}"
-                                    alt="wivana logo"
+                                    alt="HerbBalans logo"
                                     class="footer-logo"
                             />
                             {{ end }}
