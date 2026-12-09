@@ -5,7 +5,7 @@ description: "Herstel je balans met de kracht van natuur"
 hero:
   section: "HERBBALANS"
   title: "Herstel je balans met de kracht van natuur"
-  subtitle: "Balans = homeostase. Bij HerbBalans helpen we je om je interne balans, je homeostase te herstellen. Het belangrijkste hierbij is terug naar de basis, terug naar de natuur, terug naar jezelf. Je eigen balans."
+  subtitle: "Bij HerbBalans helpen we je om je interne balans te herstellen. Het belangrijkste hierbij is terug naar de basis, terug naar de natuur, terug naar jezelf. Je eigen balans."
 
 about:
   section: "DOEL"
@@ -16,8 +16,8 @@ about:
         title: "Begin bij de bron"
         description: "Ik help je om op duurzame manier je klachten te verminderen, doordat we deze aanpakken bij de bron, in plaats van door symptomen te onderdrukken."
       item2:
-        title: "Homeostase = balans"
-        description: "Het streven is om je inwendige balans, je homeostase te herstellen."
+        title: "Balans"
+        description: "Het streven is om je inwendige balans te herstellen."
     
 process:
   section: "AANPAK"
