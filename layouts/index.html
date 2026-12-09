@@ -1,8 +1,9 @@
 {{ define "main" }}
 
+<article>
 <div class="bg-hero">
     <div class="overlay-hero">
-        {{ partial "header/navbar.html" . }}
+        <header>{{ partial "header/navbar.html" . }}</header>
         {{ partial "index/hero.html" . }}
     </div>
 </div>
@@ -14,5 +15,6 @@
 {{ partial "index/tarieven.html" . }}
 {{ partial "index/ervaringen.html" . }}
 {{ partial "index/faq.html" . }}
+</article>
 
 {{ end }}

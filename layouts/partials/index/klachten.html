@@ -1,5 +1,5 @@
 <!-- Why Choose Us Start -->
-<div class="bg-complement position-relative">
+<section class="bg-complement position-relative">
     <div class="width-base">
     <div class="bg-choose-us width-base position-relative position-lg-absolute choose-position">
         <div class="fade-in">
@@ -7,9 +7,9 @@
                 <span class="icon-circle-17"><i class="fa-solid fa-plus"></i></span>
                 <span class="ms-2 philosopher fs-14 c-white">{{ .Params.Klachten.Section }}</span>
             </div>
-            <div class="title-about mt-1 mb-5 c-white w-80 mx-auto text-center">
+            <h2 class="title-about heading-plain mt-1 mb-5 c-white w-80 mx-auto text-center">
                 {{ .Params.Klachten.Title }}
-            </div>
+            </h2>
         </div>
         <div class="container px-0">
             <div class="row row-cols-1 row-cols-md-3 fade-in p-5">
@@ -39,7 +39,7 @@
                                     alt="choose"
                             />
                         </div>
-                        <p class="text-subtitle c-white text-center mt-3">{{ $element.Title }}</p>
+                        <h3 class="text-subtitle heading-plain c-white text-center mt-3 mb-3">{{ $element.Title }}</h3>
                         <p class="text-white text-center m-0 mb-lg-4">{{ $element.Summary }}</p>
                     </div>
                 {{ end }}
@@ -47,5 +47,5 @@
         </div>
     </div>
     </div>
-</div>
+</section>
 <!-- Why Choose Us End -->

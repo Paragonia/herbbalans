@@ -1,5 +1,5 @@
 <!-- FAQS Start -->
-<div class="bg-semi-white w-100">
+<section class="bg-semi-white w-100">
     <div class="width-base">
         <div class="container px-0">
             <div class="row row-cols-1 row-cols-lg-2">
@@ -22,14 +22,14 @@
                   ></span>
                             <span class="ms-2 philosopher fs-14 c-main">{{ .Params.Faq.Section }}</span>
                         </div>
-                        <div class="title-about c-semi-black">
+                        <h2 class="title-about heading-plain c-semi-black">
                             {{ .Params.Faq.Title }}
-                        </div>
+                        </h2>
                     </div>
                     <div class="accordion mt-5" id="wivanaAccordion">
                         {{ range $index, $element := sort (where .Site.RegularPages "Section" "in" "faq") "Weight" }}
                             <div class="accordion-item fade-in" data-delay="{{ math.Mul $index 100 }}">
-                                <span class="accordion-header" id="heading{{$index}}">
+                                <h3 class="accordion-header" id="heading{{$index}}">
                                     <button
                                         class="accordion-button"
                                         type="button"
@@ -40,7 +40,7 @@
                                     >
                                     {{ $element.Title }}
                                     </button>
-                                </span>
+                                </h3>
                                 <div
                                         id="collapse{{$index}}"
                                         class="accordion-collapse collapse"
@@ -58,5 +58,5 @@
             </div>
         </div>
     </div>
-</div>
+</section>
 <!-- FAQS End -->

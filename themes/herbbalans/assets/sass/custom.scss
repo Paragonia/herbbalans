@@ -43,3 +43,15 @@
     }
 }
 
+
+// Headings that replace the template's div/p/span titles, so they keep the same layout
+.heading-plain {
+    line-height: inherit;
+    margin-bottom: 0;
+}
+
+// The FAQ questions are h3 for structure, but must not pick up the theme's h3 font
+.accordion-header {
+    font: inherit;
+    letter-spacing: inherit;
+}
