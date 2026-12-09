@@ -76,10 +76,8 @@ in an agent's private memory.
   visitor decides when to scroll. Bootstrap enables `scroll-behavior: smooth`, so when testing, set up
   scroll positions with `behavior: 'instant'` before measuring.
 - Respect `prefers-reduced-motion` in animations.
-- Menu links are a visitor's explicit choice, so moving to a section is fine there. They glide at a calm,
-  distance-based pace (`main.js`), because the browser's own smooth scroll is too fast on this long page; the glide
-  stops as soon as the visitor scrolls, and visitors who prefer reduced motion go there directly. On a phone, Bootstrap puts focus back on
-  the menu button when the panel closes; `main.js` makes that focus move without scrolling, so the page stays on the chosen section.
+- On a phone, Bootstrap puts focus back on the menu button when the menu panel closes; `main.js` makes that focus
+  move without scrolling, so the page doesn't jump.
 - Content must be visible without JavaScript. The `fade-in` effect only hides content when a script in
   `head.html` has added `js-fade` to `<html>`, which happens only if scripts run and the visitor doesn't prefer reduced motion.
 
@@ -89,23 +87,20 @@ in an agent's private memory.
   matter and `layouts/_default/leefstijl.html`) and `/over-mij/`. Contact details stay in the home page's front matter.
 - The home page is a short welcome (`layouts/index.html`, `layouts/partials/home/`): the hero, an Over mij teaser
   (portrait and `summary` from `content/over-mij.md`) and a card per service (`aanbod.items` in `content/_index.md`;
-  add massage there once its page exists). Old links to `/#section` forward to `/leefstijl/#section`.
+  add massage there once its page exists).
 - The `klachten` and `proces` pages are only content for the lifestyle coaching page: a `cascade` in `hugo.toml`
   stops Hugo from publishing them as separate pages, and taxonomies and RSS are disabled. Select such pages with an
   exact match (`where .Site.RegularPages "Section" "klachten"`), never with `"in"`: that also matches top-level pages.
-- The menu has two levels, both in `hugo.toml`. The main menu (`[[menus.main]]`, `partials/header/menu-links.html`)
-  lists the main areas and marks the current page; only link pages that exist. A page with sections names its
-  section menu with `sectionMenu` in its front matter (for example `[[menus.leefstijlcoaching]]`, with `#id` links in
-  page order), rendered by `partials/header/section-links.html`. On large screens the main menu and the "Plan een
-  kennismaking" button sit right below the top line, the section menu as a quieter row below them, and the large
-  logo below that. On a phone the template's menu button opens a side panel with the main menu, the page's sections
-  under "Op deze pagina", and the contact buttons.
+- One menu on every page: the main menu (`[[menus.main]]` in `hugo.toml`, `partials/header/menu-links.html`) lists
+  the main areas and marks the current page; only link pages that exist. There is no menu of sections within a
+  page: the pages are short enough to scroll through. On large screens the small logo, the main menu and the
+  "Plan een kennismaking" button sit right below the top line. On a phone the template's menu button opens a side
+  panel with the main menu and the contact buttons.
 - Once the large header has scrolled out of view, a compact menu bar (`partials/header/sticky-nav.html`) slides in at
-  the top. It lies over the page so the content never shifts, is `inert` while hidden, and sections get a
-  `scroll-margin-top` of `--sticky-nav-height` so menu links stop just below it. There is room for one menu: the
-  page's sections if it has them, otherwise the main menu. Keep the bar solid: a see-through bar with `backdrop-filter` flickers in Safari
+  the top, with the main menu and the button. It lies over the page so the content never shifts and is `inert` while
+  hidden. Keep the bar solid: a see-through bar with `backdrop-filter` flickers in Safari
   while sections fade in underneath.
-- Every page has the same header (top bar, menu row with the small logo, and the section row where a page has one).
+- Every page has the same header (top bar and menu row with the small logo).
   Below it, the home page shows the welcome text and contact buttons; every other page, including the service pages
   (lifestyle coaching, later massage) and the blog, shows its title. This keeps the top of the site recognisable.
 - Link images and other files root-relative (`{{ "img/x.png" | relURL }}` or a resource's `.RelPermalink`), never

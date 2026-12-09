@@ -5,7 +5,6 @@ reach (inert) while hidden.
 */ -}}
 {{ $links := partial "contact-links.html" . }}
 <div class="sticky-nav" id="stickyNav" inert>
-    {{- /* While scrolling there is room for one menu: the page's sections if it has them, otherwise the main menu */}}
     <nav class="navbar navbar-expand-lg navbar-dark lato site-nav" aria-label="Menubalk">
         <div class="container-lg flex-nowrap">
             <a class="sticky-nav-logo" href="{{ "/" | relURL }}">
@@ -16,13 +15,9 @@ reach (inert) while hidden.
                 {{ end }}
             </a>
             <div class="d-none d-lg-flex flex-grow-1 ms-5">
-                {{ if .Params.sectionMenu }}
-                    {{ partial "header/section-links.html" . }}
-                {{ else }}
-                    {{ partial "header/menu-links.html" . }}
-                {{ end }}
+                {{ partial "header/menu-links.html" . }}
             </div>
-            <a href="{{ $links.whatsapp }}" class="btn-light d-none d-xl-inline-flex" target="_blank" rel="noopener">
+            <a href="{{ $links.whatsapp }}" class="btn-light d-none d-lg-inline-flex" target="_blank" rel="noopener">
                 <i class="fa-brands fa-whatsapp me-2" aria-hidden="true"></i>Plan een kennismaking
             </a>
             <button

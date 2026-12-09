@@ -3,8 +3,6 @@ title: "Leefstijlcoaching"
 description: "Leefstijlcoaching met voeding en kruiden: samen op zoek naar de oorzaak van je klachten"
 # Uses layouts/_default/leefstijl.html, with the sections in layouts/partials/leefstijl/
 layout: leefstijl
-# The section menu shown on this page (see hugo.toml)
-sectionMenu: leefstijlcoaching
 
 aanpak:
   title: "Herstellen van je inwendige balans"

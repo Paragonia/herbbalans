@@ -24,24 +24,6 @@ disableKinds = ["taxonomy", "term", "rss"]
   url = "/over-mij/"
   weight = 40
 
-# Section menu of the lifestyle coaching page, in page order; the page picks it with sectionMenu in its front matter
-[[menus.leefstijlcoaching]]
-  name = "Aanpak"
-  url = "#aanpak"
-  weight = 30
-[[menus.leefstijlcoaching]]
-  name = "Klachten"
-  url = "#klachten"
-  weight = 40
-[[menus.leefstijlcoaching]]
-  name = "Tarieven"
-  url = "#tarieven"
-  weight = 50
-[[menus.leefstijlcoaching]]
-  name = "Ervaringen"
-  url = "#ervaringen"
-  weight = 60
-
 [module]
   [[module.mounts]]
     source = "node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"

@@ -25,7 +25,7 @@
     </div>
 </div>
 <nav class="navbar navbar-expand-lg navbar-dark lato site-nav" aria-label="Hoofdmenu">
-    {{- /* The same on every page. On large screens: logo, main menu and button, then the page's section menu.
+    {{- /* The same on every page. On large screens: logo, main menu and button.
            On a phone: logo and menu button */}}
     <div class="container-lg">
         {{- /* The small horizontal logo at the start of the menu row, on every page */}}
@@ -68,12 +68,6 @@
             </div>
             <div class="offcanvas-body">
                 {{ partial "header/menu-links.html" . }}
-                {{ if .Params.sectionMenu }}
-                <div class="d-lg-none mt-4">
-                    <p class="philosopher fs-14 section-menu-label">OP DEZE PAGINA</p>
-                    {{ partial "header/section-links.html" . }}
-                </div>
-                {{ end }}
                 <div class="d-lg-none mt-4">
                     <p class="philosopher fs-18 mb-3">Plan een gratis kennismaking</p>
                     {{ partial "contact-buttons.html" (dict "variant" "dark") }}
@@ -86,12 +80,6 @@
                 <i class="fa-brands fa-whatsapp me-2" aria-hidden="true"></i>Plan een kennismaking
             </a>
         </div>
-
-        {{ if .Params.sectionMenu }}
-        <nav class="d-none d-lg-flex order-lg-3 section-row" aria-label="Op deze pagina">
-            {{ partial "header/section-links.html" . }}
-        </nav>
-        {{ end }}
     </div>
 </nav>
 <!-- Navbar End -->

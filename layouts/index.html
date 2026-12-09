@@ -1,12 +1,5 @@
 {{ define "main" }}
 
-{{- /* Old links to sections of the lifestyle coaching page, from when it was the home page, go there instead */}}
-{{ $sections := slice }}
-{{ range site.Menus.leefstijlcoaching }}{{ $sections = $sections | append .URL }}{{ end }}
-<script>
-  if ({{ $sections }}.includes(location.hash)) location.replace({{ "/leefstijl/" | relURL }} + location.hash);
-</script>
-
 {{ partial "header/sticky-nav.html" . }}
 
 <article>

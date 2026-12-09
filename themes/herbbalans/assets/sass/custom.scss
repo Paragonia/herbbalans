@@ -372,11 +372,6 @@ footer .text-silver a {
 }
 
 @media (min-width: 992px) {
-    // Bootstrap turns off wrapping here; we need it to put the section menu on its own row
-    .site-nav > .container-lg {
-        flex-wrap: wrap;
-    }
-
     .site-nav .btn-light {
         white-space: nowrap;
     }
@@ -470,12 +465,6 @@ footer .text-silver a {
     .sticky-nav {
         transition: none;
     }
-}
-
-// Sections stop just below the menu bar
-article [id],
-#contact {
-    scroll-margin-top: var(--sticky-nav-height);
 }
 
 // Pages other than the home page: a banner in the template's inner page style, with a smaller logo
@@ -576,23 +565,6 @@ article [id],
         text-decoration: underline;
         text-underline-offset: 6px;
     }
-}
-
-@media (min-width: 992px) {
-    .site-nav .section-row {
-        flex-basis: 100%;
-        margin-top: 8px;
-
-        .nav-link {
-            font-size: 14px;
-        }
-    }
-}
-
-.section-menu-label {
-    margin-bottom: .25rem;
-    color: var(--color-main-dark);
-    letter-spacing: .5px;
 }
 
 // Home page: Monika's portrait and the service cards
