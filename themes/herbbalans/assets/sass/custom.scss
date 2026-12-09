@@ -675,3 +675,10 @@ article [id],
         align-self: center;
     }
 }
+
+// In the horizontal logo the text sits at 56% of the image height; move it up so the text lines up
+// with the menu items and the menu button
+.site-nav .brand-small img,
+.sticky-nav-logo img {
+    transform: translateY(-10%);
+}
