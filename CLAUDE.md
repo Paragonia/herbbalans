@@ -74,6 +74,10 @@ in an agent's private memory.
   section's `id`. On large screens it sits in its own row right below the top line, with the "Plan een kennismaking"
   button, and the large logo goes on the row below (the template's spot beside the logo is too narrow). On a phone the
   template's menu button opens a side panel with the same links and the contact buttons.
+- Once the large header has scrolled out of view, a compact menu bar (`partials/header/sticky-nav.html`) slides in at
+  the top. It lies over the page so the content never shifts, is `inert` while hidden, and sections get a
+  `scroll-margin-top` of `--sticky-nav-height` so menu links stop just below it. Both menus share
+  `partials/header/menu-links.html`.
 - The home page is one `<article>` with a `<section>` per block, section titles as `<h2>` and item titles as
   `<h3>`, so Safari Reader, search engines and screen readers see the whole page. Headings that replace the
   template's `div`/`span` titles use `.heading-plain` to keep the original layout.

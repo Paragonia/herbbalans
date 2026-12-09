@@ -197,8 +197,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Bootstrap puts focus back on the menu button when the panel closes; without preventScroll that
   // would scroll the page back to the top instead of to the chosen section
-  const toggler = document.querySelector(".navbar-toggler");
-  toggler.focus = () => HTMLElement.prototype.focus.call(toggler, { preventScroll: true });
+  document.querySelectorAll(".navbar-toggler").forEach((toggler) => {
+    toggler.focus = () => HTMLElement.prototype.focus.call(toggler, { preventScroll: true });
+  });
 });
 
 // Menu links glide to their section at a calm pace instead of jumping, so the visitor keeps their bearings.
@@ -249,4 +250,16 @@ document.addEventListener("DOMContentLoaded", () => {
       target.focus({ preventScroll: true });
     });
   });
+});
+
+// Show the compact menu bar once the large header menu has scrolled out of view
+document.addEventListener("DOMContentLoaded", () => {
+  const bar = document.getElementById("stickyNav");
+  const headerMenu = document.querySelector("header .site-nav");
+  if (!bar || !headerMenu) return;
+  new IntersectionObserver(([entry]) => {
+    const show = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+    bar.classList.toggle("is-visible", show);
+    bar.inert = !show;
+  }).observe(headerMenu);
 });

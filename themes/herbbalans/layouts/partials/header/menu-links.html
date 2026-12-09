@@ -1,0 +1,8 @@
+{{- /* The links to the home page sections, from [[menus.main]] in hugo.toml. */ -}}
+<ul class="navbar-nav gap-lg-4">
+    {{- range site.Menus.main }}
+    <li class="nav-item">
+        <a class="nav-link" href="{{ .URL | relURL }}">{{ .Name }}</a>
+    </li>
+    {{- end }}
+</ul>

@@ -1,0 +1,37 @@
+{{- /*
+A compact menu bar that stays at the top of the window once the large header has scrolled out of view.
+It lies over the page, so showing it never moves the content. main.js shows it and keeps it out of
+reach (inert) while hidden.
+*/ -}}
+{{ $links := partial "contact-links.html" . }}
+<div class="sticky-nav" id="stickyNav" inert>
+    <nav class="navbar navbar-expand-lg navbar-dark lato site-nav" aria-label="Hoofdmenu">
+        <div class="container-lg flex-nowrap">
+            <a class="sticky-nav-logo" href="{{ "/" | relURL }}">
+                {{ with resources.Get "images/logo-light.png" }}
+                {{ with .Resize "240x webp" }}
+                <img src="{{ .RelPermalink }}" alt="HerbBalans logo" width="{{ .Width }}" height="{{ .Height }}" />
+                {{ end }}
+                {{ end }}
+            </a>
+            <div class="d-none d-lg-flex flex-grow-1 ms-5">
+                {{ partial "header/menu-links.html" . }}
+            </div>
+            <a href="{{ $links.whatsapp }}" class="btn-light d-none d-xl-inline-flex" target="_blank" rel="noopener">
+                <i class="fa-brands fa-whatsapp me-2" aria-hidden="true"></i>Plan een kennismaking
+            </a>
+            <button
+                    class="navbar-toggler d-lg-none"
+                    type="button"
+                    data-bs-toggle="offcanvas"
+                    data-bs-target="#offcanvasNavbar"
+                    aria-controls="offcanvasNavbar"
+                    aria-label="Menu openen"
+            >
+                <span class="navbar-toggler-icon"></span>
+                <span class="navbar-toggler-icon"></span>
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
+    </nav>
+</div>

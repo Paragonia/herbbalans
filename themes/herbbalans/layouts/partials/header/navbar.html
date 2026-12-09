@@ -69,13 +69,7 @@
                 ></button>
             </div>
             <div class="offcanvas-body">
-                <ul class="navbar-nav gap-lg-4">
-                    {{- range site.Menus.main }}
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ .URL | relURL }}">{{ .Name }}</a>
-                    </li>
-                    {{- end }}
-                </ul>
+                {{ partial "header/menu-links.html" . }}
                 <div class="d-lg-none mt-4">
                     <p class="philosopher fs-18 mb-3">Plan een gratis kennismaking</p>
                     {{ partial "contact-buttons.html" (dict "variant" "dark") }}

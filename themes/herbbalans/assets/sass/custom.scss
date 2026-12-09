@@ -427,3 +427,60 @@ footer .text-silver a {
 [id][tabindex="-1"]:focus {
     outline: none;
 }
+
+// Compact menu bar that stays at the top once the large header has scrolled away
+:root {
+    --sticky-nav-height: 64px;
+}
+
+.sticky-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1030;
+    height: var(--sticky-nav-height);
+    background-color: rgba(var(--warm-shade), .9);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 2px 16px rgba(var(--warm-shade), .25);
+    transform: translateY(-100%);
+    transition: transform .35s ease;
+
+    &.is-visible {
+        transform: none;
+    }
+
+    .navbar {
+        height: 100%;
+        padding: 0;
+    }
+
+    .navbar-toggler {
+        align-self: center;
+        margin-top: 0;
+    }
+
+    .btn-light {
+        padding: 8px 18px;
+        white-space: nowrap;
+    }
+}
+
+.sticky-nav-logo img {
+    display: block;
+    height: 40px;
+    width: auto;
+    filter: drop-shadow(0 1px 8px rgba(var(--warm-shade), .35));
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sticky-nav {
+        transition: none;
+    }
+}
+
+// Sections stop just below the menu bar
+article [id],
+#contact {
+    scroll-margin-top: var(--sticky-nav-height);
+}
