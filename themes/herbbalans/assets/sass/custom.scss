@@ -490,7 +490,7 @@ article [id],
 .page-banner {
     .overlay-hero {
         background: rgba(var(--warm-shade), .55);
-        padding-bottom: 72px;
+        padding-bottom: 48px;
     }
 
     .header-logo {
@@ -500,28 +500,7 @@ article [id],
 }
 
 .page-banner-title {
-    padding-top: 24px;
-}
-
-.breadcrumb-trail {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    margin: 24px 0 0;
-    padding: 0;
-    list-style: none;
-    color: var(--color-cream);
-
-    li + li::before {
-        content: "\2192";
-        margin-right: 12px;
-    }
-
-    a {
-        color: inherit;
-        text-decoration: underline;
-        text-underline-offset: 4px;
-    }
+    padding-top: 8px;
 }
 
 // Readable text on inner pages

@@ -90,8 +90,8 @@ in an agent's private memory.
   `scroll-margin-top` of `--sticky-nav-height` so menu links stop just below it. There is room for one menu: the
   page's sections if it has them, otherwise the main menu. Keep the bar solid: a see-through bar with `backdrop-filter` flickers in Safari
   while sections fade in underneath.
-- Pages other than the home page use `partials/page-banner.html` (the template's inner page banner: header, title and
-  breadcrumb) and put their content in `.page-content`, a readable text column. `layouts/404.html` uses the same layout;
+- Pages other than the home page use `partials/page-banner.html` (the template's inner page banner: header and title;
+  no breadcrumb, since the site is one level deep and the menu marks the current page) and put their content in `.page-content`, a readable text column. `layouts/404.html` uses the same layout;
   GitHub Pages shows it for every unknown address, so all its links and assets must use root-relative URLs.
 - The lifestyle coaching page is one `<article>` with a `<section>` per block, section titles as `<h2>` and item titles as
   `<h3>`, so Safari Reader, search engines and screen readers see the whole page. Headings that replace the
