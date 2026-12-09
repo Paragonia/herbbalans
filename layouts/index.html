@@ -1,9 +1,8 @@
 {{ define "main" }}
 
-{{- /* Old links to sections of the lifestyle coaching page, from when it was the home page, go there instead.
-       #contact stays: the footer with the contact details is on every page */}}
+{{- /* Old links to sections of the lifestyle coaching page, from when it was the home page, go there instead */}}
 {{ $sections := slice }}
-{{ range site.Menus.leefstijlcoaching }}{{ if ne .URL "#contact" }}{{ $sections = $sections | append .URL }}{{ end }}{{ end }}
+{{ range site.Menus.leefstijlcoaching }}{{ $sections = $sections | append .URL }}{{ end }}
 <script>
   if ({{ $sections }}.includes(location.hash)) location.replace({{ "/leefstijl/" | relURL }} + location.hash);
 </script>

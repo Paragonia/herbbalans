@@ -45,10 +45,6 @@ disableKinds = ["taxonomy", "term", "rss"]
   name = "Ervaringen"
   url = "#ervaringen"
   weight = 60
-[[menus.leefstijlcoaching]]
-  name = "Contact"
-  url = "#contact"
-  weight = 80
 
 [module]
   [[module.mounts]]
