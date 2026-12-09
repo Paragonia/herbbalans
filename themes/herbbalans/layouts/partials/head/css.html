@@ -1,4 +1,4 @@
-{{ $style := resources.Get "sass/main.scss" | toCSS }}
+{{ $style := resources.Get "sass/main.scss" | css.Sass (dict "transpiler" "dartsass" "silenceDeprecations" (slice "import" "global-builtin" "color-functions" "if-function")) }}
 {{ $fa := resources.Get "css/fontawesome.css" }}
 {{ $overrides := resources.Get "css/overrides.css" | resources.ExecuteAsTemplate "css/style.css" . }}
 
