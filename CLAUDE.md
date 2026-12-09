@@ -39,6 +39,8 @@ in an agent's private memory.
 - Improve photos at build time with Hugo image filters (see `.bg-ceo` in `overrides.css`); never edit the
   originals in `assets/images/`.
 - On dark backgrounds use the honey-cream logo `logo-light.png` and cream text (`--color-cream`, `.c-cream`).
+  The large stacked logo appears only on the home page; other pages and the compact menu bar use the small
+  `logo-light-horizontal.png` (the same shapes, scale beside the text) at the start of the menu row.
   The green `logo.png` is for light backgrounds. Use a soft warm glow, not a hard black shadow.
 - Resize images to the size they are shown at, for example a 160px avatar from a 480px crop, not the full-size original.
 

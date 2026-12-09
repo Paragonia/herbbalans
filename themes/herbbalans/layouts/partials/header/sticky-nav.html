@@ -9,8 +9,8 @@ reach (inert) while hidden.
     <nav class="navbar navbar-expand-lg navbar-dark lato site-nav" aria-label="Menubalk">
         <div class="container-lg flex-nowrap">
             <a class="sticky-nav-logo" href="{{ "/" | relURL }}">
-                {{ with resources.Get "images/logo-light.png" }}
-                {{ with .Resize "240x webp" }}
+                {{ with resources.Get "images/logo-light-horizontal.png" }}
+                {{ with .Resize "400x webp" }}
                 <img src="{{ .RelPermalink }}" alt="HerbBalans logo" width="{{ .Width }}" height="{{ .Height }}" />
                 {{ end }}
                 {{ end }}

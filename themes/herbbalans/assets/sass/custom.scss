@@ -381,7 +381,7 @@ footer .text-silver a {
         flex-wrap: wrap;
     }
 
-    .site-nav .navbar-brand {
+    .site-nav .navbar-brand:not(.brand-small) {
         flex-basis: 100%;
     }
 
@@ -469,7 +469,7 @@ footer .text-silver a {
 
 .sticky-nav-logo img {
     display: block;
-    height: 40px;
+    height: 32px;
     width: auto;
     filter: drop-shadow(0 1px 8px rgba(var(--warm-shade), .35));
 }
@@ -649,5 +649,29 @@ article [id],
 
     .text-grey {
         flex-grow: 1;
+    }
+}
+
+// The small horizontal logo on pages other than the home page
+.site-nav .brand-small {
+    margin-right: 2.5rem;
+
+    img {
+        display: block;
+        height: 40px;
+        width: auto;
+        filter: drop-shadow(0 1px 8px rgba(var(--warm-shade), .35));
+    }
+}
+
+@media (max-width: 991.98px) {
+    .site-nav .brand-small {
+        flex: 1 1 0;
+        padding: 12px 0;
+    }
+
+    .site-nav .brand-small ~ .navbar-toggler {
+        margin-top: 0;
+        align-self: center;
     }
 }
