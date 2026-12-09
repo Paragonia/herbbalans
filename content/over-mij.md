@@ -1,14 +1,14 @@
 ---
 title: "Over mij"
-description: "Monika Bartok, herborist en orthomoleculair adviseur in Twisk"
+description: "Monika Bartok, Meester Herborist en orthomoleculair adviseur in Twisk"
 image: "images/monika.png"
 imageAlt: "Monika Bartok"
 # Shown with the portrait on the home page
-summary: "Hoi, ik ben Monika Bartok, herborist en orthomoleculair adviseur. In mijn praktijk in Twisk, of online, help ik mensen hun klachten te begrijpen en ze op een natuurlijke manier aan te pakken."
+summary: "Hoi, ik ben Monika Bartok, Meester Herborist en orthomoleculair adviseur. In mijn praktijk in Twisk, of online, help ik mensen hun klachten te begrijpen en ze op een natuurlijke manier aan te pakken."
 contactButtons: true
 ---
 
-Hoi, ik ben Monika Bartok, herborist en orthomoleculair adviseur. In mijn praktijk in Twisk, of online, help ik mensen hun klachten te begrijpen en ze op een natuurlijke manier aan te pakken.
+Hoi, ik ben Monika Bartok, Meester Herborist en orthomoleculair adviseur. In mijn praktijk in Twisk, of online, help ik mensen hun klachten te begrijpen en ze op een natuurlijke manier aan te pakken.
 
 ## Mijn aanpak
 
@@ -16,7 +16,7 @@ Ik ga samen met jou op zoek naar de oorzaak van je klachten. Het belangrijkste i
 
 ## Opleiding en ervaring
 
-- Herborist, opgeleid bij de Sprenk (2020–2023)
+- Meester Herborist, opgeleid bij de Sprenk (2020–2023)
 - Orthomoleculair adviseur, Sohf (2021)
 - Cursus Voeding en Hormonen, Sohf (2022)
 - Cursus Behandelprotocollen: Hormonen & Vrouwenklachten, Sohf (2022)

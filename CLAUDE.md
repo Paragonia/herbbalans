@@ -118,5 +118,8 @@ in an agent's private memory.
 - **Klachten** (`content/klachten/`): `title` and `summary` show in the block on the lifestyle coaching page, ordered by `weight`;
   only the first 6 are shown, each with a fixed icon. Body text below the front matter makes the block
   clickable: it unfolds into a panel below its row without changing the size of other blocks.
+- Monika's title is "Meester Herborist en orthomoleculair adviseur" everywhere ("Meester Herborist" is an important
+  distinction). The practice is for everyone: write "mensen", not "vrouwen", except where a text is specifically
+  about women (such as endometriosis).
 - Writing tone: personal and warm, addressing the reader as "je", while showing factual knowledge.
   Check Dutch grammar and readability when adding text.

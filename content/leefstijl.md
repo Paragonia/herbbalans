@@ -23,8 +23,8 @@ process:
   title: "Stappen tot genezing"
 
 quote:
-    title: "Meester Herborist en Orthomoleculair adviseur"
-    text: "Mijn missie is om vrouwen te helpen begrijpen wat de bron is van hun klachten, en deze klachten op natuurlijke wijze, door leefstijl en/of kruiden, te behandelen." 
+    title: "Meester Herborist en orthomoleculair adviseur"
+    text: "Mijn missie is om mensen te helpen begrijpen wat de bron is van hun klachten, en deze klachten op natuurlijke wijze, door leefstijl en/of kruiden, te behandelen." 
 
 klachten:
   section: "WAARMEE IK JE HELP"

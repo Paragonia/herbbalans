@@ -8,7 +8,7 @@ hero:
 
 overMij:
   section: "OVER MIJ"
-  title: "Herborist en orthomoleculair adviseur"
+  title: "Meester Herborist en orthomoleculair adviseur"
   link: "Meer over mij"
 
 # The services, each with a card; add massage here once its page exists
