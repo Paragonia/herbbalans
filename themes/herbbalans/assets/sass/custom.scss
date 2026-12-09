@@ -542,7 +542,8 @@ article [id],
         margin: 2rem 0 .75rem;
     }
 
-    a {
+    // Links in running text; buttons keep their own style
+    a:not([class*="btn-"]) {
         color: var(--color-main-dark);
         text-decoration: underline;
         text-underline-offset: 3px;

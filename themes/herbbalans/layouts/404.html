@@ -1,0 +1,17 @@
+{{ define "main" }}
+{{ partial "page-banner.html" (dict "page" . "title" "Pagina niet gevonden") }}
+<article class="bg-subtle w-100">
+    <div class="width-base">
+        <div class="container page-content">
+            <p>Deze pagina bestaat niet (meer). Misschien is hij verplaatst, of zit er een typfout in het adres.</p>
+            <p>Op de homepage vind je alles over HerbBalans.</p>
+            <p class="mt-4">
+                <a href="{{ "/" | relURL }}" class="btn-dark">Naar de homepage</a>
+            </p>
+            <h2>Liever direct contact?</h2>
+            <p>Plan een gratis kennismaking via WhatsApp, telefoon of e-mail.</p>
+            {{ partial "contact-buttons.html" (dict "variant" "dark") }}
+        </div>
+    </div>
+</article>
+{{ end }}

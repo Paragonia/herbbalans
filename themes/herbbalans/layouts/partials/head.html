@@ -3,7 +3,7 @@
 {{- /* Content is visible by default; only enable the fade-in when scripts run and motion is welcome */}}
 <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js-fade");</script>
 <meta name="description" content="{{ .Description }}">
-<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ printf "%s | %s" .Title site.Title }}{{ end }}</title>
+<title>{{ if .IsHome }}{{ site.Title }}{{ else if eq .Kind "404" }}Pagina niet gevonden | {{ site.Title }}{{ else }}{{ printf "%s | %s" .Title site.Title }}{{ end }}</title>
 
 {{ with resources.Get "images/logo-touch.png" }}
     {{ with .Resize (printf "%dx%d png" 57 57) }}<link rel="apple-touch-icon" sizes="57x57" href="{{ .RelPermalink }}">{{ end }}

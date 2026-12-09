@@ -81,6 +81,9 @@ in an agent's private memory.
   `scroll-margin-top` of `--sticky-nav-height` so menu links stop just below it. Both menus share
   `partials/header/menu-links.html`. Keep the bar solid: a see-through bar with `backdrop-filter` flickers in Safari
   while sections fade in underneath.
+- Pages other than the home page use `partials/page-banner.html` (the template's inner page banner: header, title and
+  breadcrumb) and put their content in `.page-content`, a readable text column. `layouts/404.html` uses the same layout;
+  GitHub Pages shows it for every unknown address, so all its links and assets must use root-relative URLs.
 - The home page is one `<article>` with a `<section>` per block, section titles as `<h2>` and item titles as
   `<h3>`, so Safari Reader, search engines and screen readers see the whole page. Headings that replace the
   template's `div`/`span` titles use `.heading-plain` to keep the original layout.
