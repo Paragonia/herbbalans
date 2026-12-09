@@ -1,10 +1,10 @@
-<!-- About Start -->
-<section id="doel" class="bg-subtle w-100">
+{{- /* Aanpak: what we aim for (the goal and two principles) and how (the four steps), under one heading */ -}}
+<section id="aanpak" class="bg-subtle w-100 position-relative large-padding">
     <div class="width-base">
         <div class="container">
             <div class="row row-cols-1 row-cols-lg-2 g-5">
                 <div class="col px-0 order-1 order-lg-0 fade-in px-3 py-0">
-                    <div class="row row-cols-1 row-cols-sm-2 g-3">
+                    <div class="row row-cols-2 g-3">
                         <div class="col d-flex flex-column gap-3">
                             <div>
                                 {{ with resources.Get "images/about-1.jpg" }}
@@ -49,13 +49,13 @@
                 >
                     <div>
                         <h2 class="title-about heading-plain c-semi-black">
-                            {{ .Params.About.Title }}
+                            {{ .Params.Aanpak.Title }}
                         </h2>
                     </div>
                     <p class="text-grey m-0">
-                        {{ .Params.About.Subtitle }}
+                        {{ .Params.Aanpak.Subtitle }}
                     </p>
-                    {{ with .Params.About.Items }}
+                    {{ with .Params.Aanpak.Items }}
                         {{ range . }}
                             <div class="d-block d-lg-flex">
                                 <div class="d-flex align-items-center my-3">
@@ -74,6 +74,25 @@
                 </div>
             </div>
         </div>
+        <div class="container px-0 my-0 mt-5 pt-lg-4 fade-in">
+            <p class="text-grey fs-18 mb-4">{{ .Params.Aanpak.Steps }}</p>
+        </div>
+        <div class="container px-0 my-0">
+            <div class="row row-cols-1 row-cols-lg-4 g-3">
+                {{ range $index, $element := first 4 ( sort (where .Site.RegularPages "Section" "proces") "Weight") }}
+                    <div class="col fade-in" data-delay="{{ math.Mul $index 100 }}">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <p class="text-subtitle c-semi-black c-main">0{{ math.Add $index 1}}</p>
+                                <h3 class="text-subtitle heading-plain c-semi-black mb-3">{{ $element.Name }}</h3>
+                                <p class="text-grey">
+                                    {{ $element.Summary }}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                {{ end }}
+            </div>
+        </div>
     </div>
 </section>
-<!-- About End -->

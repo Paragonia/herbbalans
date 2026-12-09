@@ -6,7 +6,7 @@ layout: leefstijl
 # The section menu shown on this page (see hugo.toml)
 sectionMenu: leefstijlcoaching
 
-about:
+aanpak:
   title: "Herstellen van je inwendige balans"
   subtitle: "Samen met jou ga ik op zoek naar de oorzaak van je klachten, zonder meteen iets voor te schrijven."
   items:
@@ -16,9 +16,7 @@ about:
       item2:
         title: "Balans"
         description: "Het streven is om je inwendige balans te herstellen."
-    
-process:
-  title: "Stappen naar je balans"
+  steps: "Zo gaan we samen aan de slag, in vier stappen:"
 
 klachten:
   title: "Ik zoek naar duurzame oplossingen voor klachten als"

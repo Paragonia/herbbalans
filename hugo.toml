@@ -26,10 +26,6 @@ disableKinds = ["taxonomy", "term", "rss"]
 
 # Section menu of the lifestyle coaching page, in page order; the page picks it with sectionMenu in its front matter
 [[menus.leefstijlcoaching]]
-  name = "Doel"
-  url = "#doel"
-  weight = 10
-[[menus.leefstijlcoaching]]
   name = "Aanpak"
   url = "#aanpak"
   weight = 30
