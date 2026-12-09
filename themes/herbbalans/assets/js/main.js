@@ -78,3 +78,112 @@ if (contactForm) {
       }, 3000);
     });
 }
+
+// Klachten: clicking a block with extra text unfolds it into a panel below its row
+document.addEventListener("DOMContentLoaded", () => {
+  const grid = document.querySelector(".klachten-grid");
+  if (!grid) return;
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const timing = { duration: reduceMotion ? 0 : 500, easing: "cubic-bezier(.22, 1, .36, 1)" };
+  let panel = null;
+  let active = null;
+
+  const cells = () => [...grid.querySelectorAll(".klacht")];
+
+  // The cells sharing a visual row with the given cell
+  const rowOf = (cell) => {
+    const top = Math.round(cell.getBoundingClientRect().top);
+    return cells().filter((c) => Math.round(c.getBoundingClientRect().top) === top);
+  };
+
+  const place = (cell) => {
+    const row = rowOf(cell);
+    row[row.length - 1].after(panel);
+    const pos = row.indexOf(cell);
+    panel.dataset.col = row.length === 1 ? "full" : pos === 0 ? "start" : pos === row.length - 1 ? "end" : "middle";
+  };
+
+  const setActive = (cell) => {
+    if (active) {
+      active.classList.remove("is-open");
+      active.querySelector(".klacht-toggle").setAttribute("aria-expanded", "false");
+    }
+    active = cell;
+    if (cell) {
+      cell.classList.add("is-open");
+      cell.querySelector(".klacht-toggle").setAttribute("aria-expanded", "true");
+    }
+  };
+
+  const fill = (cell) => {
+    const inner = panel.querySelector(".klacht-panel-inner");
+    inner.querySelector(".klacht-panel-text").innerHTML = cell.querySelector(".klacht-detail").innerHTML;
+    inner.animate(
+      [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }],
+      { ...timing, delay: reduceMotion ? 0 : 120, fill: "backwards" }
+    );
+  };
+
+  const resize = (from, to) =>
+    panel.animate([{ height: `${from}px` }, { height: `${to}px` }], timing).finished.catch(() => {});
+
+  const createPanel = () => {
+    const el = document.createElement("div");
+    el.id = "klacht-panel";
+    el.className = "klacht-panel";
+    el.setAttribute("role", "region");
+    el.innerHTML = `
+      <button type="button" class="klacht-panel-close">Sluiten <i class="fa-solid fa-xmark ms-1"></i></button>
+      <div class="klacht-panel-inner">
+        <div class="klacht-panel-text"></div>
+      </div>`;
+    el.querySelector(".klacht-panel-close").addEventListener("click", () => close(true));
+    return el;
+  };
+
+  const close = (focus = false) => {
+    if (!panel) return;
+    const closing = panel;
+    const cell = active;
+    panel = null;
+    setActive(null);
+    closing.animate([{ height: `${closing.offsetHeight}px` }, { height: "0px" }], timing)
+      .finished.catch(() => {}).then(() => closing.remove());
+    if (focus) cell.querySelector(".klacht-toggle").focus();
+  };
+
+  const open = (cell) => {
+    const sameRow = panel && rowOf(cell).includes(active);
+    if (sameRow) {
+      const from = panel.offsetHeight;
+      setActive(cell);
+      place(cell);
+      fill(cell);
+      resize(from, panel.offsetHeight);
+      return;
+    }
+    close();
+    panel = createPanel();
+    setActive(cell);
+    place(cell);
+    panel.setAttribute("aria-label", cell.querySelector(".klacht-toggle").textContent.trim());
+    fill(cell);
+    resize(0, panel.offsetHeight).then(() => {
+      if (panel && active === cell) panel.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" });
+    });
+  };
+
+  grid.querySelectorAll(".klacht-expandable").forEach((cell) => {
+    cell.querySelector(".klacht-toggle").addEventListener("click", () => (active === cell ? close() : open(cell)));
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && panel) close(true);
+  });
+
+  // Keep the panel under the right row when the number of columns changes
+  window.addEventListener("resize", () => {
+    if (panel && active) place(active);
+  });
+});

@@ -12,7 +12,7 @@
             </h2>
         </div>
         <div class="container px-0">
-            <div class="row row-cols-1 row-cols-md-3 fade-in p-5">
+            <div class="row row-cols-1 row-cols-md-3 fade-in p-5 klachten-grid">
                 {{ $icons := slice
                     "img/icons-UGGEC4D_4.png"
                     "img/icons-UGGEC4D_9.png"
@@ -30,7 +30,8 @@
                     "border-lg-left border-bottom border-lg-bottom-0"
                 }}
                 {{ range $index, $element := first 6 (sort (where .Site.RegularPages "Section" "in" "klachten") "Weight") }}
-                    <div class="col d-flex flex-column align-items-center border-bottom {{index $styles $index}} border-white">
+                    {{ $expandable := $element.Content }}
+                    <div class="col klacht {{ if $expandable }}klacht-expandable {{ end }}d-flex flex-column align-items-center border-bottom {{index $styles $index}} border-white">
                         <div class="mt-4">
                             <img
                                     src="{{index $icons $index}}"
@@ -39,8 +40,18 @@
                                     alt="choose"
                             />
                         </div>
-                        <h3 class="text-subtitle heading-plain c-white text-center mt-3 mb-3">{{ $element.Title }}</h3>
+                        <h3 class="text-subtitle heading-plain c-white text-center mt-3 mb-3">
+                            {{ if $expandable }}
+                                <button type="button" class="klacht-toggle stretched-link" aria-expanded="false" aria-controls="klacht-panel">{{ $element.Title }}</button>
+                            {{ else }}
+                                {{ $element.Title }}
+                            {{ end }}
+                        </h3>
                         <p class="text-white text-center m-0 mb-lg-4">{{ $element.Summary }}</p>
+                        {{ with $expandable }}
+                            <span class="klacht-icon" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
+                            <div class="klacht-detail" hidden>{{ . }}</div>
+                        {{ end }}
                     </div>
                 {{ end }}
             </div>

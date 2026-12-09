@@ -55,3 +55,124 @@
     font: inherit;
     letter-spacing: inherit;
 }
+
+// Klachten: a block with extra text unfolds into a panel below its row
+.klachten-grid {
+    --klacht-tint: rgba(17, 32, 21, .55);
+    --klacht-radius: 16px;
+    --klacht-ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+.klacht {
+    position: relative;
+}
+
+.klacht-expandable {
+    cursor: pointer;
+    border-radius: var(--klacht-radius) var(--klacht-radius) 0 0;
+    transition: background-color .4s var(--klacht-ease), border-color .4s var(--klacht-ease);
+
+    &:hover {
+        background-color: rgba(17, 32, 21, .3);
+    }
+
+    &.is-open {
+        background-color: var(--klacht-tint);
+        border-bottom-color: transparent !important;
+    }
+
+    &:has(.klacht-toggle:focus-visible) {
+        outline: 2px solid white;
+        outline-offset: -2px;
+    }
+}
+
+.klacht-toggle {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+
+    &:focus-visible {
+        outline: none;
+    }
+}
+
+.klacht-icon {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border: 1px solid rgba(255, 255, 255, .7);
+    border-radius: 50%;
+    color: white;
+    font-size: 12px;
+    transition: transform .4s var(--klacht-ease), background-color .4s var(--klacht-ease);
+
+    .klacht-expandable:hover & {
+        background-color: rgba(255, 255, 255, .15);
+    }
+
+    .is-open & {
+        transform: rotate(135deg);
+    }
+}
+
+.klachten-grid > .klacht-panel {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 0;
+    background-color: var(--klacht-tint);
+    border-radius: var(--klacht-radius);
+
+    &[data-col="start"] { border-top-left-radius: 0; }
+    &[data-col="end"] { border-top-right-radius: 0; }
+    &[data-col="full"] { border-top-left-radius: 0; border-top-right-radius: 0; }
+}
+
+.klacht-panel-inner {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 2rem 2.5rem 2.25rem;
+    color: white;
+    font-family: 'Lato';
+    font-size: 17px;
+    line-height: 1.65;
+
+    p:last-child {
+        margin-bottom: 0;
+    }
+}
+
+.klacht-panel-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: none;
+    border: 0;
+    padding: .25rem .5rem;
+    color: rgba(255, 255, 255, .8);
+    font-size: 14px;
+
+    &:hover {
+        color: white;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .klacht-panel-inner {
+        padding: 1.5rem 1.25rem 1.75rem;
+        font-size: 16px;
+    }
+
+    .klacht-panel-close {
+        display: none;
+    }
+}
