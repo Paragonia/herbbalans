@@ -59,6 +59,8 @@ in an agent's private memory.
   visitor decides when to scroll. Bootstrap enables `scroll-behavior: smooth`, so when testing, set up
   scroll positions with `behavior: 'instant'` before measuring.
 - Respect `prefers-reduced-motion` in animations.
+- Menu links are a visitor's explicit choice, so jumping to a section is fine there. On a phone, Bootstrap puts focus back on
+  the menu button when the panel closes; `main.js` makes that focus move without scrolling, so the page stays on the chosen section.
 - Content must be visible without JavaScript. The `fade-in` effect only hides content when a script in
   `head.html` has added `js-fade` to `<html>`, which happens only if scripts run and the visitor doesn't prefer reduced motion.
 
@@ -66,6 +68,10 @@ in an agent's private memory.
 
 - The site is a single page. The `faq`, `klachten` and `proces` pages are only content for the home page: a
   `cascade` in `hugo.toml` stops Hugo from publishing them as separate pages, and taxonomies and RSS are disabled.
+- The menu (`[[menus.main]]` in `hugo.toml`) has one item per home page section, in page order, linking to the
+  section's `id`. On large screens it sits in its own row right below the top line, with the "Plan een kennismaking"
+  button, and the large logo goes on the row below (the template's spot beside the logo is too narrow). On a phone the
+  template's menu button opens a side panel with the same links and the contact buttons.
 - The home page is one `<article>` with a `<section>` per block, section titles as `<h2>` and item titles as
   `<h3>`, so Safari Reader, search engines and screen readers see the whole page. Headings that replace the
   template's `div`/`span` titles use `.heading-plain` to keep the original layout.

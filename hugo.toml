@@ -12,6 +12,40 @@ disableKinds = ["taxonomy", "term", "rss"]
   [cascade.target]
     path = "{/faq,/faq/**,/klachten,/klachten/**,/proces,/proces/**}"
 
+# The menu links to the sections of the home page, in page order
+[[menus.main]]
+  name = "Doel"
+  url = "/#doel"
+  weight = 10
+[[menus.main]]
+  name = "Missie"
+  url = "/#missie"
+  weight = 20
+[[menus.main]]
+  name = "Aanpak"
+  url = "/#aanpak"
+  weight = 30
+[[menus.main]]
+  name = "Klachten"
+  url = "/#klachten"
+  weight = 40
+[[menus.main]]
+  name = "Tarieven"
+  url = "/#tarieven"
+  weight = 50
+[[menus.main]]
+  name = "Ervaringen"
+  url = "/#ervaringen"
+  weight = 60
+[[menus.main]]
+  name = "Vragen"
+  url = "/#vragen"
+  weight = 70
+[[menus.main]]
+  name = "Contact"
+  url = "/#contact"
+  weight = 80
+
 [module]
   [[module.mounts]]
     source = "node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"

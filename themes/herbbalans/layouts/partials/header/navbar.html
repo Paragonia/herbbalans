@@ -24,9 +24,10 @@
         </a>
     </div>
 </div>
-<nav class="navbar navbar-expand-lg navbar-dark lato">
-    <div class="container-lg d-flex">
-        <a class="navbar-brand ms-0 ms-sm-3 ms-lg-0" href="{{ "/" | relURL }}">
+<nav class="navbar navbar-expand-lg navbar-dark lato site-nav" aria-label="Hoofdmenu">
+    {{- /* On large screens the menu and button form the first row and the logo the second; on a phone it's logo and menu button */}}
+    <div class="container-lg">
+        <a class="navbar-brand ms-0 ms-sm-3 ms-lg-0 order-lg-3" href="{{ "/" | relURL }}">
             {{ with resources.Get "images/logo-light.png" }}
             {{ with .Resize (printf "%dx%d webp" .Width .Height) }}
             <img
@@ -44,7 +45,7 @@
                 data-bs-toggle="offcanvas"
                 data-bs-target="#offcanvasNavbar"
                 aria-controls="offcanvasNavbar"
-                aria-label="Toggle navigation"
+                aria-label="Menu openen"
         >
             <span class="navbar-toggler-icon"></span>
             <span class="navbar-toggler-icon"></span>
@@ -52,23 +53,37 @@
         </button>
 
         <div
-                class="offcanvas offcanvas-start"
+                class="offcanvas offcanvas-start order-lg-1"
                 tabindex="-1"
                 id="offcanvasNavbar"
                 data-bs-scroll="true"
-                aria-labelledby="offcanvasNavbar"
+                aria-labelledby="offcanvasNavbarLabel"
         >
             <div class="offcanvas-header">
+                <h2 class="offcanvas-title philosopher" id="offcanvasNavbarLabel">Menu</h2>
                 <button
                         type="button"
                         class="btn-close text-reset"
                         data-bs-dismiss="offcanvas"
-                        aria-label="Close"
+                        aria-label="Menu sluiten"
                 ></button>
+            </div>
+            <div class="offcanvas-body">
+                <ul class="navbar-nav gap-lg-4">
+                    {{- range site.Menus.main }}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ .URL | relURL }}">{{ .Name }}</a>
+                    </li>
+                    {{- end }}
+                </ul>
+                <div class="d-lg-none mt-4">
+                    <p class="philosopher fs-18 mb-3">Plan een gratis kennismaking</p>
+                    {{ partial "contact-buttons.html" (dict "variant" "dark") }}
+                </div>
             </div>
         </div>
 
-        <div class="d-none d-lg-flex align-self-start">
+        <div class="d-none d-lg-flex order-lg-2">
             <a href="{{ $links.whatsapp }}" class="btn-light" target="_blank" rel="noopener">
                 <i class="fa-brands fa-whatsapp me-2" aria-hidden="true"></i>Plan een kennismaking
             </a>

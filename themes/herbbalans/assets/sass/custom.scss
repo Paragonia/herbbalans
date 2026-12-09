@@ -9,10 +9,6 @@
     background-color: var(--color-complement) !important;
 }
 
-.navbar-toggler {
-    display: none;
-}
-
 :root {
     --link-color-1: #5C9269;
     --color-complement: #944C60;
@@ -66,8 +62,8 @@
 }
 
 .bg-hero, .bg-darker {
-    // Buttons and the round social icons keep their own colours
-    a:not([class*="btn-"]):not(.icon-circle-32) {
+    // Buttons, the round social icons and the menu keep their own colours
+    a:not([class*="btn-"]):not(.icon-circle-32):not(.nav-link) {
         text-decoration: none; /* Remove underline from links */
         cursor: pointer; /* Change cursor to pointer on hover */
 
@@ -350,4 +346,79 @@ footer .text-silver a {
     outline: 2px solid var(--color-main-dark);
     outline-offset: 2px;
     z-index: 3;
+}
+
+// Menu: on large screens a row of links with the button, right below the top line, and the logo below it;
+// on a phone the template's menu button opens a panel from the side
+.site-nav {
+    .nav-link {
+        font-family: 'Lato';
+        color: var(--color-cream);
+
+        &:hover {
+            color: white;
+            text-decoration: underline;
+            text-underline-offset: 6px;
+        }
+    }
+
+    .nav-link:focus-visible,
+    .navbar-toggler:focus-visible {
+        outline: 2px solid var(--color-cream);
+        outline-offset: 4px;
+        border-radius: 2px;
+    }
+
+    .navbar-toggler {
+        align-self: flex-start;
+        margin-top: 1.25rem;
+    }
+}
+
+@media (min-width: 992px) {
+    // Bootstrap turns off wrapping here; we need it to put the logo on its own row
+    .site-nav > .container-lg {
+        flex-wrap: wrap;
+    }
+
+    .site-nav .navbar-brand {
+        flex-basis: 100%;
+    }
+
+    .site-nav .btn-light {
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 991.98px) {
+    // Logo and menu button side by side; the logo gives way
+    .site-nav .navbar-brand {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    .site-nav .navbar-toggler {
+        flex: none;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .site-nav .offcanvas {
+        background-color: var(--color-subtle);
+        color: var(--heading-color);
+
+        .nav-link {
+            color: var(--heading-color);
+            font-size: 18px;
+            padding: .6rem 0;
+
+            &:hover {
+                color: var(--color-main-dark);
+            }
+
+            &:focus-visible {
+                outline-color: var(--color-main-dark);
+            }
+        }
+    }
 }

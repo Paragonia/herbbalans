@@ -186,3 +186,17 @@ document.addEventListener("DOMContentLoaded", () => {
     if (panel && active) place(active);
   });
 });
+
+// Close the menu panel on a phone when a link in it is chosen; the browser then follows the link as usual
+document.addEventListener("DOMContentLoaded", () => {
+  const menu = document.getElementById("offcanvasNavbar");
+  if (!menu) return;
+  menu.querySelectorAll(".nav-link").forEach((link) => {
+    link.addEventListener("click", () => bootstrap.Offcanvas.getInstance(menu)?.hide());
+  });
+
+  // Bootstrap puts focus back on the menu button when the panel closes; without preventScroll that
+  // would scroll the page back to the top instead of to the chosen section
+  const toggler = document.querySelector(".navbar-toggler");
+  toggler.focus = () => HTMLElement.prototype.focus.call(toggler, { preventScroll: true });
+});
