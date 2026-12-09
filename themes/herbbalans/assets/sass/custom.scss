@@ -103,8 +103,11 @@
 }
 
 .accordion-item {
+    // Links in FAQ answers: dark enough to read on white, and underlined so they don't rely on colour alone
     a {
-        color: var(--link-color-1);
+        color: var(--color-main-dark);
+        text-decoration: underline;
+        text-underline-offset: 3px;
         transition: background-color .3s ease, color .3s ease;
 
         &:hover {
