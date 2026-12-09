@@ -3,6 +3,8 @@ title: "Over mij"
 description: "Monika Bartok, herborist en orthomoleculair adviseur in Twisk"
 image: "images/monika.png"
 imageAlt: "Monika Bartok"
+# Shown with the portrait on the home page
+summary: "Hoi, ik ben Monika Bartok, herborist en orthomoleculair adviseur. In mijn praktijk in Twisk, of online, help ik mensen hun klachten te begrijpen en ze op een natuurlijke manier aan te pakken."
 contactButtons: true
 ---
 

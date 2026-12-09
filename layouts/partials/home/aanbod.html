@@ -1,0 +1,33 @@
+{{- /* Home page: a card for each service, from aanbod.items in the home page's front matter */ -}}
+<section id="aanbod" class="bg-semi-white w-100">
+    <div class="width-base">
+        <div class="container">
+            <div class="fade-in">
+                <span class="icon-circle-17-main"><i class="fa-solid fa-plus c-main"></i></span>
+                <span class="ms-2 philosopher fs-14 c-main">{{ .Params.Aanbod.Section }}</span>
+            </div>
+            <h2 class="title-about heading-plain c-semi-black mt-4 mb-5">{{ .Params.Aanbod.Title }}</h2>
+            <div class="row row-cols-1 row-cols-md-2 g-4">
+                {{ range .Params.Aanbod.Items }}
+                    {{ $item := . }}
+                    {{ with site.GetPage .page }}
+                    <div class="col fade-in">
+                        <div class="service-card h-100">
+                            {{ with resources.Get $item.image }}
+                                {{ with .Fill "960x600 webp" }}
+                                    <img src="{{ .RelPermalink }}" alt="" width="480" height="300" class="service-card-image" />
+                                {{ end }}
+                            {{ end }}
+                            <div class="service-card-body">
+                                <h3 class="text-subtitle heading-plain c-semi-black mb-3">{{ .Title }}</h3>
+                                <p class="text-grey">{{ .Description }}</p>
+                                <a href="{{ .RelPermalink }}" class="btn-dark">{{ $item.link }}</a>
+                            </div>
+                        </div>
+                    </div>
+                    {{ end }}
+                {{ end }}
+            </div>
+        </div>
+    </div>
+</section>

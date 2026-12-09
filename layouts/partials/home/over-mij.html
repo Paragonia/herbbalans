@@ -1,0 +1,27 @@
+{{- /* Home page: a short introduction of Monika with her portrait, linking to the Over mij page */ -}}
+{{ with site.GetPage "/over-mij" }}
+<section id="over-mij" class="bg-subtle w-100">
+    <div class="width-base">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+                <div class="col-12 col-md-5 col-lg-4 fade-in">
+                    {{ with resources.Get .Params.image }}
+                        {{ with .Fill "640x640 webp" }}
+                            <img src="{{ .RelPermalink }}" alt="" width="320" height="320" class="home-portrait" />
+                        {{ end }}
+                    {{ end }}
+                </div>
+                <div class="col-12 col-md-7 col-lg-8 fade-in">
+                    <div>
+                        <span class="icon-circle-17-main"><i class="fa-solid fa-plus c-main"></i></span>
+                        <span class="ms-2 philosopher fs-14 c-main">{{ $.Params.OverMij.Section }}</span>
+                    </div>
+                    <h2 class="title-about heading-plain c-semi-black mt-4">{{ $.Params.OverMij.Title }}</h2>
+                    <p class="text-grey fs-18 mt-4">{{ .Summary }}</p>
+                    <a href="{{ .RelPermalink }}" class="btn-dark mt-2">{{ $.Params.OverMij.Link }}</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{{ end }}

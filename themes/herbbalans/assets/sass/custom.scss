@@ -631,3 +631,44 @@ article [id],
     color: var(--color-main-dark);
     letter-spacing: .5px;
 }
+
+// Home page: Monika's portrait and the service cards
+.home-portrait {
+    display: block;
+    width: 100%;
+    max-width: 360px;
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 24px;
+    object-fit: cover;
+    box-shadow: 0 8px 24px rgba(var(--warm-shade), .15);
+}
+
+.service-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 20px;
+    background-color: var(--color-subtle);
+    box-shadow: 0 8px 24px rgba(var(--warm-shade), .08);
+}
+
+.service-card-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 8 / 5;
+    object-fit: cover;
+}
+
+.service-card-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex-grow: 1;
+    padding: 1.75rem 2rem 2rem;
+
+    .text-grey {
+        flex-grow: 1;
+    }
+}

@@ -1,5 +1,13 @@
 {{ define "main" }}
 
+{{- /* Old links to sections of the lifestyle coaching page, from when it was the home page, go there instead.
+       #contact stays: the footer with the contact details is on every page */}}
+{{ $sections := slice }}
+{{ range site.Menus.leefstijlcoaching }}{{ if ne .URL "#contact" }}{{ $sections = $sections | append .URL }}{{ end }}{{ end }}
+<script>
+  if ({{ $sections }}.includes(location.hash)) location.replace({{ "/leefstijl/" | relURL }} + location.hash);
+</script>
+
 {{ partial "header/sticky-nav.html" . }}
 
 <article>
@@ -10,13 +18,8 @@
     </div>
 </div>
 
-{{ partial "index/about.html" . }}
-{{ partial "index/quote.html" . }}
-{{ partial "index/proces.html" . }}
-{{ partial "index/klachten.html" . }}
-{{ partial "index/tarieven.html" . }}
-{{ partial "index/ervaringen.html" . }}
-{{ partial "index/faq.html" . }}
+{{ partial "home/over-mij.html" . }}
+{{ partial "home/aanbod.html" . }}
 </article>
 
 {{ end }}
