@@ -1,58 +1,46 @@
-    <!-- Testimonial Start -->
-    <section id="ervaringen" class="bg-subtle w-100">
-      {{- /* No bottom padding: the rates follow on the same background */}}
-      <div class="width-base pb-0">
-        <div class="container px-0 mx-0 mx-auto">
-          <div
-            class="row row-cols-1 row-cols-sm-2 g-3 align-items-end mb-heading fade-in"
-          >
-            <div>
-              <h2 class="title-about heading-plain c-semi-black">Reacties van klanten</h2>
-            </div>
-          </div>
-          <div>
-            <div class="row row-cols-1 row-cols-sm-2 g-3">
-              <div class="col fade-in">
-                <div class="custom-card-1 position-static">
-                  <div class="card-body bg-semi-white">
-                    <div>
-                      <p class="text-grey">
-                        Monika heeft op basis van mijn klachten een aantal wijzigingen in mijn dieet voorgesteld. Na een aantal weken voelde ik me energieker en had ik aanzienlijk minder last van mijn allergieën. Monika is betrokken en gaat professioneel te werk.
-                      </p>
-                    </div>
-                    <div
-                      class="d-flex justify-content-between align-items-start pt-3"
-                    >
-                      <div class="d-flex gap-2">
-                        <div>
-                            {{ with resources.Get "images/andre.png" }}
-                                {{ with .Resize (printf "%dx%d webp" .Width .Height) }}
-                                    <img
-                                            src="{{ .RelPermalink }}"
-                                            alt=""
-                                            class="testimonial-circle"
-                                    />
-                                {{ end }}
-                            {{ end }}
-                        </div>
-                        <div>
-                          <div class="fs-18 c-main lato">Andre</div>
-                          <div class="fs-13 lato c-semi-transparent">
-                            ★★★★★
-                          </div>
-                        </div>
-                      </div>
-                      <div>
-                        <span class="testimonial-quote" aria-hidden="true">&rdquo;</span>
-                      </div>
-                    </div>
+{{- /* Reviews from clients, from ervaringen in the page's front matter: a card per review, two side by side */ -}}
+{{ with .Params.ervaringen }}
+<section id="ervaringen" class="bg-subtle w-100">
+  {{- /* No bottom padding: the rates follow on the same background */}}
+  <div class="width-base pb-0">
+    <div class="container px-0 mx-0 mx-auto">
+      <div class="row row-cols-1 row-cols-sm-2 g-3 align-items-end mb-heading fade-in">
+        <div>
+          <h2 class="title-about heading-plain c-semi-black">{{ .title }}</h2>
+        </div>
+      </div>
+      <div class="row row-cols-1 row-cols-sm-2 g-3">
+        {{ range .items }}
+        <div class="col fade-in">
+          <div class="custom-card-1 position-static">
+            <div class="card-body bg-semi-white">
+              <p class="text-grey">{{ .text }}</p>
+              <div class="d-flex justify-content-between align-items-start pt-3">
+                <div class="d-flex gap-2">
+                  {{ with .photo }}
+                    {{ with resources.Get . }}
+                      {{ with .Fill "90x90 webp" }}
+                        <div><img src="{{ .RelPermalink }}" alt="" width="45" height="45" class="testimonial-circle" /></div>
+                      {{ end }}
+                    {{ end }}
+                  {{ end }}
+                  <div>
+                    <div class="fs-18 c-main lato">{{ .name }}</div>
+                    {{ with .stars }}
+                    <div class="fs-13 lato c-semi-transparent" role="img" aria-label="{{ . }} van 5 sterren">{{ strings.Repeat . "★" }}</div>
+                    {{ end }}
                   </div>
+                </div>
+                <div>
+                  <span class="testimonial-quote" aria-hidden="true">&rdquo;</span>
                 </div>
               </div>
             </div>
-            <div></div>
           </div>
         </div>
+        {{ end }}
       </div>
-    </section>
-    <!-- Testimonial End -->
+    </div>
+  </div>
+</section>
+{{ end }}

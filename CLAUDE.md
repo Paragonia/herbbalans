@@ -167,6 +167,8 @@ in an agent's private memory.
 
 ## Content
 
+- **Reviews** are the `ervaringen` list in `content/leefstijl.md` (text, name, optional photo, stars); a new review is
+  a new item there, two cards side by side.
 - **Klachten** (`content/klachten/`): `title` and `summary` show in the block on the lifestyle coaching page, ordered by `weight`;
   only the first 6 are shown, each with a fixed icon. Body text below the front matter makes the block
   clickable: it unfolds into a panel below its row without changing the size of other blocks.

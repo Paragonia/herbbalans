@@ -19,6 +19,15 @@ aanpak:
         description: "Het streven is om je inwendige balans te herstellen."
   steps: "Zo gaan we samen aan de slag, in vier stappen:"
 
+# Reviews from clients: text, name, an optional photo (in assets/images) and the number of stars
+ervaringen:
+  title: "Reacties van klanten"
+  items:
+    - name: "Andre"
+      photo: "images/andre.png"
+      stars: 5
+      text: "Monika heeft op basis van mijn klachten een aantal wijzigingen in mijn dieet voorgesteld. Na een aantal weken voelde ik me energieker en had ik aanzienlijk minder last van mijn allergieën. Monika is betrokken en gaat professioneel te werk."
+
 tarieven:
   items:
     - title: "Kennismaking"
