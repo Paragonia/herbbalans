@@ -27,6 +27,8 @@ in an agent's private memory.
 - Node.js 24 everywhere: `.nvmrc` for nvm locally, `engines` in `package.json`, and `actions/setup-node` in CI.
   Keep the GitHub actions on versions that run on Node 24.
 - Dates are Dutch time: `timeZone = "Europe/Amsterdam"` in `hugo.toml` and `TZ: Europe/Amsterdam` in the workflow.
+- The workflow also builds every morning at 5:00 UTC (`schedule`), so a post dated in the future appears on its date.
+  GitHub pauses scheduled runs after 60 days without commits; a weekly post keeps them going.
 - Bootstrap comes from npm and is mounted in `hugo.toml` (`node_modules/bootstrap/scss` → `assets/sass/bootstrap`).
   Its deprecation warnings are silenced in `themes/herbbalans/layouts/partials/head/css.html`.
 

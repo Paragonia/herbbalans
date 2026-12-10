@@ -7,6 +7,11 @@ on:
     branches:
       - main
 
+  # Every morning, so a post dated in the future is published on its date. GitHub uses UTC: 5:00 UTC is 6:00 in
+  # winter and 7:00 in summer in the Netherlands. GitHub may start a scheduled run some minutes late.
+  schedule:
+    - cron: "0 5 * * *"
+
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 

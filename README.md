@@ -35,7 +35,8 @@ The text of the post.
 
 Name the photos by number in the order they appear, starting with the main photo as `1.jpg`, instead of the camera's
 name such as `IMG_1234.jpg`. The main photo (`image`) is shown on the overview and at the top of the post. Photos can be
-added at full size: Hugo makes them lighter. A post with a date in the future is only published from that date, once the site is built again.
+added at full size: Hugo makes them lighter. A post with a date in the future appears on that date: the site is
+built again every morning (6:00 in winter, 7:00 in summer).
 
 ## Cloudflare settings
 
