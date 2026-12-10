@@ -9,16 +9,13 @@ overMij:
   title: "Meester Herborist en orthomoleculair adviseur"
   link: "Meer over mij"
 
-# The services, each with a card
+# The services, each with a card showing the service page's own photo (`image` in its front matter)
 aanbod:
   title: "Waarmee ik je kan helpen"
   items:
     - page: "/leefstijl"
-      image: "images/choose.jpg"
       link: "Naar leefstijlcoaching"
     - page: "/massage"
-      image: "images/ceo.jpg"
-      enhance: true
       link: "Naar ontspanningsmassage"
 
 contact:

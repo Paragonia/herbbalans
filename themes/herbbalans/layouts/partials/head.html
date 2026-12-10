@@ -21,7 +21,13 @@
 {{ end }}
 
 {{- /* Shown when a page is shared on WhatsApp, Facebook or LinkedIn. JPG, because not every platform shows WebP */}}
+{{- /* Posts are articles, with their date; other pages are the website */}}
+{{- if and (eq .Section "bijpraten") .IsPage }}
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+{{- else }}
 <meta property="og:type" content="website">
+{{- end }}
 <meta property="og:locale" content="nl_NL">
 <meta property="og:site_name" content="{{ site.Title }}">
 <meta property="og:title" content="{{ $title }}">
@@ -33,7 +39,7 @@
 <meta name="twitter:title" content="{{ $title }}">
 <meta name="twitter:description" content="{{ $description }}">
 {{- $share := resources.Get "images/logo-og.png" }}
-{{- with .Params.image }}{{ with or ($.Resources.Get .) (resources.Get .) }}{{ $share = .Fill "1200x630 jpg q85" }}{{ end }}{{ end }}
+{{- with partial "page-image.html" . }}{{ $share = .Fill "1200x630 jpg q85" }}{{ end }}
 {{ with $share }}
     {{ with .Process "jpg q85" }}
     <meta property="og:image" content="{{ .Permalink }}">
@@ -45,7 +51,7 @@
 {{ end }}
 
 {{ with resources.Get "images/favicon.png" }}
-    {{ with .Resize (printf "%dx%d png" 16 16) }}<link rel="icon" sizes="32x32" href="{{ .RelPermalink }}" type="image/png">{{ end }}
+    {{ with .Resize (printf "%dx%d png" 16 16) }}<link rel="icon" sizes="16x16" href="{{ .RelPermalink }}" type="image/png">{{ end }}
     {{ with .Resize (printf "%dx%d png" 32 32) }}<link rel="icon" sizes="32x32" href="{{ .RelPermalink }}" type="image/png">{{ end }}
     {{ with .Resize (printf "%dx%d png" 48 48) }}<link rel="icon" sizes="48x48" href="{{ .RelPermalink }}" type="image/png">{{ end }}
     {{ with .Resize (printf "%dx%d png" 96 96) }}<link rel="icon" sizes="96x96" href="{{ .RelPermalink }}" type="image/png">{{ end }}

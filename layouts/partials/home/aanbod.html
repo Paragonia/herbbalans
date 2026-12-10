@@ -1,4 +1,4 @@
-{{- /* Home page: a card for each service, from aanbod.items in the home page's front matter */ -}}
+{{- /* Home page: a card for each service, from aanbod.items in the home page's front matter, with the service page's photo */ -}}
 <section id="aanbod" class="bg-semi-white w-100">
     <div class="width-base">
         <div class="container">
@@ -9,10 +9,8 @@
                     {{ with site.GetPage .page }}
                     <div class="col fade-in">
                         <div class="service-card h-100">
-                            {{ with resources.Get $item.image }}
-                                {{- /* enhance: true clears the haze from a dull photo: deeper darks, brighter highlights, a little warmer */}}
-                                {{ $photo := cond (default false $item.enhance) (.Filter (images.Sigmoid 0.5 8) (images.Saturation 30) (images.ColorBalance 8 3 -6)) . }}
-                                {{ with $photo.Fill "960x600 webp" }}
+                            {{ with partial "page-image.html" . }}
+                                {{ with .Fill "960x600 webp" }}
                                     <img src="{{ .RelPermalink }}" alt="" width="480" height="300" class="service-card-image" />
                                 {{ end }}
                             {{ end }}

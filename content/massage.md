@@ -3,6 +3,10 @@ title: "Ontspanningsmassage"
 description: "Een ontspanningsmassage om tot rust te komen en weer contact te maken met je lichaam, als aanvulling op een gezonde leefstijl."
 # Uses layouts/_default/dienst.html: the introduction below and the rates
 layout: dienst
+# Shown on the home page's card and in link previews; imageEnhance clears the haze from this dull photo
+image: "images/ceo.jpg"
+imageAlt: "Bloeiend zonnekruid in oranje en geel, met een bij"
+imageEnhance: true
 
 tarieven:
   items:

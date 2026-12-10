@@ -95,7 +95,7 @@ in an agent's private memory.
   introduction from the page text, then the rates), "Even bijpraten" and `/over-mij/`. Contact details stay in the home page's front matter.
 - The home page is a short welcome (`layouts/index.html`, `layouts/partials/home/`) in the same order as the menu: what
   Monika offers first, then her latest post, and only then who she is. Below the hero: a card per service (`aanbod.items`
-  in `content/_index.md`; a card's `enhance: true` clears the haze from a dull photo with Hugo image filters), the latest
+  in `content/_index.md`, showing the service page's own photo), the latest
   "Even bijpraten" post (the same `partials/bijpraten/card.html` as the overview) and an Over mij teaser (portrait and
   `summary` from `content/over-mij.md`). The section backgrounds alternate white and cream.
 - "Even bijpraten" (`/bijpraten/`) is the weekly personal post from Monika. Each post is a page bundle in
@@ -131,6 +131,9 @@ in an agent's private memory.
   relative to the page (`img/x.png`): a relative path breaks as soon as a partial is used on a page at another address.
 - Give every page a `title` and `description` in its front matter: `head.html` uses them for the browser title,
   search engines and link previews (WhatsApp, Facebook, LinkedIn), with a canonical address per page.
+  A page's `image` + `imageAlt` (a file in its own folder or in `assets/`) is its preview photo, and the home page's
+  card for a service; `imageEnhance: true` clears the haze from a dull photo (`partials/page-image.html`). Pages without
+  one, such as the home page and the overview, show the logo. Posts are marked as articles with their date.
 - Pages other than the home page use `partials/page-banner.html` (the template's inner page banner: header and title;
   no breadcrumb, since the site is one level deep and the menu marks the current page) and put their content in `.page-content`, a readable text column. `layouts/404.html` uses the same layout;
   GitHub Pages shows it for every unknown address, so all its links and assets must use root-relative URLs.

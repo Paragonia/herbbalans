@@ -1,0 +1,14 @@
+{{- /*
+Returns a page's main photo from `image` in its front matter: a file in the page's own folder (a post) or in
+assets/ (other pages). With `imageEnhance: true` the haze is cleared from a dull photo: deeper darks, brighter
+highlights, a little warmer. Used by the home page's cards and by link previews.
+
+@returns {resource} the photo, or nothing when the page has no image
+*/ -}}
+{{- $photo := false }}
+{{- with .Params.image }}
+    {{- with or ($.Resources.Get .) (resources.Get .) }}
+        {{- $photo = cond (default false $.Params.imageEnhance) (.Filter (images.Sigmoid 0.5 8) (images.Saturation 30) (images.ColorBalance 8 3 -6)) . }}
+    {{- end }}
+{{- end }}
+{{- return $photo -}}
