@@ -10,8 +10,10 @@
     </div>
 </div>
 
-{{ partial "home/over-mij.html" . }}
+{{- /* The same order as the menu: what Monika offers, her latest post, then who she is */}}
 {{ partial "home/aanbod.html" . }}
+{{ partial "home/bijpraten.html" . }}
+{{ partial "home/over-mij.html" . }}
 </article>
 
 {{ end }}

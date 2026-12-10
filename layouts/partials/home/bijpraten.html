@@ -1,0 +1,19 @@
+{{- /* Home page: the latest "Even bijpraten" post, linking to the overview */ -}}
+{{ with site.GetPage "/bijpraten" }}
+{{ $section := . }}
+{{ with first 1 .Pages.ByDate.Reverse }}
+<section id="bijpraten" class="bg-subtle w-100">
+    <div class="width-base">
+        <div class="container">
+            <div class="post-list">
+                <h2 class="title-about heading-plain c-semi-black mb-0 fade-in">{{ $section.Title }}</h2>
+                {{ range . }}
+                    {{ partial "bijpraten/card.html" (dict "page" . "level" 3) }}
+                {{ end }}
+                <p class="home-bijpraten-all mb-0 fade-in"><a href="{{ $section.RelPermalink }}">Alle berichten van {{ $section.Title }}</a></p>
+            </div>
+        </div>
+    </div>
+</section>
+{{ end }}
+{{ end }}

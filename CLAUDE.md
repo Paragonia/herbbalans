@@ -88,9 +88,11 @@ in an agent's private memory.
 - Main areas are pages: lifestyle coaching at `/leefstijl/` (`content/leefstijl.md`, with its sections' texts in the front
   matter and `layouts/_default/leefstijl.html`), massage at `/massage/` (`content/massage.md` with `layout: dienst`: an
   introduction from the page text, then the rates), "Even bijpraten" and `/over-mij/`. Contact details stay in the home page's front matter.
-- The home page is a short welcome (`layouts/index.html`, `layouts/partials/home/`): the hero, an Over mij teaser
-  (portrait and `summary` from `content/over-mij.md`) and a card per service (`aanbod.items` in `content/_index.md`; a
-  card's `enhance: true` clears the haze from a dull photo with Hugo image filters).
+- The home page is a short welcome (`layouts/index.html`, `layouts/partials/home/`) in the same order as the menu: what
+  Monika offers first, then her latest post, and only then who she is. Below the hero: a card per service (`aanbod.items`
+  in `content/_index.md`; a card's `enhance: true` clears the haze from a dull photo with Hugo image filters), the latest
+  "Even bijpraten" post (the same `partials/bijpraten/card.html` as the overview) and an Over mij teaser (portrait and
+  `summary` from `content/over-mij.md`). The section backgrounds alternate white and cream.
 - "Even bijpraten" (`/bijpraten/`) is the weekly personal post from Monika. Each post is a page bundle in
   `content/bijpraten/<date>-<title>/` with `index.md` and its photos; it gets the address `/bijpraten/<title>/`
   (`[permalinks.page]` in `hugo.toml`). Front matter: `title`, `date`, `description`, optional `summary`, and `image` +

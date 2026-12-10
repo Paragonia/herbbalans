@@ -1,0 +1,22 @@
+{{- /*
+A card for an "Even bijpraten" post: main photo, date, title, excerpt and a link to the full post.
+Used on the overview and on the home page; level is the heading level of the title (2 or 3).
+*/ -}}
+{{ $level := .level | default 2 }}
+{{ with .page }}
+<section class="post-card fade-in">
+    <a href="{{ .RelPermalink }}" class="post-card-image" tabindex="-1" aria-hidden="true">
+        {{ with .Resources.Get .Params.image }}
+            {{ with .Fill "800x600 webp q80" }}
+                <img src="{{ .RelPermalink }}" alt="" width="400" height="300" loading="lazy" />
+            {{ end }}
+        {{ end }}
+    </a>
+    <div class="post-card-body">
+        {{ partial "bijpraten/date.html" . }}
+        <h{{ $level }} class="text-subtitle heading-plain c-semi-black mb-3"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h{{ $level }}>
+        <p class="text-grey">{{ .Summary | plainify }}</p>
+        <a href="{{ .RelPermalink }}" class="btn-dark">Lees verder<span class="visually-hidden">: {{ .Title }}</span></a>
+    </div>
+</section>
+{{ end }}
