@@ -1,0 +1,49 @@
+{{- /*
+The rates of a service page, from tarieven in its front matter: a tile per rate, each a window onto the same poppy
+photo, and optional practical information below them.
+
+tarieven:
+  items:
+    - title, description, price, and optionally button (text for a WhatsApp button, such as "Plan je kennismaking")
+  info:
+    - icon (a Font Awesome solid icon, such as "fa-location-dot") and text
+*/ -}}
+{{ with .Params.tarieven }}
+{{ $links := partial "contact-links.html" . }}
+<section id="tarieven" class="bg-subtle w-100">
+  <div class="width-base">
+    <h2 class="title-about heading-plain c-semi-black mb-5 fade-in">{{ .title | default "Tarieven" }}</h2>
+    <div class="rates-grid rates-grid--{{ len .items }}">
+      {{ range .items }}
+      <div class="rate-tile fade-in">
+        <div class="custom-card">
+          <div class="card-body bg-semi-white">
+            <div>
+              <h3 class="text-subtitle heading-plain c-semi-black mb-3">{{ .title }}</h3>
+              <p class="text-grey">{{ .description }}</p>
+            </div>
+            <div class="d-flex flex-wrap gap-3 justify-content-between align-items-center border-top pt-3">
+              <div class="lato c-semi-black fs-18">{{ .price }}</div>
+              {{ with .button }}
+              <div>
+                <a href="{{ $links.whatsapp }}" class="btn-dark" target="_blank" rel="noopener">
+                  <i class="fa-brands fa-whatsapp me-2" aria-hidden="true"></i>{{ . }}
+                </a>
+              </div>
+              {{ end }}
+            </div>
+          </div>
+        </div>
+      </div>
+      {{ end }}
+    </div>
+    {{ with .info }}
+    <div class="rates-info fade-in">
+      {{ range . }}
+      <p><i class="fa-solid {{ .icon }} c-main me-2" aria-hidden="true"></i>{{ .text }}</p>
+      {{ end }}
+    </div>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

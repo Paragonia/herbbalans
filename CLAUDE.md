@@ -97,6 +97,10 @@ in an agent's private memory.
   are plain Markdown images; `_markup/render-image.html` resizes them. Only used photos are published
   (`publishResources: false`). The overview (`layouts/bijpraten/list.html`) lists every post, newest first; tags and
   pagination can follow when there are more posts.
+- Service pages show their rates with the shared `partials/tarieven.html`, from `tarieven` in their front matter (`items`
+  with title, description, price and an optional WhatsApp `button` text; optional `info` lines with an icon). Each rate
+  is a tile showing its part of the one poppy photo (`rates.jpg`); `custom.scss` lays out 1 to 4 rates and shifts the
+  photo per tile so it lines up across the gaps.
 - The `klachten` and `proces` pages are only content for the lifestyle coaching page: a `cascade` in `hugo.toml`
   stops Hugo from publishing them as separate pages, and taxonomies and RSS are disabled. Select such pages with an
   exact match (`where .Site.RegularPages "Section" "klachten"`), never with `"in"`: that also matches top-level pages.

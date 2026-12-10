@@ -16,6 +16,27 @@ aanpak:
         description: "Het streven is om je inwendige balans te herstellen."
   steps: "Zo gaan we samen aan de slag, in vier stappen:"
 
+tarieven:
+  items:
+    - title: "Kennismaking"
+      description: "Korte kennismaking van ongeveer 15 minuten, waarin ik mijn aanpak toelicht."
+      price: "gratis"
+      button: "Plan je kennismaking"
+    - title: "Eerste consult"
+      description: "In dit gesprek van ongeveer een uur, gaan we aan de hand van een ingevulde vragenlijst naar de klachten kijken en samen een behandelplan opstellen."
+      price: "€ 60"
+    - title: "Vervolgconsult"
+      description: "In dit gesprek van ongeveer 45 minuten, gaan we de resultaten van het behandelplan evalueren en indien nodig aanpassen."
+      price: "€ 50"
+    - title: "Belafspraak"
+      description: "Indien gewenst, is er tijdens een behandeling aanvullend telefonisch contact mogelijk."
+      price: "€ 15 per kwartier"
+  info:
+    - icon: "fa-location-dot"
+      text: "De kennismaking is online. De consulten zijn online of in mijn praktijk in Twisk. Heb je mobiliteitsproblemen? Dan kom ik bij je langs: binnen 5 km gratis, daarbuiten € 0,20 per km."
+    - icon: "fa-circle-info"
+      text: "De kosten worden niet vergoed door de zorgverzekeraar."
+
 klachten:
   title: "Ik zoek naar duurzame oplossingen voor klachten als"
   
