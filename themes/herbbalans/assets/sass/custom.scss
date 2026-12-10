@@ -24,7 +24,8 @@
 // The header photo is the same on every page: the banners on other pages show the top strip of the home page's
 // hero. So every page scales the photo by the same rule instead of "cover", which would scale it to each box:
 // as tall as --hero-height (the tallest the home hero gets in that width range), and at least as wide as the screen.
-// Measured maxima: 810px (<576), 723px (576-991), 877px (992-1199), 781px (1200+). When the home hero's content
+// Measured maxima: 594px (<576), 640px (576-991), 743px (992-1199), 647px (1200+). The values below were set for an
+// earlier, taller hero and are kept, so the banners on other pages keep their look. When the home hero's content
 // changes, check that --hero-height is still at least as tall as the hero at every width.
 :root {
     --hero-height: 820px;

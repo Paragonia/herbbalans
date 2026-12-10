@@ -9,9 +9,12 @@
                 {{ .Params.Hero.Subtitle }}
             </p>
         </div>
-        <div class="mt-4">
-            <p class="philosopher fs-18 c-cream mb-3">Plan een gratis kennismaking</p>
-            {{ partial "contact-buttons.html" (dict "variant" "light") }}
+        {{- /* On large screens the header's "Plan een kennismaking" button is right above; a phone's header has none */}}
+        {{ $links := partial "contact-links.html" . }}
+        <div class="mt-4 d-lg-none">
+            <a href="{{ $links.whatsapp }}" class="btn-light" target="_blank" rel="noopener">
+                <i class="fa-brands fa-whatsapp me-2" aria-hidden="true"></i>Plan een kennismaking
+            </a>
         </div>
     </div>
 </section>

@@ -142,8 +142,9 @@ in an agent's private memory.
   hidden. Keep the bar solid: a see-through bar with `backdrop-filter` flickers in Safari
   while sections fade in underneath.
 - Every page has the same header (top bar and menu row with the small logo).
-  Below it, the home page shows the welcome text and contact buttons; every other page, including the service pages
-  (lifestyle coaching, later massage) and the blog, shows its title. This keeps the top of the site recognisable.
+  Below it, the home page shows the welcome text (no row of contact buttons: the header's "Plan een kennismaking"
+  button is right above it; only a phone, whose header has no button, gets that one button in the hero); every other
+  page, including the service pages and the blog, shows its title. This keeps the top of the site recognisable.
 - Link images and other files root-relative (`{{ "img/x.png" | relURL }}` or a resource's `.RelPermalink`), never
   relative to the page (`img/x.png`): a relative path breaks as soon as a partial is used on a page at another address.
 - Give every page a `title` and `description` in its front matter: `head.html` uses them for the browser title,
