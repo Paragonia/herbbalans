@@ -37,6 +37,37 @@ Name the photos by number in the order they appear, starting with the main photo
 name such as `IMG_1234.jpg`. The main photo (`image`) is shown on the overview and at the top of the post. Photos can be
 added at full size: Hugo makes them lighter. A post with a date in the future is only published from that date, once the site is built again.
 
+## Cloudflare settings
+
+The site is hosted on GitHub Pages behind Cloudflare. GitHub Pages cannot set HTTP headers, so HTTPS, caching and
+security headers are set in the Cloudflare dashboard for `herbbalans.nl`. Check afterwards with
+`curl -sI https://herbbalans.nl/`.
+
+1. **HTTPS**
+   - *SSL/TLS → Overview*: encryption mode **Full**.
+   - *SSL/TLS → Edge Certificates*: **Always Use HTTPS** on, so `http://` and `http://www.` redirect to `https://`.
+   - Check: `curl -sI http://herbbalans.nl/` returns `301` with `location: https://herbbalans.nl/`.
+2. **HSTS** (only once HTTPS works everywhere): *SSL/TLS → Edge Certificates → HTTP Strict Transport Security*:
+   enable, max age **6 months** to start (raise to 12 months later), *Include subdomains* off, *Preload* off,
+   *No-Sniff header* on.
+3. **Security headers**: *Rules → Transform Rules → Modify Response Header*, one rule named "Security headers" for
+   *All incoming requests*, each with *Set static*:
+   - `X-Frame-Options`: `DENY`
+   - `Referrer-Policy`: `strict-origin-when-cross-origin`
+   - `Permissions-Policy`: `camera=(), microphone=(), geolocation=()`
+   - `X-Content-Type-Options`: `nosniff` (only if not already set by the HSTS step)
+4. **Caching**: *Caching → Cache Rules*, two rules:
+   - "Hashed files": *Custom filter expression* `(http.request.uri.path contains "_hu_") or
+     (http.request.uri.path contains ".min.")`; *Eligible for cache*; *Browser TTL* → *Override origin* → **1 year**;
+     *Edge TTL* → *Override origin* → **1 month**. Their names change with their content, so they never go stale.
+   - "Fonts": `(starts_with(http.request.uri.path, "/font/")) or (starts_with(http.request.uri.path, "/webfonts/"))`;
+     *Browser TTL* **30 days**.
+   - Pages keep GitHub's 10 minutes, so changes show up quickly.
+5. **Leave as is**: Brotli compression, and GitHub's `access-control-allow-origin: *` (harmless on a public site).
+
+There is no Content-Security-Policy: the site loads nothing from other domains, but it has an inline script and
+inline styles, so a policy would need a hash that changes with every edit of that script.
+
 ## Running locally
 
 Make sure Hugo is [installed](https://gohugo.io/installation/)

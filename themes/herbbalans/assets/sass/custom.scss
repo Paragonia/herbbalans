@@ -1012,3 +1012,17 @@ footer .text-silver a {
         font-size: 20px;
     }
 }
+
+// The quote mark beside a review: the heading font's closing quote, in the size and colour of the template's quote
+// image it replaces (90 x 66)
+.testimonial-quote {
+    display: block;
+    width: 90px;
+    height: 66px;
+    overflow: hidden;
+    font-family: 'Philosopher';
+    font-size: 150px;
+    line-height: 1;
+    text-align: center;
+    color: var(--color-main);
+}

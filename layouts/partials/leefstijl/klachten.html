@@ -9,14 +9,6 @@
         </div>
         <div class="container px-0">
             <div class="row row-cols-1 row-cols-md-3 fade-in p-5 klachten-grid">
-                {{ $icons := slice
-                    "img/icons-UGGEC4D_4.png"
-                    "img/icons-UGGEC4D_9.png"
-                    "img/icons-UGGEC4D_5.png"
-                    "img/icons-UGGEC4D_6.png"
-                    "img/icons-UGGEC4D_7.png"
-                    "img/icons-UGGEC4D_8.png"
-                }}
                 {{ $styles := slice
                     "border-bottom border-lg-right"
                     "border-bottom"
@@ -29,12 +21,12 @@
                     {{ $expandable := $element.Content }}
                     <div class="col klacht {{ if $expandable }}klacht-expandable {{ end }}d-flex flex-column align-items-center border-bottom {{index $styles $index}} border-white">
                         <div class="mt-4">
-                            <img
-                                    src="{{ index $icons $index | relURL }}"
-                                    width="52"
-                                    height="52"
-                                    alt=""
-                            />
+                            {{- /* A fixed icon per position: images/klachten/icon-1.png for the first block, and so on */}}
+                            {{ with resources.Get (printf "images/klachten/icon-%d.png" (add $index 1)) }}
+                                {{ with .Resize "104x104 png" }}
+                                    <img src="{{ .RelPermalink }}" width="52" height="52" alt="" />
+                                {{ end }}
+                            {{ end }}
                         </div>
                         <h3 class="text-subtitle heading-plain c-white text-center mt-3 mb-3">
                             {{ if $expandable }}

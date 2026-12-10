@@ -10,6 +10,8 @@ in an agent's private memory.
 ## Workflow
 
 - Commit only when asked, and never push without being asked: a push to `main` goes live immediately.
+- The site runs behind Cloudflare, which handles HTTPS, caching and security headers; GitHub Pages cannot set headers.
+  The settings are listed in the README ("Cloudflare settings"); keep that list up to date when they change.
 - Check visual changes in a real browser at desktop (1440px) and phone (390px) width before calling
   them done. Sections use a `fade-in` effect, so force `.fade-in` elements visible before taking screenshots.
 - When restructuring markup, the rendered page should stay pixel-identical unless a visual change is intended.
@@ -32,7 +34,11 @@ in an agent's private memory.
 
 - The theme is based on the ThemeForest template *Wivana* (see README). Its license forbids redistribution,
   and this repository is public: **never commit the template files**. A local copy may live in
-  `reference/wivana-template/`, which is git-ignored.
+  `reference/wivana-template/`, which is git-ignored. That includes the template's demo images: until December 2026,
+  `static/img` and `static/icon` held 59 of them; they were removed (they remain in the git history). The six icons in
+  the klachten block (`assets/images/klachten/icon-1.png` to `icon-6.png`, one per position) are the only template
+  images left, until they are replaced by HerbBalans's own. `style.scss` no longer refers to the template's images;
+  our photos are set in `overrides.css`.
 - Leave the template's own styles (`assets/sass/theme/style.scss`, `border.scss`) as they are; only fix outright bugs
   there (such as a wrong image path). Put site changes
   in `assets/sass/custom.scss`, and in `assets/css/overrides.css` when they need Hugo-processed image URLs.

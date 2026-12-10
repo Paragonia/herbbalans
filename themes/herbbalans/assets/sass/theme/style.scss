@@ -458,7 +458,7 @@
     width: 70%;
 }
 .bg-hero {
-    background-image: url('../img/bg-1.jpg');
+    background-image: none;
     background-size: cover;
 }
 .overlay-hero {
@@ -496,7 +496,7 @@
 
 /* About Style */
 .about-bg {
-    background-image: linear-gradient(rgba(17, 32, 21, 0.6), rgba(17, 32, 21, 0.6)), url('../img/about-overlay.jpg');
+    background-image: linear-gradient(rgba(17, 32, 21, 0.6), rgba(17, 32, 21, 0.6));
     background-size: cover;
     background-position: center;
     height: 512px;
@@ -522,7 +522,7 @@
 
 /* CEO Quote Style */
 .bg-ceo {
-    background-image: linear-gradient(rgba(17, 32, 21, 0.6), rgba(17, 32, 21, 0.6)), url('../img/ceo.jpg');
+    background-image: linear-gradient(rgba(17, 32, 21, 0.6), rgba(17, 32, 21, 0.6));
     width: 100%;
     background-size: cover;
     background-position: center;
@@ -560,7 +560,7 @@
 
 /* Choose Us Style */
 .bg-choose-us {
-    background-image: linear-gradient(rgba(17, 32, 21, 0.6), rgba(17, 32, 21, 0.6)), url('../img/choose.jpg');
+    background-image: linear-gradient(rgba(17, 32, 21, 0.6), rgba(17, 32, 21, 0.6));
     background-size: cover;
     background-position: center;
     border-radius: 20px 100px 20px 20px;
@@ -578,7 +578,7 @@
 
 /* Services Style */
 .bg-service-1 {
-    background-image: url('../img/service-1.jpg');
+    background-image: none;
     border-radius: 20px 20px 100px 20px;
     min-height: 455px;
     background-size: cover;
@@ -586,7 +586,7 @@
     position: relative;
 }
 .bg-service-2 {
-    background-image: url('../img/service-2.jpg');
+    background-image: none;
     border-radius: 20px 20px 100px 20px;
     min-height: 455px;
     background-size: cover;
@@ -594,7 +594,7 @@
     position: relative;
 }
 .bg-service-3 {
-    background-image: url('../img/service-3.jpg');
+    background-image: none;
     border-radius: 20px 20px 100px 20px;
     min-height: 455px;
     background-size: cover;
@@ -602,7 +602,7 @@
     position: relative;
 }
 .bg-service-4 {
-    background-image: url('../img/service-4.jpg');
+    background-image: none;
     border-radius: 20px 20px 100px 20px;
     min-height: 455px;
     background-size: cover;
@@ -957,7 +957,7 @@
 
 /* 404 Style */
 .bg-404{
-    background-image: linear-gradient(rgba(17, 32, 21, 0.6), rgba(17, 32, 21, 0.6)), url('../img/about-overlay.jpg');
+    background-image: linear-gradient(rgba(17, 32, 21, 0.6), rgba(17, 32, 21, 0.6));
     background-size: cover;
     background-position: center;
     height: 100vh;
@@ -1295,7 +1295,7 @@
         width: 100%;
     }
     .about-bg {
-        background-image: linear-gradient(rgba(17, 32, 21, 0.6), rgba(17, 32, 21, 0.6)), url('../img/about-overlay.jpg');
+        background-image: linear-gradient(rgba(17, 32, 21, 0.6), rgba(17, 32, 21, 0.6));
         background-size: cover;
         background-position: center;
         height: 400px;
