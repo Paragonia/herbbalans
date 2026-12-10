@@ -2,7 +2,7 @@
 <section id="aanbod" class="bg-semi-white w-100">
     <div class="width-base">
         <div class="container">
-            <h2 class="title-about heading-plain c-semi-black mb-5">{{ .Params.Aanbod.Title }}</h2>
+            <h2 class="title-about heading-plain c-semi-black mb-heading">{{ .Params.Aanbod.Title }}</h2>
             <div class="row row-cols-1 row-cols-md-2 g-4">
                 {{ range .Params.Aanbod.Items }}
                     {{ $item := . }}

@@ -55,6 +55,11 @@ in an agent's private memory.
 - The footer has no contact buttons: its Contact column lists the same channels, and the call to action is already in
   the header, the compact bar and on the pages. Keep it compact.
   The green `logo.png` is for light backgrounds. Use a soft warm glow, not a hard black shadow.
+- Spacing and type suit an older audience: body text stays at least 16px (mostly 18px) and is never made smaller to
+  save space; space is saved in headings and padding instead. Section headings (`.title-about`) are 44px (30px on a
+  phone) with line height 1.2, item headings (`.text-subtitle`) 24px (20px on a phone), and a heading is 2rem above
+  its content (`.mb-heading`). Sections are 144px apart on large screens and 100px on smaller ones (`.width-base`).
+  The template's own headings have `line-height: 1,2` with a comma, which browsers ignore; `custom.scss` overrides it.
 - Resize images to the size they are shown at, for example a 160px avatar from a 480px crop, not the full-size original.
 
 ## Contact

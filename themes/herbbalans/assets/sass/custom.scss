@@ -865,7 +865,7 @@ footer .text-silver a {
 .post-date {
     margin-bottom: .5rem;
     font-family: 'Lato';
-    font-size: 15px;
+    font-size: 16px;
     color: var(--color-main-dark);
 }
 
@@ -906,5 +906,45 @@ footer .text-silver a {
     .post-nav-newer {
         margin-left: auto;
         text-align: right;
+    }
+}
+
+// Spacing and headings: calmer than the template, without making the text smaller. Body text stays 18px.
+// The template's headings have `line-height: 1,2` (a comma), which browsers ignore, so two-line headings were
+// spread far apart; section headings were three times the body text and sections 200px apart on large screens.
+.title-about {
+    font-size: 44px;
+    line-height: 1.2;
+}
+
+.text-subtitle {
+    line-height: 1.25;
+}
+
+.banner-title {
+    line-height: 1.1;
+}
+
+// The space between a section's heading and its content
+.mb-heading {
+    margin-bottom: 2rem;
+}
+
+// Large screens: 144px between sections instead of 200px. Smaller screens keep the template's 50px.
+@media (min-width: 1220.02px) {
+    .width-base {
+        padding-top: 72px;
+        padding-bottom: 72px;
+    }
+}
+
+// Phones: the template only shrank the headings below 450px; item headings were as small as the body text
+@media (max-width: 767.98px) {
+    .title-about {
+        font-size: 30px;
+    }
+
+    .text-subtitle {
+        font-size: 20px;
     }
 }

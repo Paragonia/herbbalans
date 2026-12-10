@@ -12,7 +12,7 @@ tarieven:
 {{ $links := partial "contact-links.html" . }}
 <section id="tarieven" class="bg-subtle w-100">
   <div class="width-base">
-    <h2 class="title-about heading-plain c-semi-black mb-5 fade-in">{{ .title | default "Tarieven" }}</h2>
+    <h2 class="title-about heading-plain c-semi-black mb-heading fade-in">{{ .title | default "Tarieven" }}</h2>
     <div class="rates-grid rates-grid--{{ len .items }}">
       {{ range .items }}
       <div class="rate-tile fade-in">
