@@ -111,7 +111,10 @@ in an agent's private memory.
   (`[permalinks.page]` in `hugo.toml`). Front matter: `title`, `date`, `description`, optional `summary`, and `image` +
   `imageAlt` for the main photo, which the overview card, the top of the post and link previews use; a photo that isn't
   Monika's own needs `imageCredit` (maker and licence, shown below it). Photos are numbered in the order they appear
-  (`1.jpg` is the main photo), not the camera's `IMG_…` names. Photos in the text are plain Markdown images;
+  (`1.jpg` is the main photo), not the camera's `IMG_…` names. Phone photos contain the GPS location of where they were taken (often
+  Monika's home or garden) and the repository is public: strip all metadata before committing a photo (Hugo's resized
+  copies carry none, but the originals are in git). Photos are shown at most 1200px wide and never enlarged beyond
+  their own size. Photos in the text are plain Markdown images;
   `_markup/render-image.html` resizes them. Only used photos are published (`publishResources: false`).
   Below each post, `partials/bijpraten/share.html` offers sharing via WhatsApp, Facebook and LinkedIn as plain links,
   never the platforms' own scripts (they track visitors and would need a cookie banner). Instagram cannot share a web
