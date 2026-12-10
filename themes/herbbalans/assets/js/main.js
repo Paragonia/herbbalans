@@ -13,7 +13,9 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     },
     {
-      threshold: 0.2,
+      // Start fading in just before a section scrolls into view, so there is no empty gap while it waits
+      rootMargin: "0px 0px 25% 0px",
+      threshold: 0,
     }
   );
 

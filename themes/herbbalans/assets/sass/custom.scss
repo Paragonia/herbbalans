@@ -329,6 +329,8 @@ footer .text-silver a {
 // Fade-in only hides content when the head script enabled it (scripts run, no reduced motion)
 .fade-in {
     opacity: 1;
+    // Ease out: the block becomes visible quickly and settles calmly (the template's ease-in stayed transparent long)
+    transition: opacity .5s ease-out, transform .25s ease-out;
 }
 
 .js-fade .fade-in:not(.visible) {
