@@ -101,9 +101,10 @@ in an agent's private memory.
 - "Even bijpraten" (`/bijpraten/`) is the weekly personal post from Monika. Each post is a page bundle in
   `content/bijpraten/<date>-<title>/` with `index.md` and its photos; it gets the address `/bijpraten/<title>/`
   (`[permalinks.page]` in `hugo.toml`). Front matter: `title`, `date`, `description`, optional `summary`, and `image` +
-  `imageAlt` for the main photo, which the overview card, the top of the post and link previews use. Photos are numbered
-  in the order they appear (`1.jpg` is the main photo), not the camera's `IMG_…` names. Photos in the text are plain
-  Markdown images; `_markup/render-image.html` resizes them. Only used photos are published (`publishResources: false`).
+  `imageAlt` for the main photo, which the overview card, the top of the post and link previews use; a photo that isn't
+  Monika's own needs `imageCredit` (maker and licence, shown below it). Photos are numbered in the order they appear
+  (`1.jpg` is the main photo), not the camera's `IMG_…` names. Photos in the text are plain Markdown images;
+  `_markup/render-image.html` resizes them. Only used photos are published (`publishResources: false`).
   Below each post, `partials/bijpraten/share.html` offers sharing via WhatsApp, Facebook and LinkedIn as plain links,
   never the platforms' own scripts (they track visitors and would need a cookie banner). Instagram cannot share a web
   page, so "Link kopiëren" takes its place; it needs JavaScript and stays hidden without it. The overview

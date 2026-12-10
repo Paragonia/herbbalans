@@ -883,6 +883,21 @@ footer .text-silver a {
     margin-top: 0;
 }
 
+// The credit below a main photo that isn't Monika's own
+.page-content .post-main-figure {
+    margin: 0 0 1.5rem;
+
+    .post-main-photo {
+        margin-bottom: .5rem;
+    }
+}
+
+.page-content .post-photo-credit {
+    font-size: 14px;
+    color: var(--text-color-1);
+    text-align: center;
+}
+
 // Share buttons below a post: an icon and the platform's name, large enough to tap easily
 .page-content .post-share {
     margin-top: 3rem;

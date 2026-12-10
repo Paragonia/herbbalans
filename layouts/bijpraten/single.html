@@ -5,7 +5,10 @@
         <div class="container page-content">
             {{ with .Resources.Get .Params.image }}
                 {{ with .Resize "1200x webp q80" }}
+                    {{- /* imageCredit: the maker and licence of a photo that isn't Monika's own */}}
+                    {{ with $.Params.imageCredit }}<figure class="post-main-figure">{{ end }}
                     <img src="{{ .RelPermalink }}" alt="{{ $.Params.imageAlt }}" width="{{ .Width }}" height="{{ .Height }}" class="post-photo post-main-photo" />
+                    {{ with $.Params.imageCredit }}<figcaption class="post-photo-credit">{{ . | markdownify }}</figcaption></figure>{{ end }}
                 {{ end }}
             {{ end }}
             {{ .Content }}

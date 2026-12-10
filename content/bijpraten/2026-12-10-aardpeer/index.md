@@ -3,10 +3,11 @@ title: "Aardpeer"
 date: 2026-12-10
 description: "De aardpeer, of topinamboer: een makkelijke wintergroente met een nootachtige smaak, die ook nog goed is voor je darmen."
 summary: "De aardpeer, of topinamboer, is familie van de zonnebloem en een echte wintergroente. Ik oogst hem de hele winter door, steeds als ik hem nodig heb."
-# Temporary photo until Monika's own: public domain, from Wikimedia Commons
-# (https://commons.wikimedia.org/wiki/File:Helianthus_tuberosus.jpg)
+# Temporary photo until Monika's own, from Wikimedia Commons
+# (https://commons.wikimedia.org/wiki/File:Jerusalem_Artichokes_tubers.jpg); remove imageCredit with the new photo
 image: "1.jpg"
-imageAlt: "Drie aardpeerknollen met een lichtbruine, knobbelige schil"
+imageAlt: "Pas geoogste aardpeerknollen, lichte en paarsrode, met aarde en wortels"
+imageCredit: "Foto: Christian Guthier, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Jerusalem_Artichokes_tubers.jpg)"
 ---
 
 **Aardpeer, of topinamboer** (*Helianthus tuberosus*)

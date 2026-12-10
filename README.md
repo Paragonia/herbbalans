@@ -25,6 +25,7 @@ description: "One sentence for Google and link previews."
 summary: "Optional: the text on the overview. Without it, the start of the post is used."
 image: "1.jpg"
 imageAlt: "What the main photo shows"
+imageCredit: "Optional, for a photo that isn't your own: Foto: name, [licence](https://…)"
 ---
 
 The text of the post.
