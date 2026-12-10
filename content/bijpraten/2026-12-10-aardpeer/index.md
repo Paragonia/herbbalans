@@ -15,17 +15,21 @@ De knollen lijken een beetje op gember, maar hebben een aardse, nootachtige smaa
 
 ## In de tuin
 
-De aardpeer is een flinke woekeraar: bij mij heeft hij met zijn knollen de stenen helemaal omhooggeduwd. Op een zonnige plek krijgt hij mooie gele bloemen, maar hij doet het ook goed in de schaduw. Heb je geen plek in de tuin? Dan kun je hem ook in een ruime pot kweken; een speciekuip is daar ideaal voor. Gebruik dan wel elk jaar nieuwe pot- of tuingrond.
+De aardpeer is een flinke woekeraar: bij mij heeft hij met zijn knollen de stenen helemaal omhooggeduwd. Ik moest vijf stenen optillen om de aardperen eronder vandaan te halen. Gelukkig wortelt hij niet diep, dus ik kon ze vrij makkelijk vinden.
 
 ![Opgetilde tegels in mijn tuin, met ernaast een hoopje uitgegraven aardperen](2.jpg)
+
+Op een zonnige plek krijgt hij mooie gele bloemen, maar hij doet het ook goed in de schaduw. Heb je geen plek in de tuin? Dan kun je hem ook in een ruime pot kweken; een speciekuip is daar ideaal voor. Gebruik dan wel elk jaar nieuwe pot- of tuingrond.
 
 ## In de keuken
 
 De aardpeer is een echte wintergroente. Ik oogst hem de hele winter door, steeds als ik hem nodig heb, want als de knollen eenmaal uit de grond zijn, kun je ze niet lang bewaren.
 
-Je kunt ze verwerken in soepen, sauzen en ovenschotels, en je kunt ze koken, stomen, bakken of roosteren.
+Onder die vijf stenen haalde ik bijna 2,5 kilo gratis, biologisch voedsel vandaan, van een plant die het hele jaar geen aandacht van me nodig had. Zoveel aardperen kunnen we niet snel opeten, dus ik ga lekker uitdelen aan de buren.
 
 ![Een hoge berg aardperen op een ouderwetse keukenweegschaal](3.jpg)
+
+Je kunt ze verwerken in soepen, sauzen en ovenschotels, en je kunt ze koken, stomen, bakken of roosteren.
 
 ## Goed voor je darmen
 
