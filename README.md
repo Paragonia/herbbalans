@@ -12,6 +12,29 @@ The license does not allow redistributing it, so the original is not in this rep
 Download it from the Envato account that bought it and put the `HTML_Template` folder in
 `reference/wivana-template/` (ignored by git) to use it as a reference.
 
+## Writing a post for "Even bijpraten"
+
+Each post is a folder in `content/bijpraten/`, named with its date and a short title, for example
+`content/bijpraten/2026-12-10-de-eerste-vlierbloesem/`. Put the photos in that folder, next to an `index.md`:
+
+```markdown
+---
+title: "De eerste vlierbloesem"
+date: 2026-12-10
+description: "One sentence for Google and link previews."
+summary: "Optional: the text on the overview. Without it, the start of the post is used."
+image: "IMG_1234.jpg"
+imageAlt: "What the main photo shows"
+---
+
+The text of the post.
+
+![What this photo shows](IMG_5678.jpg)
+```
+
+The main photo (`image`) is shown on the overview and at the top of the post. Photos can be added at full size: Hugo
+makes them lighter. A post with a date in the future is only published from that date, once the site is built again.
+
 ## Running locally
 
 Make sure Hugo is [installed](https://gohugo.io/installation/)

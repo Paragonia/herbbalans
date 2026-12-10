@@ -14,11 +14,19 @@ disableKinds = ["taxonomy", "term", "rss"]
   [cascade.target]
     path = "{/klachten,/klachten/**,/proces,/proces/**}"
 
+# Posts get an address from their title (or a slug in their front matter), not from their dated folder name
+[permalinks.page]
+  bijpraten = "/bijpraten/:slug/"
+
 # Main menu: the site's main areas. Massage and Blog get weights 20 and 30 once those pages exist.
 [[menus.main]]
   name = "Leefstijlcoaching"
   url = "/leefstijl/"
   weight = 10
+[[menus.main]]
+  name = "Even bijpraten"
+  url = "/bijpraten/"
+  weight = 30
 [[menus.main]]
   name = "Over mij"
   url = "/over-mij/"

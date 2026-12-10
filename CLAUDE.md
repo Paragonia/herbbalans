@@ -90,6 +90,13 @@ in an agent's private memory.
 - The home page is a short welcome (`layouts/index.html`, `layouts/partials/home/`): the hero, an Over mij teaser
   (portrait and `summary` from `content/over-mij.md`) and a card per service (`aanbod.items` in `content/_index.md`;
   add massage there once its page exists).
+- "Even bijpraten" (`/bijpraten/`) is the weekly personal post from Monika. Each post is a page bundle in
+  `content/bijpraten/<date>-<title>/` with `index.md` and its photos; it gets the address `/bijpraten/<title>/`
+  (`[permalinks.page]` in `hugo.toml`). Front matter: `title`, `date`, `description`, optional `summary`, and `image` +
+  `imageAlt` for the main photo, which the overview card, the top of the post and link previews use. Photos in the text
+  are plain Markdown images; `_markup/render-image.html` resizes them. Only used photos are published
+  (`publishResources: false`). The overview (`layouts/bijpraten/list.html`) lists every post, newest first; tags and
+  pagination can follow when there are more posts.
 - The `klachten` and `proces` pages are only content for the lifestyle coaching page: a `cascade` in `hugo.toml`
   stops Hugo from publishing them as separate pages, and taxonomies and RSS are disabled. Select such pages with an
   exact match (`where .Site.RegularPages "Section" "klachten"`), never with `"in"`: that also matches top-level pages.

@@ -32,12 +32,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ $title }}">
 <meta name="twitter:description" content="{{ $description }}">
-{{ with resources.Get "images/logo-og.png" }}
+{{- $share := resources.Get "images/logo-og.png" }}
+{{- with .Params.image }}{{ with or ($.Resources.Get .) (resources.Get .) }}{{ $share = .Fill "1200x630 jpg q85" }}{{ end }}{{ end }}
+{{ with $share }}
     {{ with .Process "jpg q85" }}
     <meta property="og:image" content="{{ .Permalink }}">
     <meta property="og:image:width" content="{{ .Width }}">
     <meta property="og:image:height" content="{{ .Height }}">
-    <meta property="og:image:alt" content="HerbBalans logo">
+    <meta property="og:image:alt" content="{{ $.Params.imageAlt | default "HerbBalans logo" }}">
     <meta name="twitter:image" content="{{ .Permalink }}">
     {{ end }}
 {{ end }}

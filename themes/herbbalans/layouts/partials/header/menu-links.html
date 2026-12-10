@@ -1,8 +1,9 @@
-{{- /* The main menu: the site's main areas, from [[menus.main]] in hugo.toml. The current page is marked. */ -}}
+{{- /* The main menu: the site's main areas, from [[menus.main]] in hugo.toml. The current page, and the area it belongs to, are marked. */ -}}
 <ul class="navbar-nav main-menu gap-lg-4">
     {{- range site.Menus.main }}
     <li class="nav-item">
-        <a class="nav-link" href="{{ .URL | relURL }}"{{ if eq (.URL | relURL) $.RelPermalink }} aria-current="page"{{ end }}>{{ .Name }}</a>
+        {{- $url := .URL | relURL }}
+        <a class="nav-link" href="{{ $url }}"{{ if eq $url $.RelPermalink }} aria-current="page"{{ else if hasPrefix $.RelPermalink $url }} aria-current="true"{{ end }}>{{ .Name }}</a>
     </li>
     {{- end }}
 </ul>

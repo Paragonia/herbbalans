@@ -1,0 +1,31 @@
+{{ define "main" }}
+{{ partial "page-banner.html" (dict "page" . "subtitle" (.Date | time.Format ":date_long")) }}
+<article class="bg-subtle w-100">
+    <div class="width-base">
+        <div class="container page-content">
+            {{ with .Resources.Get .Params.image }}
+                {{ with .Resize "1200x webp q80" }}
+                    <img src="{{ .RelPermalink }}" alt="{{ $.Params.imageAlt }}" width="{{ .Width }}" height="{{ .Height }}" class="post-photo post-main-photo" />
+                {{ end }}
+            {{ end }}
+            {{ .Content }}
+
+            {{- /* Links to the older and newer post */}}
+            {{ $posts := .CurrentSection.Pages.ByDate }}
+            {{ $older := false }}{{ $newer := false }}
+            {{ range $i, $p := $posts }}
+                {{ if eq $p.RelPermalink $.RelPermalink }}
+                    {{ if gt $i 0 }}{{ $older = index $posts (sub $i 1) }}{{ end }}
+                    {{ if lt (add $i 1) (len $posts) }}{{ $newer = index $posts (add $i 1) }}{{ end }}
+                {{ end }}
+            {{ end }}
+            <nav class="post-nav" aria-labelledby="meer-berichten">
+                <h2 id="meer-berichten" class="visually-hidden">Meer berichten</h2>
+                {{ with $older }}<a href="{{ .RelPermalink }}" class="post-nav-older"><span>Vorig bericht</span>{{ .Title }}</a>{{ end }}
+                {{ with $newer }}<a href="{{ .RelPermalink }}" class="post-nav-newer"><span>Volgend bericht</span>{{ .Title }}</a>{{ end }}
+            </nav>
+            <p class="mt-4"><a href="{{ .CurrentSection.RelPermalink }}">Alle berichten van {{ .CurrentSection.Title }}</a></p>
+        </div>
+    </div>
+</article>
+{{ end }}

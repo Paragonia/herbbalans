@@ -4,6 +4,7 @@ template's inner page style. No breadcrumb trail: the site is one level deep and
 
 @context {page} page The current page.
 @context {string} title The title to show; defaults to the page title.
+@context {string} subtitle Optional line under the title, such as a post's date.
 */ -}}
 {{- $title := .title | default .page.Title }}
 {{ partial "header/sticky-nav.html" .page }}
@@ -12,6 +13,7 @@ template's inner page style. No breadcrumb trail: the site is one level deep and
         <header>{{ partial "header/navbar.html" .page }}</header>
         <div class="container-lg text-center c-white page-banner-title">
             <h1 class="philosopher banner-title mb-0">{{ $title }}</h1>
+            {{ with .subtitle }}<p class="page-banner-subtitle">{{ . }}</p>{{ end }}
         </div>
     </div>
 </div>

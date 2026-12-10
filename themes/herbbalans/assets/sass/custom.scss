@@ -561,7 +561,7 @@ footer .text-silver a {
 .site-nav .main-menu .nav-link {
     font-size: 16px;
 
-    &[aria-current="page"] {
+    &[aria-current] {
         text-decoration: underline;
         text-underline-offset: 6px;
     }
@@ -752,5 +752,106 @@ footer .text-silver a {
 @media (min-width: 768px) and (max-width: 991.98px) {
     .rates-grid {
         --tile-height: 380px;
+    }
+}
+
+// Even bijpraten: the overview with a card per post, and the post page
+.page-banner-subtitle {
+    margin: 12px 0 0;
+    font-family: 'Lato';
+    font-size: 16px;
+    color: var(--color-cream);
+}
+
+.post-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    max-width: 60rem;
+}
+
+.post-card {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: center;
+
+    h2 a {
+        color: inherit;
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+    }
+}
+
+@media (min-width: 768px) {
+    .post-card {
+        grid-template-columns: 2fr 3fr;
+        gap: 2.5rem;
+    }
+}
+
+.post-card-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 20px 100px 20px 20px;
+}
+
+.post-card-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.post-date {
+    margin-bottom: .5rem;
+    font-family: 'Lato';
+    font-size: 15px;
+    color: var(--color-main-dark);
+}
+
+// Photos in a post: never taller than most of the screen, so a portrait photo stays easy to scroll past
+.page-content .post-photo {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: 75vh;
+    margin: 2rem auto;
+    border-radius: 16px;
+}
+
+.page-content .post-main-photo {
+    margin-top: 0;
+}
+
+.post-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(var(--warm-shade), .15);
+
+    a {
+        display: flex;
+        flex-direction: column;
+    }
+
+    span {
+        font-size: 14px;
+        color: var(--text-color-1);
+        text-decoration: none;
+    }
+
+    .post-nav-newer {
+        margin-left: auto;
+        text-align: right;
     }
 }

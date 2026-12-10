@@ -1,0 +1,27 @@
+{{ define "main" }}
+{{ partial "page-banner.html" (dict "page" .) }}
+<article class="bg-subtle w-100">
+    <div class="width-base">
+        <div class="container post-list">
+            {{- /* Newest first; each card links to the full post */}}
+            {{ range .Pages.ByDate.Reverse }}
+            <section class="post-card fade-in">
+                <a href="{{ .RelPermalink }}" class="post-card-image" tabindex="-1" aria-hidden="true">
+                    {{ with .Resources.Get .Params.image }}
+                        {{ with .Fill "800x600 webp q80" }}
+                            <img src="{{ .RelPermalink }}" alt="" width="400" height="300" loading="lazy" />
+                        {{ end }}
+                    {{ end }}
+                </a>
+                <div class="post-card-body">
+                    {{ partial "bijpraten/date.html" . }}
+                    <h2 class="text-subtitle heading-plain c-semi-black mb-3"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+                    <p class="text-grey">{{ .Summary | plainify }}</p>
+                    <a href="{{ .RelPermalink }}" class="btn-dark">Lees verder<span class="visually-hidden">: {{ .Title }}</span></a>
+                </div>
+            </section>
+            {{ end }}
+        </div>
+    </div>
+</article>
+{{ end }}

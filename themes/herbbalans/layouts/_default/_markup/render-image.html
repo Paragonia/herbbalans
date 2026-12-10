@@ -1,0 +1,9 @@
+{{- /* Photos in Markdown text (![description](photo.jpg)): photos in the post's folder are made lighter and get their
+       size, so the page doesn't shift while they load */ -}}
+{{- with .Page.Resources.Get .Destination -}}
+  {{- with .Resize "1200x webp q80" -}}
+    <img src="{{ .RelPermalink }}" alt="{{ $.Text }}" width="{{ .Width }}" height="{{ .Height }}" loading="lazy" class="post-photo">
+  {{- end -}}
+{{- else -}}
+  <img src="{{ .Destination | safeURL }}" alt="{{ .Text }}" loading="lazy" class="post-photo">
+{{- end -}}

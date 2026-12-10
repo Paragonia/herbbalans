@@ -1,0 +1,4 @@
+{{- /* A post's date, with the template's calendar icon */ -}}
+<p class="post-date">
+    <i class="fa-regular fa-calendar me-2" aria-hidden="true"></i><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+</p>
