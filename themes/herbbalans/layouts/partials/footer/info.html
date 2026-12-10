@@ -4,20 +4,15 @@
 <div class="bg-darker w-100 site-footer" id="contact">
     <div class="width-base">
         <div class="container px-0 footer-padding">
-            {{- /* The logo with the social media beside it. No contact buttons here: the Contact column below lists the same
-                   channels, and the call to action is in the header, the menu bar and on the pages */}}
-            <div class="d-flex flex-wrap align-items-center gap-4">
-                <a href="{{ "/" | relURL }}">
-                    {{ with resources.Get "images/logo-light-horizontal.png" }}
-                    {{ with .Resize "400x webp" }}
-                    <img src="{{ .RelPermalink }}" alt="HerbBalans logo" width="{{ div .Width 2 }}" height="{{ div .Height 2 }}" class="footer-logo" />
-                    {{ end }}
-                    {{ end }}
-                </a>
-                <div class="d-flex gap-2">
-                    {{ partial "social-links.html" (dict "class" "bg-grey") }}
-                </div>
-            </div>
+            {{- /* No contact buttons here: the Contact column below lists the same channels, and the call to action is in the
+                   header, the menu bar and on the pages */}}
+            <a href="{{ "/" | relURL }}" class="d-inline-block">
+                {{ with resources.Get "images/logo-light-horizontal.png" }}
+                {{ with .Resize "400x webp" }}
+                <img src="{{ .RelPermalink }}" alt="HerbBalans logo" width="{{ div .Width 2 }}" height="{{ div .Height 2 }}" class="footer-logo" />
+                {{ end }}
+                {{ end }}
+            </a>
             <div class="row mt-4 pt-lg-2">
                 <div class="col-12 col-lg-4">
                     <h3 class="text-subtitle c-white mb-3">{{ $contact.openingtime.title }}</h3>
@@ -29,6 +24,10 @@
                             </div>
                         {{ end }}
                     {{ end }}
+                    <h3 class="text-subtitle c-white mb-3 mt-4">Volg mij</h3>
+                    <div class="d-flex gap-2">
+                        {{ partial "social-links.html" (dict "class" "bg-grey") }}
+                    </div>
                 </div>
                 <div class="col-12 col-lg-1"></div>
                 <div class="col-12 col-lg-3">
