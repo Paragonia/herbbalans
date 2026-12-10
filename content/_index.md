@@ -48,6 +48,6 @@ contact:
   openingtime:
     title: "Openingstijden"
     items:
-        item1: "Maandag t/m vrijdag, op afspraak"
+        item1: "Maandag t/m donderdag 9:00 - 19:00"
 ---
 
