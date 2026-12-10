@@ -57,12 +57,12 @@ in an agent's private memory.
 - Improve photos at build time with Hugo image filters in `overrides.css` (for example `images.Sigmoid` against haze,
   `images.Saturation` and `images.ColorBalance` for warmth); never edit the
   originals in `assets/images/`.
-- On dark backgrounds use the honey-cream logo `logo-light.png` and cream text (`--color-cream`, `.c-cream`).
-  The header is the same on every page: the small `logo-light-horizontal.png` (the same shapes, scale beside the text)
+- On dark backgrounds use cream text (`--color-cream`, `.c-cream`).
+  The header is the same on every page: the honey-cream `logo-light-horizontal.png` (the scale beside the text)
   at the start of the menu row, also in the compact menu bar and in the footer.
 - The footer has no contact buttons: its Contact column lists the same channels, and the call to action is already in
   the header, the compact bar and on the pages. Keep it compact.
-  The green `logo.png` is for light backgrounds. Use a soft warm glow, not a hard black shadow.
+  Use a soft warm glow, not a hard black shadow.
 - Spacing and type suit an older audience: body text stays at least 16px (mostly 18px) and is never made smaller to
   save space; space is saved in headings and padding instead. Section headings (`.title-about`) are 44px (30px on a
   phone) with line height 1.2, item headings (`.text-subtitle`) 24px (20px on a phone), and a heading is 2rem above
