@@ -5,8 +5,9 @@
 <article>
 {{ partial "leefstijl/aanpak.html" . }}
 {{ partial "leefstijl/klachten.html" . }}
-{{ partial "tarieven.html" . }}
+{{- /* Experiences before the rates: the reader has read someone's story before seeing the prices */}}
 {{ partial "leefstijl/ervaringen.html" . }}
+{{ partial "tarieven.html" . }}
 </article>
 
 {{ end }}
