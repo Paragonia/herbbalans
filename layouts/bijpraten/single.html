@@ -10,6 +10,8 @@
             {{ end }}
             {{ .Content }}
 
+            {{ partial "bijpraten/share.html" . }}
+
             {{- /* Links to the older and newer post */}}
             {{ $posts := .CurrentSection.Pages.ByDate }}
             {{ $older := false }}{{ $newer := false }}

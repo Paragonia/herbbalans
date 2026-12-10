@@ -103,8 +103,11 @@ in an agent's private memory.
   (`[permalinks.page]` in `hugo.toml`). Front matter: `title`, `date`, `description`, optional `summary`, and `image` +
   `imageAlt` for the main photo, which the overview card, the top of the post and link previews use. Photos are numbered
   in the order they appear (`1.jpg` is the main photo), not the camera's `IMG_…` names. Photos in the text are plain
-  Markdown images; `_markup/render-image.html` resizes them. Only used photos are published (`publishResources: false`). The overview (`layouts/bijpraten/list.html`) lists every post, newest first; tags and
-  pagination can follow when there are more posts.
+  Markdown images; `_markup/render-image.html` resizes them. Only used photos are published (`publishResources: false`).
+  Below each post, `partials/bijpraten/share.html` offers sharing via WhatsApp, Facebook and LinkedIn as plain links,
+  never the platforms' own scripts (they track visitors and would need a cookie banner). Instagram cannot share a web
+  page, so "Link kopiëren" takes its place; it needs JavaScript and stays hidden without it. The overview
+  (`layouts/bijpraten/list.html`) lists every post, newest first; tags and pagination can follow when there are more posts.
 - Service pages show their rates with the shared `partials/tarieven.html`, from `tarieven` in their front matter (`items`
   with title, description, price and an optional WhatsApp `button` text; optional `info` lines with an icon). Each rate
   is a tile showing its part of the one poppy photo (`rates.jpg`); `custom.scss` lays out 1 to 4 rates and shifts the

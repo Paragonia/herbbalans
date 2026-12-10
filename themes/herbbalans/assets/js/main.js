@@ -215,3 +215,26 @@ document.addEventListener("DOMContentLoaded", () => {
     bar.inert = !show;
   }).observe(headerMenu);
 });
+
+// Share buttons on a post: "Link kopiëren" copies the post's address. Shown only when the browser can copy.
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".btn-share-copy").forEach((button) => {
+    if (!navigator.clipboard) return;
+    button.hidden = false;
+    const label = button.querySelector("span");
+    const status = button.closest(".post-share").querySelector('[role="status"]');
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.url);
+        label.textContent = "Link gekopieerd";
+        status.textContent = "De link naar dit bericht is gekopieerd.";
+        setTimeout(() => {
+          label.textContent = "Link kopiëren";
+          status.textContent = "";
+        }, 3000);
+      } catch {
+        status.textContent = "Kopiëren lukte niet. Kopieer de link uit de adresbalk.";
+      }
+    });
+  });
+});
