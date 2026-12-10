@@ -9,13 +9,17 @@ overMij:
   title: "Meester Herborist en orthomoleculair adviseur"
   link: "Meer over mij"
 
-# The services, each with a card; add massage here once its page exists
+# The services, each with a card
 aanbod:
   title: "Waarmee ik je kan helpen"
   items:
     - page: "/leefstijl"
       image: "images/choose.jpg"
       link: "Naar leefstijlcoaching"
+    - page: "/massage"
+      image: "images/ceo.jpg"
+      enhance: true
+      link: "Naar ontspanningsmassage"
 
 contact:
   title: "Contact"

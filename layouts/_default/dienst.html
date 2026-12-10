@@ -1,0 +1,17 @@
+{{ define "main" }}
+{{- /* A service page: the shared banner, an introduction from the page's text, and the rates */}}
+{{ partial "page-banner.html" (dict "page" .) }}
+
+<article>
+    <section class="bg-subtle w-100">
+        {{- /* No bottom padding: the rates follow on the same background */}}
+        <div class="width-base pb-0">
+            <div class="container page-content">
+                {{ .Content }}
+            </div>
+        </div>
+    </section>
+    {{ partial "tarieven.html" . }}
+</article>
+
+{{ end }}

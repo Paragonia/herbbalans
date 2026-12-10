@@ -18,11 +18,15 @@ disableKinds = ["taxonomy", "term", "rss"]
 [permalinks.page]
   bijpraten = "/bijpraten/:slug/"
 
-# Main menu: the site's main areas. Massage and Blog get weights 20 and 30 once those pages exist.
+# Main menu: the site's main areas
 [[menus.main]]
   name = "Leefstijlcoaching"
   url = "/leefstijl/"
   weight = 10
+[[menus.main]]
+  name = "Massage"
+  url = "/massage/"
+  weight = 20
 [[menus.main]]
   name = "Even bijpraten"
   url = "/bijpraten/"

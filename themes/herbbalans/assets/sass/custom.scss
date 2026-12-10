@@ -512,6 +512,10 @@ footer .text-silver a {
     > :first-child {
         margin-top: 0;
     }
+
+    > :last-child {
+        margin-bottom: 0;
+    }
 }
 
 @media (max-width: 767.98px) {

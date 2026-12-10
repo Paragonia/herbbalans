@@ -10,7 +10,9 @@
                     <div class="col fade-in">
                         <div class="service-card h-100">
                             {{ with resources.Get $item.image }}
-                                {{ with .Fill "960x600 webp" }}
+                                {{- /* enhance: true clears the haze from a dull photo: deeper darks, brighter highlights, a little warmer */}}
+                                {{ $photo := cond (default false $item.enhance) (.Filter (images.Sigmoid 0.5 8) (images.Saturation 30) (images.ColorBalance 8 3 -6)) . }}
+                                {{ with $photo.Fill "960x600 webp" }}
                                     <img src="{{ .RelPermalink }}" alt="" width="480" height="300" class="service-card-image" />
                                 {{ end }}
                             {{ end }}

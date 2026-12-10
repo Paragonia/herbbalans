@@ -4,7 +4,7 @@ photo, and optional practical information below them.
 
 tarieven:
   items:
-    - title, description, price, and optionally button (text for a WhatsApp button, such as "Plan je kennismaking")
+    - title, optional description, price, and optionally button (text for a WhatsApp button, such as "Plan je kennismaking")
   info:
     - icon (a Font Awesome solid icon, such as "fa-location-dot") and text
 */ -}}
@@ -20,7 +20,7 @@ tarieven:
           <div class="card-body bg-semi-white">
             <div>
               <h3 class="text-subtitle heading-plain c-semi-black mb-3">{{ .title }}</h3>
-              <p class="text-grey">{{ .description }}</p>
+              {{ with .description }}<p class="text-grey">{{ . }}</p>{{ end }}
             </div>
             <div class="d-flex flex-wrap gap-3 justify-content-between align-items-center border-top pt-3">
               <div class="lato c-semi-black fs-18">{{ .price }}</div>
