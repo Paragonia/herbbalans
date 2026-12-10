@@ -1026,3 +1026,33 @@ footer .text-silver a {
     text-align: center;
     color: var(--color-main);
 }
+
+// The link to the other language: in the top bar on large screens, below the contact buttons in the phone menu
+// In the top bar: the same icon and text sizes as the contact links beside it
+.language-link {
+    padding-left: 1rem;
+    border-left: 1px solid rgba(255, 255, 255, .4);
+
+    i {
+        font-size: 16px;
+    }
+
+    span {
+        font-size: 13px;
+    }
+}
+
+.language-link-menu {
+    display: inline-block;
+    margin-top: 1.25rem;
+    color: var(--color-main-dark);
+    font-family: 'Lato';
+    font-size: 16px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+// The booking section on the English page: the buttons follow the text
+.page-content .contact-buttons {
+    margin-top: 1.5rem;
+}

@@ -1,0 +1,28 @@
+{{ define "main" }}
+{{- /* The English overview: what HerbBalans offers in English, the rates and how to book */}}
+{{ partial "page-banner.html" (dict "page" .) }}
+
+<article>
+    <section class="bg-subtle w-100">
+        {{- /* No bottom padding: the rates follow on the same background */}}
+        <div class="width-base pb-0">
+            <div class="container page-content">
+                {{ .Content }}
+            </div>
+        </div>
+    </section>
+    {{ partial "tarieven.html" . }}
+    {{ with .Params.booking }}
+    <section class="bg-semi-white w-100">
+        <div class="width-base">
+            <div class="container page-content">
+                <h2>{{ .title }}</h2>
+                {{ .text | markdownify }}
+                {{ partial "contact-buttons.html" (dict "variant" "dark" "lang" "en") }}
+            </div>
+        </div>
+    </section>
+    {{ end }}
+</article>
+
+{{ end }}

@@ -4,7 +4,7 @@ It lies over the page, so showing it never moves the content. main.js shows it a
 reach (inert) while hidden.
 */ -}}
 {{ $links := partial "contact-links.html" . }}
-<div class="sticky-nav" id="stickyNav" inert>
+<div class="sticky-nav" id="stickyNav" inert{{ if .Params.pageLang }} lang="nl"{{ end }}>
     <nav class="navbar navbar-expand-lg navbar-dark lato site-nav" aria-label="Menubalk">
         <div class="container-lg flex-nowrap">
             <a class="sticky-nav-logo" href="{{ "/" | relURL }}">

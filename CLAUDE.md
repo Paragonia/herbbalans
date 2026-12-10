@@ -119,6 +119,16 @@ in an agent's private memory.
   with title, description, price and an optional WhatsApp `button` text; optional `info` lines with an icon). Each rate
   is a tile showing its part of the one poppy photo (`rates.jpg`); `custom.scss` lays out 1 to 4 rates and shifts the
   photo per tile so it lines up across the gaps.
+- The site is Dutch, with one English page: `/en/` (`content/en.md`, `layouts/_default/english.html`), an overview of
+  what HerbBalans offers in English, written by hand rather than machine-translated (health texts need exact wording,
+  and a second version of every page and weekly post would be too much to maintain). Its `pageLang: en` makes the page
+  `lang="en"` while the shared header and footer stay Dutch (`lang="nl"`), gives the contact buttons English labels
+  and messages, and links the home page and `/en/` with `hreflang`. `partials/header/language-link.html` links to the
+  other language in the top bar and the phone menu. Browsers offer to translate the Dutch pages themselves.
+- **Only massage is offered in English, not lifestyle coaching.** Consultations are about the details (symptoms, food,
+  sleep, supplements), where small nuances matter and both sides must understand each other completely, so they are
+  in Dutch only; a massage needs little conversation. The English page says so. Rates and approach are the same for
+  English-speaking clients; keep the rates on `/en/` in step with `content/massage.md`.
 - The `klachten` and `proces` pages are only content for the lifestyle coaching page: a `cascade` in `hugo.toml`
   stops Hugo from publishing them as separate pages, and taxonomies and RSS are disabled. Select such pages with an
   exact match (`where .Site.RegularPages "Section" "klachten"`), never with `"in"`: that also matches top-level pages.

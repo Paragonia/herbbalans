@@ -22,6 +22,7 @@
             <i class="fa-brands fa-whatsapp me-2 fs-16" aria-hidden="true"></i
             ><span class="fs-13">WhatsApp</span>
         </a>
+        {{ partial "header/language-link.html" (dict "page" . "class" "language-link") }}
     </div>
 </div>
 <nav class="navbar navbar-expand-lg navbar-dark lato site-nav" aria-label="Hoofdmenu">
@@ -71,6 +72,7 @@
                 <div class="d-lg-none mt-4">
                     <p class="philosopher fs-18 mb-3">Plan een gratis kennismaking</p>
                     {{ partial "contact-buttons.html" (dict "variant" "dark") }}
+                    {{ partial "header/language-link.html" (dict "page" . "class" "language-link-menu") }}
                 </div>
             </div>
         </div>

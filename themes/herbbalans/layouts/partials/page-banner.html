@@ -10,7 +10,7 @@ template's inner page style. No breadcrumb trail: the site is one level deep and
 {{ partial "header/sticky-nav.html" .page }}
 <div class="bg-hero page-banner">
     <div class="overlay-hero">
-        <header>{{ partial "header/navbar.html" .page }}</header>
+        <header{{ if .page.Params.pageLang }} lang="nl"{{ end }}>{{ partial "header/navbar.html" .page }}</header>
         <div class="container-lg text-center c-white page-banner-title">
             <h1 class="philosopher banner-title mb-0">{{ $title }}</h1>
             {{ with .subtitle }}<p class="page-banner-subtitle">{{ . }}</p>{{ end }}

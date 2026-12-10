@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="{{ site.Language.Locale }}" dir="{{ or site.Language.Direction `ltr` }}">
+{{- /* Dutch, except a page with pageLang in its front matter (the English page); its header and footer stay Dutch */}}
+<html lang="{{ .Params.pageLang | default site.Language.Locale }}" dir="{{ or site.Language.Direction `ltr` }}">
 <head>
   {{ partial "head.html" . }}
 </head>
@@ -7,7 +8,7 @@
   <main>
     {{ block "main" . }}{{ end }}
   </main>
-  <footer>
+  <footer{{ if .Params.pageLang }} lang="nl"{{ end }}>
     {{ partial "footer/footer.html" . }}
   </footer>
 </body>

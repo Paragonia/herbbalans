@@ -2,7 +2,9 @@
 Buttons to plan a free introduction via WhatsApp, phone or email.
 
 @context {string} variant "light" on dark backgrounds, "dark" on light backgrounds.
+@context {string} lang Optional: "en" for English labels and messages.
 */ -}}
+{{- $en := eq .lang "en" }}
 {{- $links := partial "contact-links.html" . }}
 {{- $outline := cond (eq .variant "dark") "btn-outline-dark" "btn-outline-light" }}
 <div class="contact-buttons d-flex flex-wrap gap-2">
@@ -10,9 +12,9 @@ Buttons to plan a free introduction via WhatsApp, phone or email.
         <i class="fa-brands fa-whatsapp me-2" aria-hidden="true"></i>WhatsApp
     </a>
     <a href="{{ $links.tel }}" class="{{ $outline }}">
-        <i class="fa-solid fa-phone me-2" aria-hidden="true"></i>Bellen
+        <i class="fa-solid fa-phone me-2" aria-hidden="true"></i>{{ cond $en "Call" "Bellen" }}
     </a>
     <a href="{{ $links.mail }}" class="{{ $outline }}">
-        <i class="fa-regular fa-envelope me-2" aria-hidden="true"></i>Mailen
+        <i class="fa-regular fa-envelope me-2" aria-hidden="true"></i>{{ cond $en "Email" "Mailen" }}
     </a>
 </div>

@@ -20,6 +20,14 @@
     {{ with .Resize (printf "%dx%d png" 180 180) }}<link rel="apple-touch-icon" sizes="180x180" href="{{ .RelPermalink }}">{{ end }}
 {{ end }}
 
+{{- /* The home page and the English page are each other's version in the other language */}}
+{{- if or .IsHome (eq .Params.pageLang "en") }}
+{{- with site.GetPage "/en" }}
+<link rel="alternate" hreflang="nl" href="{{ site.Home.Permalink }}">
+<link rel="alternate" hreflang="en" href="{{ .Permalink }}">
+<link rel="alternate" hreflang="x-default" href="{{ site.Home.Permalink }}">
+{{- end }}
+{{- end }}
 {{- /* Shown when a page is shared on WhatsApp, Facebook or LinkedIn. JPG, because not every platform shows WebP */}}
 {{- /* Posts are articles, with their date; other pages are the website */}}
 {{- if and (eq .Section "bijpraten") .IsPage }}
@@ -28,7 +36,7 @@
 {{- else }}
 <meta property="og:type" content="website">
 {{- end }}
-<meta property="og:locale" content="nl_NL">
+<meta property="og:locale" content="{{ if eq .Params.pageLang "en" }}en_GB{{ else }}nl_NL{{ end }}">
 <meta property="og:site_name" content="{{ site.Title }}">
 <meta property="og:title" content="{{ $title }}">
 <meta property="og:description" content="{{ $description }}">

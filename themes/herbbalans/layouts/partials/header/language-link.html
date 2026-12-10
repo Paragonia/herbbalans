@@ -1,0 +1,12 @@
+{{- /*
+A link to the other language: "English" on Dutch pages, "Nederlands" on the English page. Only the overview of what
+HerbBalans offers in English exists in English (/en/); the rest of the site is Dutch.
+
+@context {page} page The current page.
+@context {string} class Classes for the link.
+*/ -}}
+{{- if eq .page.Params.pageLang "en" }}
+<a href="{{ "/" | relURL }}" lang="nl" hreflang="nl" class="{{ .class }}"><i class="fa-solid fa-globe me-2" aria-hidden="true"></i><span>Nederlands</span></a>
+{{- else }}
+<a href="{{ "en/" | relURL }}" lang="en" hreflang="en" class="{{ .class }}"><i class="fa-solid fa-globe me-2" aria-hidden="true"></i><span>English</span></a>
+{{- end }}
