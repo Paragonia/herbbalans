@@ -23,17 +23,18 @@ title: "De eerste vlierbloesem"
 date: 2026-12-10
 description: "One sentence for Google and link previews."
 summary: "Optional: the text on the overview. Without it, the start of the post is used."
-image: "IMG_1234.jpg"
+image: "1.jpg"
 imageAlt: "What the main photo shows"
 ---
 
 The text of the post.
 
-![What this photo shows](IMG_5678.jpg)
+![What this photo shows](2.jpg)
 ```
 
-The main photo (`image`) is shown on the overview and at the top of the post. Photos can be added at full size: Hugo
-makes them lighter. A post with a date in the future is only published from that date, once the site is built again.
+Name the photos by number in the order they appear, starting with the main photo as `1.jpg`, instead of the camera's
+name such as `IMG_1234.jpg`. The main photo (`image`) is shown on the overview and at the top of the post. Photos can be
+added at full size: Hugo makes them lighter. A post with a date in the future is only published from that date, once the site is built again.
 
 ## Running locally
 

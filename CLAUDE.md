@@ -96,9 +96,9 @@ in an agent's private memory.
 - "Even bijpraten" (`/bijpraten/`) is the weekly personal post from Monika. Each post is a page bundle in
   `content/bijpraten/<date>-<title>/` with `index.md` and its photos; it gets the address `/bijpraten/<title>/`
   (`[permalinks.page]` in `hugo.toml`). Front matter: `title`, `date`, `description`, optional `summary`, and `image` +
-  `imageAlt` for the main photo, which the overview card, the top of the post and link previews use. Photos in the text
-  are plain Markdown images; `_markup/render-image.html` resizes them. Only used photos are published
-  (`publishResources: false`). The overview (`layouts/bijpraten/list.html`) lists every post, newest first; tags and
+  `imageAlt` for the main photo, which the overview card, the top of the post and link previews use. Photos are numbered
+  in the order they appear (`1.jpg` is the main photo), not the camera's `IMG_…` names. Photos in the text are plain
+  Markdown images; `_markup/render-image.html` resizes them. Only used photos are published (`publishResources: false`). The overview (`layouts/bijpraten/list.html`) lists every post, newest first; tags and
   pagination can follow when there are more posts.
 - Service pages show their rates with the shared `partials/tarieven.html`, from `tarieven` in their front matter (`items`
   with title, description, price and an optional WhatsApp `button` text; optional `info` lines with an icon). Each rate
