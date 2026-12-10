@@ -167,6 +167,12 @@ in an agent's private memory.
 
 ## Content
 
+- **Privacy statement** (`content/privacy.md`, `/privacy/`): no cookies, analytics or forms, so no cookie banner; the
+  statement says so. It is a draft (`draft: true`) until Monika has checked it and the `[datum]` is filled in; only
+  then remove `draft`. The footer links to it only once it is published. Client files (questionnaire and notes, on
+  paper, in a locked cabinet) are kept 20 years: the WGBO's period for medical files, which the NVPA also requires of
+  therapists; whether the WGBO applies to a herbalist is not settled, and 20 years is the safe choice. Contact details
+  are kept 2 years. Update the statement and its date when a way of working changes (a new app, a form, a bookkeeper).
 - **Reviews** are the `ervaringen` list in `content/leefstijl.md` (text, name, optional photo, stars); a new review is
   a new item there, two cards side by side.
 - **Klachten** (`content/klachten/`): `title` and `summary` show in the block on the lifestyle coaching page, ordered by `weight`;

@@ -54,6 +54,10 @@
                             <p class="text-silver"><a href="{{ $links.tel }}"><i class="fa-solid fa-phone me-2 fs-16" aria-hidden="true"></i>{{ $contact.phone }}</a></p>
                             <p class="text-silver"><a href="{{ $links.whatsapp }}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp me-2 fs-16" aria-hidden="true"></i>WhatsApp</a></p>
                             <p class="text-silver"><i class="fa-solid fa-building me-2 fs-16" aria-hidden="true"></i>KVK {{ $contact.kvk }}</p>
+                            {{- /* Only once the privacy statement is published (not a draft) */}}
+                            {{ with site.GetPage "/privacy" }}
+                            <p class="text-silver"><a href="{{ .RelPermalink }}"><i class="fa-solid fa-shield-halved me-2 fs-16" aria-hidden="true"></i>{{ .Title }}</a></p>
+                            {{ end }}
                         </div>
                     </div>
                 </div>
