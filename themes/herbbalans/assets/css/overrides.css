@@ -15,7 +15,7 @@
 {{ end }}
 
 {{ with resources.Get "images/rates.jpg" }}
-  {{ with .Resize "1600x webp q80" }}
+  {{ with .Resize (printf "%dx webp q80" (math.Min .Width 1600 | int)) }}
     .rates-grid {
       --rates-photo: url('{{ .RelPermalink }}');
     }
