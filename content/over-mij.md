@@ -14,7 +14,7 @@ Hoi, ik ben Monika Bartok, Meester Herborist en orthomoleculair adviseur. In mij
 
 ## Mijn aanpak
 
-Ik ga samen met jou op zoek naar de oorzaak van je klachten. Het belangrijkste is terug naar de basis: terug naar de natuur, terug naar jezelf. Zo werken we aan je eigen balans, op een manier die bij jou past en die je volhoudt.
+Als [gezondheidsadviseur](/gezondheidsadvies/) ga ik samen met jou op zoek naar de oorzaak van je klachten. Het belangrijkste is terug naar de basis: terug naar de natuur, terug naar jezelf. Zo werken we aan je eigen balans, op een manier die bij jou past en die je volhoudt.
 
 ## Opleiding en ervaring
 
