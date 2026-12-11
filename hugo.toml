@@ -5,7 +5,7 @@ theme = "herbbalans"
 # Dates in front matter without a time zone are Dutch time, so posts dated ahead appear at the right moment
 timeZone = "Europe/Amsterdam"
 
-# The klachten and proces pages are only content for /leefstijl/: don't publish them as separate pages
+# The klachten and proces pages are only content for /gezondheidsadvies/: don't publish them as separate pages
 disableKinds = ["taxonomy", "term", "rss"]
 
 [[cascade]]
@@ -20,8 +20,8 @@ disableKinds = ["taxonomy", "term", "rss"]
 
 # Main menu: the site's main areas
 [[menus.main]]
-  name = "Leefstijlcoaching"
-  url = "/leefstijl/"
+  name = "Gezondheidsadvies"
+  url = "/gezondheidsadvies/"
   weight = 10
 [[menus.main]]
   name = "Massage"

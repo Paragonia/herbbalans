@@ -13,8 +13,8 @@ overMij:
 aanbod:
   title: "Waarmee ik je kan helpen"
   items:
-    - page: "/leefstijl"
-      link: "Naar leefstijlcoaching"
+    - page: "/gezondheidsadvies"
+      link: "Naar gezondheidsadvies"
     - page: "/massage"
       link: "Naar ontspanningsmassage"
 

@@ -39,9 +39,9 @@ In our busy lives, we rarely truly stand still. Tension and a busy mind often se
 
 During the massage, you become aware of your body again. Your breathing slows down, your muscles relax and your mind calms. That relaxation is an important part of a healthy lifestyle: besides food, exercise and sleep, your body also needs moments of rest to stay in balance.
 
-## Lifestyle coaching is in Dutch only
+## Health advice is in Dutch only
 
-My lifestyle coaching, with nutrition and herbs, is only available in Dutch. These consultations are all about the details: your symptoms, what you eat, how you sleep and which supplements you take. Small nuances matter, and I want to be sure we understand each other completely. That is why I offer these consultations in Dutch only.
+My health advice, with nutrition and herbs, is only available in Dutch. These consultations are all about the details: your symptoms, what you eat, how you sleep and which supplements you take. Small nuances matter, and I want to be sure we understand each other completely. That is why I offer these consultations in Dutch only.
 
 ## Even bijpraten
 

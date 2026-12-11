@@ -1,6 +1,6 @@
 # HerbBalans website
 
-Hugo site for HerbBalans, a lifestyle coaching and herbalist practice. Content is in Dutch.
+Hugo site for HerbBalans, a health advice (gezondheidsadvies) and herbalist practice. Content is in Dutch.
 Pushing to `main` deploys straight to https://herbbalans.nl via GitHub Pages (`.github/workflows/hugo.yaml`).
 
 This file holds the decisions and lessons learned for this project. Every agent working on the site
@@ -98,8 +98,8 @@ in an agent's private memory.
 
 ## Structure and accessibility
 
-- Main areas are pages: lifestyle coaching at `/leefstijl/` (`content/leefstijl.md`, with its sections' texts in the front
-  matter and `layouts/_default/leefstijl.html`), massage at `/massage/` (`content/massage.md` with `layout: dienst`: an
+- Main areas are pages: health advice at `/gezondheidsadvies/` (`content/gezondheidsadvies.md`, with its sections' texts in the
+  front matter and `layouts/_default/gezondheidsadvies.html`), massage at `/massage/` (`content/massage.md` with `layout: dienst`: an
   introduction from the page text, then the rates), "Even bijpraten" and `/over-mij/`. Contact details stay in the home page's front matter.
 - The home page is a short welcome (`layouts/index.html`, `layouts/partials/home/`) in the same order as the menu: what
   Monika offers first, then her latest post, and only then who she is. Below the hero: a card per service (`aanbod.items`
@@ -122,7 +122,7 @@ in an agent's private memory.
   (`layouts/bijpraten/list.html`) lists every post, newest first; tags and pagination can follow when there are more posts.
 - Service pages show their rates with the shared `partials/tarieven.html`, from `tarieven` in their front matter (`items`
   with title, description, price and an optional WhatsApp `button` text; optional `info` lines with an icon). Each rate
-  is a tile showing its part of one photo, chosen per page (`photo` and `photoHeart`: the poppy for lifestyle coaching,
+  is a tile showing its part of one photo, chosen per page (`photo` and `photoHeart`: the poppy for health advice,
   the mallow for massage and the English page); `custom.scss` lays out 1 to 4 rates and shifts the
   photo per tile so it lines up across the gaps.
 - The site is Dutch, with one English page: `/en/` (`content/en.md`, `layouts/_default/english.html`), an overview of
@@ -131,11 +131,11 @@ in an agent's private memory.
   `lang="en"` while the shared header and footer stay Dutch (`lang="nl"`), gives the contact buttons English labels
   and messages, and links the home page and `/en/` with `hreflang`. `partials/header/language-link.html` links to the
   other language in the top bar and the phone menu. Browsers offer to translate the Dutch pages themselves.
-- **Only massage is offered in English, not lifestyle coaching.** Consultations are about the details (symptoms, food,
+- **Only massage is offered in English, not health advice.** Consultations are about the details (symptoms, food,
   sleep, supplements), where small nuances matter and both sides must understand each other completely, so they are
   in Dutch only; a massage needs little conversation. The English page says so. Rates and approach are the same for
   English-speaking clients; keep the rates on `/en/` in step with `content/massage.md`.
-- The `klachten` and `proces` pages are only content for the lifestyle coaching page: a `cascade` in `hugo.toml`
+- The `klachten` and `proces` pages are only content for the health advice page: a `cascade` in `hugo.toml`
   stops Hugo from publishing them as separate pages, and taxonomies and RSS are disabled. Select such pages with an
   exact match (`where .Site.RegularPages "Section" "klachten"`), never with `"in"`: that also matches top-level pages.
 - One menu on every page: the main menu (`[[menus.main]]` in `hugo.toml`, `partials/header/menu-links.html`) lists
@@ -161,7 +161,7 @@ in an agent's private memory.
 - Pages other than the home page use `partials/page-banner.html` (the template's inner page banner: header and title;
   no breadcrumb, since the site is one level deep and the menu marks the current page) and put their content in `.page-content`, a readable text column. `layouts/404.html` uses the same layout;
   GitHub Pages shows it for every unknown address, so all its links and assets must use root-relative URLs.
-- The lifestyle coaching page is one `<article>` with a `<section>` per block, section titles as `<h2>` and item titles as
+- The health advice page is one `<article>` with a `<section>` per block, section titles as `<h2>` and item titles as
   `<h3>`, so Safari Reader, search engines and screen readers see the whole page. Headings that replace the
   template's `div`/`span` titles use `.heading-plain` to keep the original layout.
 - Keep the page free of axe-core violations. Small green text uses `--color-main-dark` (the template green fails contrast on cream),
@@ -177,11 +177,14 @@ in an agent's private memory.
   paper, in a locked cabinet) are kept 20 years: the WGBO's period for medical files, which the NVPA also requires of
   therapists; whether the WGBO applies to a herbalist is not settled, and 20 years is the safe choice. Contact details
   are kept 2 years. Update the statement and its date when a way of working changes (a new app, a form, a bookkeeper).
-- **Reviews** are the `ervaringen` list in `content/leefstijl.md` (text, name, optional photo, stars); a new review is
+- **Reviews** are the `ervaringen` list in `content/gezondheidsadvies.md` (text, name, optional photo, stars); a new review is
   a new item there, two cards side by side.
-- **Klachten** (`content/klachten/`): `title` and `summary` show in the block on the lifestyle coaching page, ordered by `weight`;
+- **Klachten** (`content/klachten/`): `title` and `summary` show in the block on the health advice page, ordered by `weight`;
   only the first 6 are shown, each with a fixed icon. Body text below the front matter makes the block
   clickable: it unfolds into a panel below its row without changing the size of other blocks.
+- Monika is a *gezondheidsadviseur* and her service is *gezondheidsadvies* (health advice in English), never
+  "leefstijlcoach" or "leefstijlcoaching": she does not call herself a lifestyle coach. The plain word "leefstijl"
+  (lifestyle) is fine where it means exactly that, such as "een gezonde leefstijl".
 - Monika's title is "Meester Herborist en orthomoleculair adviseur" everywhere ("Meester Herborist" is an important
   distinction). The practice is for everyone: write "mensen", not "vrouwen", except where a text is specifically
   about women (such as endometriosis).
