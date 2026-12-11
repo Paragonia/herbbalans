@@ -172,8 +172,7 @@ in an agent's private memory.
 ## Content
 
 - **Privacy statement** (`content/privacy.md`, `/privacy/`): no cookies, analytics or forms, so no cookie banner; the
-  statement says so. It is a draft (`draft: true`) until Monika has checked it and the `[datum]` is filled in; only
-  then remove `draft`. The footer links to it only once it is published. Client files (questionnaire and notes, on
+  statement says so. Monika checked it and it was published on 11 December 2026; the footer links to it. Client files (questionnaire and notes, on
   paper, in a locked cabinet) are kept 20 years: the WGBO's period for medical files, which the NVPA also requires of
   therapists; whether the WGBO applies to a herbalist is not settled, and 20 years is the safe choice. Contact details
   are kept 2 years. Update the statement and its date when a way of working changes (a new app, a form, a bookkeeper).

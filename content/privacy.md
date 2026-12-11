@@ -1,9 +1,6 @@
 ---
 title: "Privacyverklaring"
 description: "Hoe HerbBalans omgaat met je gegevens: welke gegevens ik bewaar, waarom, hoe lang, en wat je rechten zijn."
-# A draft until Monika has checked it and the [datum] at the bottom is filled in: Hugo leaves drafts out of the live
-# site, and the footer only links to this page once it is published. Preview it locally with `hugo server -D`.
-draft: true
 ---
 
 Als je bij HerbBalans komt, vertel je me vaak persoonlijke dingen, ook over je gezondheid. Je moet erop kunnen vertrouwen dat ik daar zorgvuldig mee omga. Hier lees je welke gegevens ik bewaar, waarom, en wat je rechten zijn.
@@ -49,4 +46,4 @@ Je mag altijd vragen welke gegevens ik van je heb, en je mag vragen om ze te lat
 
 Ben je niet tevreden over hoe ik met je gegevens omga? Laat het me weten, dan zoeken we samen een oplossing. Je kunt ook een klacht indienen bij de [Autoriteit Persoonsgegevens](https://autoriteitpersoonsgegevens.nl/).
 
-*Laatst bijgewerkt: [datum]*
+*Laatst bijgewerkt: 11 december 2026*
