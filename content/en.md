@@ -5,9 +5,8 @@ description: "Relaxation massage in English in Twisk, North Holland, by Monika B
 layout: english
 url: /en/
 pageLang: en
-image: "images/ceo.jpg"
-imageAlt: "Orange and yellow helenium in bloom, with a bee"
-imageEnhance: true
+image: "images/massage-room.jpg"
+imageAlt: "The massage room: a wooden room with a massage table with yellow towels, warm lamps and windows looking out on greenery"
 
 tarieven:
   title: "Rates"
