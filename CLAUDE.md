@@ -122,7 +122,8 @@ in an agent's private memory.
   (`layouts/bijpraten/list.html`) lists every post, newest first; tags and pagination can follow when there are more posts.
 - Service pages show their rates with the shared `partials/tarieven.html`, from `tarieven` in their front matter (`items`
   with title, description, price and an optional WhatsApp `button` text; optional `info` lines with an icon). Each rate
-  is a tile showing its part of the one mallow photo (`rates.jpg`); `custom.scss` lays out 1 to 4 rates and shifts the
+  is a tile showing its part of one photo, chosen per page (`photo` and `photoHeart`: the poppy for lifestyle coaching,
+  the mallow for massage and the English page); `custom.scss` lays out 1 to 4 rates and shifts the
   photo per tile so it lines up across the gaps.
 - The site is Dutch, with one English page: `/en/` (`content/en.md`, `layouts/_default/english.html`), an overview of
   what HerbBalans offers in English, written by hand rather than machine-translated (health texts need exact wording,

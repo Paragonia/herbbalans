@@ -9,6 +9,8 @@ imageAlt: "Bloeiend zonnekruid in oranje en geel, met een bij"
 imageEnhance: true
 
 tarieven:
+  photo: "images/rates-mallow.jpg"
+  photoHeart: 0.405
   items:
     - title: "30 minuten"
       price: "€ 35"

@@ -29,6 +29,8 @@ ervaringen:
       text: "Monika heeft op basis van mijn klachten een aantal wijzigingen in mijn dieet voorgesteld. Na een aantal weken voelde ik me energieker en had ik aanzienlijk minder last van mijn allergieën. Monika is betrokken en gaat professioneel te werk."
 
 tarieven:
+  photo: "images/rates-poppy.jpg"
+  photoHeart: 0.58968
   items:
     - title: "Kennismaking"
       description: "Korte kennismaking van ongeveer 15 minuten, waarin ik mijn aanpak toelicht."

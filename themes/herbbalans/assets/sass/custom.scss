@@ -706,7 +706,9 @@ footer .text-silver a {
     }
 }
 
-// Rates: a tile per rate, each showing its own part of one mallow photo (rates.jpg), so together they read as one picture.
+// Rates: a tile per rate, each showing its own part of one photo, so together they read as one picture. The page chooses
+// the photo; tarieven.html passes it with its proportions (--photo-ratio, width / height) and the height of the flower's
+// heart (--photo-heart, as a fraction of the photo's height).
 // The photo is scaled to the whole grid and every tile shifts it by its column and row, so the parts line up across
 // the gaps. The grid's class says how many rates there are; the columns and rows follow from that.
 // On a phone only the cards show, as in the template.
@@ -736,12 +738,16 @@ footer .text-silver a {
         --rows: 1;
         --tile-width: calc((100cqw - (var(--cols) - 1) * var(--tile-gap)) / var(--cols));
         --grid-height: calc(var(--rows) * var(--tile-height) + (var(--rows) - 1) * var(--tile-gap));
-        // The photo (1200 x 1600) covers the whole grid: as wide as the grid, or wider if the grid is tall
-        --photo-width: max(100cqw, calc(var(--grid-height) * .75));
-        // The heart of the mallow, at 41% of the photo's height, sits in the middle of the grid, as far as the photo
-        // reaches without leaving a gap at the top or bottom
+        // The photo covers the whole grid: as wide as the grid, or wider if the grid is tall
+        --photo-width: max(100cqw, calc(var(--grid-height) * var(--photo-ratio)));
+        // The flower's heart sits in the middle of the grid, as far as the photo reaches without leaving a gap at the
+        // top or bottom
         --photo-left: calc((100cqw - var(--photo-width)) / 2);
-        --photo-top: clamp(calc(var(--grid-height) - var(--photo-width) * 4 / 3), calc(var(--grid-height) / 2 - var(--photo-width) * .54), 0px);
+        --photo-top: clamp(
+            calc(var(--grid-height) - var(--photo-width) / var(--photo-ratio)),
+            calc(var(--grid-height) / 2 - var(--photo-width) * var(--photo-heart) / var(--photo-ratio)),
+            0px
+        );
         grid-template-columns: repeat(var(--cols), 1fr);
         gap: var(--tile-gap);
     }

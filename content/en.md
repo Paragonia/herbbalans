@@ -11,6 +11,8 @@ imageEnhance: true
 
 tarieven:
   title: "Rates"
+  photo: "images/rates-mallow.jpg"
+  photoHeart: 0.405
   items:
     - title: "30 minutes"
       price: "€ 35"

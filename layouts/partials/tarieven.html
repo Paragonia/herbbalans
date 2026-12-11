@@ -1,8 +1,10 @@
 {{- /*
-The rates of a service page, from tarieven in its front matter: a tile per rate, each a window onto the same mallow
+The rates of a service page, from tarieven in its front matter: a tile per rate, each a window onto the same
 photo, and optional practical information below them.
 
 tarieven:
+  photo: the photo behind the tiles, in assets/ (such as "images/rates-poppy.jpg")
+  photoHeart: how far down the flower's heart is, as a fraction of the photo's height (such as 0.59); the tiles centre on it
   items:
     - title, optional description, price, and optionally button (text for a WhatsApp button, such as "Plan je kennismaking")
   info:
@@ -10,10 +12,19 @@ tarieven:
 */ -}}
 {{ with .Params.tarieven }}
 {{ $links := partial "contact-links.html" . }}
+{{ $photo := "" }}
+{{ $heart := .photoHeart | default 0.5 }}
+{{ with .photo }}{{ with resources.Get . }}
+  {{- /* The proportions of the original: the resized copy's are rounded */}}
+  {{ $ratio := div (float .Width) .Height }}
+  {{ with .Resize (printf "%dx webp q80" (math.Min .Width 1600 | int)) }}
+    {{ $photo = printf "--rates-photo: url('%s'); --photo-ratio: %.4f; --photo-heart: %v" .RelPermalink $ratio $heart }}
+  {{ end }}
+{{ end }}{{ end }}
 <section id="tarieven" class="bg-subtle w-100">
   <div class="width-base">
     <h2 class="title-about heading-plain c-semi-black mb-heading fade-in">{{ .title | default "Tarieven" }}</h2>
-    <div class="rates-grid rates-grid--{{ len .items }}">
+    <div class="rates-grid rates-grid--{{ len .items }}"{{ with $photo }} style="{{ . | safeCSS }}"{{ end }}>
       {{ range .items }}
       <div class="rate-tile fade-in">
         <div class="custom-card">
