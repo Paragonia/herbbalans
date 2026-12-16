@@ -4,10 +4,12 @@ Used on the overview and on the home page; level is the heading level of the tit
 */ -}}
 {{ $level := .level | default 2 }}
 {{ with .page }}
+{{- /* imageAnchor: which part of the photo stays when it is cropped (Top, Bottom, Left, …); without it, Hugo picks */}}
+{{- $anchor := .Params.imageAnchor | default "" }}
 <section class="post-card fade-in">
     <a href="{{ .RelPermalink }}" class="post-card-image" tabindex="-1" aria-hidden="true">
         {{ with .Resources.Get .Params.image }}
-            {{ with .Fill "800x600 webp q80" }}
+            {{ with .Fill (trim (printf "800x600 webp q80 %s" $anchor) " ") }}
                 <img src="{{ .RelPermalink }}" alt="" width="400" height="300" loading="lazy" />
             {{ end }}
         {{ end }}

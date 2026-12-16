@@ -47,7 +47,7 @@
 <meta name="twitter:title" content="{{ $title }}">
 <meta name="twitter:description" content="{{ $description }}">
 {{- $share := resources.Get "images/logo-og.png" }}
-{{- with partial "page-image.html" . }}{{ $share = .Fill "1200x630 jpg q85" }}{{ end }}
+{{- with partial "page-image.html" . }}{{ $share = .Fill (trim (printf "1200x630 jpg q85 %s" ($.Params.imageAnchor | default "")) " ") }}{{ end }}
 {{ with $share }}
     {{ with .Process "jpg q85" }}
     <meta property="og:image" content="{{ .Permalink }}">

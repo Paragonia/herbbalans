@@ -4,8 +4,8 @@ date: 2026-12-17
 description: "Wat zijn vezels, waarom zijn ze goed voor je darmen en hoeveel heb je per dag nodig? Met overzichten van de vezels in brood, groente, fruit en meer."
 summary: "Vezels zijn voeding voor je darmbacteriën en zorgen voor een goede stoelgang. Maar wat zijn het precies, hoeveel heb je per dag nodig en waar zitten ze in?"
 image: "1.jpg"
-imageAlt: "Een houten kist vol kleurrijk fruit en groente: bananen, wortels, sinaasappels, een avocado, kiwi's, appels, een drakenvrucht, een mango en een mandje met tomaatjes en limoenen"
-imageCredit: "Foto: PattayaPatrol, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:DFC_2197_A_colorful_assortment_of_fresh_fruits_and_vegetables_-_apples_mango_dragon_fruit_kiwis_limes_bananas_and_more_-_arranged_on_a_wooden_crate.jpg)"
+imageAnchor: "Top"
+imageAlt: "Een romanesco op een houten snijplank, met een mesje ernaast"
 ---
 
 ## Wat zijn vezels?

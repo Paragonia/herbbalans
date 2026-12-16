@@ -109,7 +109,8 @@ in an agent's private memory.
 - "Even bijpraten" (`/bijpraten/`) is the weekly personal post from Monika. Each post is a page bundle in
   `content/bijpraten/<date>-<title>/` with `index.md` and its photos; it gets the address `/bijpraten/<title>/`
   (`[permalinks.page]` in `hugo.toml`). Front matter: `title`, `date`, `description`, optional `summary`, and `image` +
-  `imageAlt` for the main photo, which the overview card, the top of the post and link previews use; a photo that isn't
+  `imageAlt` for the main photo, which the overview card, the top of the post and link previews use (the card and
+  previews crop it; an optional `imageAnchor` such as `Top` keeps that part, otherwise Hugo picks); a photo that isn't
   Monika's own needs `imageCredit` (maker and licence, shown below it). Photos are numbered in the order they appear
   (`1.jpg` is the main photo), not the camera's `IMG_…` names. Phone photos contain the GPS location of where they were taken (often
   Monika's home or garden) and the repository is public: strip all metadata before committing a photo (Hugo's resized
