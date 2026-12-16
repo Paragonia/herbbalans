@@ -906,6 +906,103 @@ footer .text-silver a {
     text-align: center;
 }
 
+// Expandable blocks in a post (Hugo's details shortcode): a card with a large title row to tap, and a chevron that
+// turns when it opens. Each block opens and closes on its own; the browser handles it, without JavaScript.
+.page-content details {
+    margin: 0 0 .75rem;
+    border: 1px solid rgba(var(--warm-shade), .15);
+    border-radius: 16px;
+    background: #fff;
+
+    > :not(summary) {
+        margin: 0 1.25rem 1.25rem;
+    }
+
+    + :not(details) {
+        margin-top: 2rem;
+    }
+}
+
+.page-content summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 56px;
+    padding: .75rem 1.25rem;
+    font-family: 'Lato';
+    font-size: 18px;
+    color: var(--color-darker);
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+        display: none;
+    }
+
+    &::after {
+        content: "";
+        flex: none;
+        width: 10px;
+        height: 10px;
+        margin-right: 4px;
+        border-right: 2px solid var(--color-main-dark);
+        border-bottom: 2px solid var(--color-main-dark);
+        transform: translateY(-3px) rotate(45deg);
+        transition: transform .2s ease;
+    }
+
+    &:hover {
+        color: var(--color-main-dark);
+    }
+
+    &:focus-visible {
+        outline: 3px solid var(--color-sun);
+        outline-offset: 2px;
+        border-radius: 16px;
+    }
+}
+
+.page-content details[open] > summary::after {
+    transform: translateY(2px) rotate(-135deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .page-content summary::after {
+        transition: none;
+    }
+}
+
+// Tables in a post: one row per line, light lines between the rows
+.page-content table {
+    width: calc(100% - 2.5rem);
+    border-collapse: collapse;
+    font-size: 18px;
+
+    th,
+    td {
+        padding: .5rem 0;
+        border-bottom: 1px solid rgba(var(--warm-shade), .12);
+        vertical-align: top;
+    }
+
+    th {
+        font-family: 'Lato';
+        font-weight: 700;
+        color: var(--color-darker);
+    }
+
+    td + td,
+    th + th {
+        padding-left: 1rem;
+        white-space: nowrap;
+    }
+
+    tr:last-child td {
+        border-bottom: 0;
+    }
+}
+
 // Share buttons below a post: an icon and the platform's name, large enough to tap easily
 .page-content .post-share {
     margin-top: 3rem;

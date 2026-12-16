@@ -33,6 +33,18 @@ The text of the post.
 ![What this photo shows](2.jpg)
 ```
 
+An overview that readers open when they want it, such as a table of products, can go anywhere in the text as an
+expandable block. Each block opens and closes on its own:
+
+```markdown
+{{< details summary="Brood, per snee" >}}
+| Brood | Vezels |
+| --- | --: |
+| Roggebrood | 3,7 g |
+| Wit brood | 0,8 g |
+{{< /details >}}
+```
+
 Name the photos by number in the order they appear, starting with the main photo as `1.jpg`, instead of the camera's
 name such as `IMG_1234.jpg`. The main photo (`image`) is shown on the overview and at the top of the post. Photos can be
 added at full size: Hugo makes them lighter. Phone photos record where they were taken: remove the location (on an iPhone: *Share →
@@ -74,8 +86,11 @@ inline styles, so a policy would need a hash that changes with every edit of tha
 
 Make sure Hugo is [installed](https://gohugo.io/installation/)
 
-- `hugo server -D --disableFastRender`
+- `hugo server -D -F --disableFastRender`
 - Open http://localhost:1313
+
+`-D` also shows drafts and `-F` (`--buildFuture`) also shows posts dated in the future, so you can check a post
+before its date. The live site leaves both out.
 
 ## Checking links
 

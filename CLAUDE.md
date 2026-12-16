@@ -116,6 +116,10 @@ in an agent's private memory.
   copies carry none, but the originals are in git). Photos are shown at most 1200px wide and never enlarged beyond
   their own size. Photos in the text are plain Markdown images;
   `_markup/render-image.html` resizes them. Only used photos are published (`publishResources: false`).
+  An overview that readers can open, such as a table, is Hugo's built-in `details` shortcode (`{{< details
+  summary="…" >}}` with Markdown inside), allowed anywhere in a post: a native `<details>`, so it works without
+  JavaScript and by keyboard, and each block opens on its own (don't give them a shared `name`, which would close
+  the others). Its look and that of tables in posts are in `custom.scss`.
   Below each post, `partials/bijpraten/share.html` offers sharing via WhatsApp, Facebook and LinkedIn as plain links,
   never the platforms' own scripts (they track visitors and would need a cookie banner). Instagram cannot share a web
   page, so "Link kopiëren" takes its place; it needs JavaScript and stays hidden without it. The overview
