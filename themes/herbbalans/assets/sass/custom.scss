@@ -900,6 +900,11 @@ footer .text-silver a {
     }
 }
 
+// A photo in the text with a credit below it
+.page-content .post-photo--credited {
+    margin-bottom: .5rem;
+}
+
 .page-content .post-photo-credit {
     font-size: 14px;
     color: var(--text-color-1);

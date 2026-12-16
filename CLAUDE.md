@@ -115,7 +115,8 @@ in an agent's private memory.
   Monika's home or garden) and the repository is public: strip all metadata before committing a photo (Hugo's resized
   copies carry none, but the originals are in git). Photos are shown at most 1200px wide and never enlarged beyond
   their own size. Photos in the text are plain Markdown images;
-  `_markup/render-image.html` resizes them. Only used photos are published (`publishResources: false`).
+  `_markup/render-image.html` resizes them, and a photo that isn't Monika's own gets its credit as the image title
+  (`![…](2.jpg "Foto: maker, [licence](…)")`), shown below it like `imageCredit`. Only used photos are published (`publishResources: false`).
   An overview that readers can open, such as a table, is Hugo's built-in `details` shortcode (`{{< details
   summary="…" >}}` with Markdown inside), allowed anywhere in a post: a native `<details>`, so it works without
   JavaScript and by keyboard, and each block opens on its own (don't give them a shared `name`, which would close

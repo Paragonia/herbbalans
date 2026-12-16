@@ -31,7 +31,12 @@ imageCredit: "Optional, for a photo that isn't your own: Foto: name, [licence](h
 The text of the post.
 
 ![What this photo shows](2.jpg)
+
+![A photo that isn't your own](3.jpg "Foto: name, [licence](https://…)")
 ```
+
+A photo in the text that isn't your own gets its credit as a title in quotes after the file name; it is shown below the
+photo.
 
 An overview that readers open when they want it, such as a table of products, can go anywhere in the text as an
 expandable block. Each block opens and closes on its own:

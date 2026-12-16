@@ -20,6 +20,8 @@ Onoplosbare vezels zorgen voor een goede stoelgang. Ze houden vocht vast, waardo
 
 Alleen plantaardige producten bevatten vezels: vooral volkorenproducten, groente, fruit, peulvruchten, aardappelen, zaden, pitten en noten.
 
+![Een houten kist vol kleurrijk fruit en groente: bananen, wortels, sinaasappels, een avocado, kiwi's, appels, een drakenvrucht, een mango en een mandje met tomaatjes en limoenen](2.jpg "Foto: PattayaPatrol, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:DFC_2197_A_colorful_assortment_of_fresh_fruits_and_vegetables_-_apples_mango_dragon_fruit_kiwis_limes_bananas_and_more_-_arranged_on_a_wooden_crate.jpg)")
+
 ## Hoeveel vezels heb je nodig?
 
 Een vrouw heeft gemiddeld 24 tot 27 gram vezels per dag nodig, een man 30 tot 34 gram.
