@@ -1,11 +1,19 @@
-// The template only loads Lato Regular, so browsers faked bold text from it, which barely shows at some sizes.
-// Lato Bold (the Latin set from Google Fonts, SIL Open Font License, see font/OFL-lato.txt) is only downloaded
-// on pages with bold text.
+// The template only loads Lato Regular, so browsers faked bold and italic text from it; bold barely showed at some
+// sizes. Lato Bold and Italic (the Latin set from Google Fonts, SIL Open Font License, see font/OFL-lato.txt) are
+// only downloaded on pages that use them.
 @font-face {
     font-family: 'Lato';
     src: url(/font/lato-bold.woff2) format('woff2');
     font-weight: bold;
     font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Lato';
+    src: url(/font/lato-italic.woff2) format('woff2');
+    font-weight: normal;
+    font-style: italic;
     font-display: swap;
 }
 

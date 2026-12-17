@@ -71,8 +71,8 @@ in an agent's private memory.
   its content (`.mb-heading`). Sections are 144px apart on large screens and 100px on smaller ones (`.width-base`).
   The template's own headings have `line-height: 1,2` with a comma, which browsers ignore; `custom.scss` overrides it.
 - Fonts are served from the site itself (`static/font/`), never from Google: Lato Regular from the template and
-  Lato Bold (the Latin set from Google Fonts, with its licence in `OFL-lato.txt`), declared in `custom.scss`.
-  Without Lato Bold, browsers faked bold text from the regular font, which barely showed at some sizes.
+  Lato Bold and Italic (the Latin set from Google Fonts, with its licence in `OFL-lato.txt`), declared in `custom.scss`.
+  Without them, browsers faked bold and italic text from the regular font, which barely showed at some sizes.
 - Resize images to the size they are shown at, for example a 160px avatar from a 480px crop, not the full-size original.
 
 ## Contact
@@ -122,7 +122,9 @@ in an agent's private memory.
   copies carry none, but the originals are in git). Photos are shown at most 1200px wide and never enlarged beyond
   their own size. Photos in the text are plain Markdown images;
   `_markup/render-image.html` resizes them, and a photo that isn't Monika's own gets its credit as the image title
-  (`![…](2.jpg "Foto: maker, [licence](…)")`), shown below it like `imageCredit`. Only used photos are published (`publishResources: false`).
+  (`![…](2.jpg "Foto: maker, [licence](…)")`), shown below it like `imageCredit`; the same title can be a caption.
+  The main photo's caption is `imageCaption`. Monika's own photos get no credit: the site is hers. Latin plant names
+  are in italics. Only used photos are published (`publishResources: false`).
   An overview that readers can open, such as a table, is Hugo's built-in `details` shortcode (`{{< details
   summary="…" >}}` with Markdown inside), allowed anywhere in a post: a native `<details>`, so it works without
   JavaScript and by keyboard, and each block opens on its own (don't give them a shared `name`, which would close

@@ -4,6 +4,7 @@ date: 2026-12-10
 description: "De aardpeer, of topinamboer: een makkelijke wintergroente met een nootachtige smaak, die ook nog goed is voor je darmen."
 summary: "De aardpeer, of topinamboer, is familie van de zonnebloem en een echte wintergroente. Ik oogst hem de hele winter door, steeds als ik hem nodig heb."
 image: "1.jpg"
+imageCaption: "Aardpeer (*Helianthus tuberosus*)"
 imageAlt: "Pas geoogste aardperen op de natte aarde in mijn tuin, met één knol in mijn hand"
 ---
 

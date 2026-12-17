@@ -25,6 +25,7 @@ description: "One sentence for Google and link previews."
 summary: "Optional: the text on the overview. Without it, the start of the post is used."
 image: "1.jpg"
 imageAlt: "What the main photo shows"
+imageCaption: "Optional: a title below the main photo, such as Aardpeer (*Helianthus tuberosus*)"
 imageAnchor: "Optional: Top, Bottom, Left or Right, the part of the main photo to keep when the overview crops it"
 imageCredit: "Optional, for a photo that isn't your own: Foto: name, [licence](https://…)"
 ---
@@ -36,8 +37,8 @@ The text of the post.
 ![A photo that isn't your own](3.jpg "Foto: name, [licence](https://…)")
 ```
 
-A photo in the text that isn't your own gets its credit as a title in quotes after the file name; it is shown below the
-photo.
+A photo in the text can get a title in quotes after the file name, shown below the photo: a caption, or for a photo
+that isn't your own, its credit. Use *italics* for Latin plant names, and single quotes inside the title.
 
 An overview that readers open when they want it, such as a table of products, can go anywhere in the text as an
 expandable block. Each block opens and closes on its own:

@@ -1,6 +1,6 @@
 {{- /* Photos in Markdown text (![description](photo.jpg)): photos in the post's folder are made lighter and get their
-       size, so the page doesn't shift while they load. A title (![description](photo.jpg "Foto: …")) is the credit of a
-       photo that isn't Monika's own, shown below it */ -}}
+       size, so the page doesn't shift while they load. A title (![description](photo.jpg "…")) is shown below it: a caption,
+       or the credit of a photo that isn't Monika's own ("Foto: …") */ -}}
 {{- with .Page.Resources.Get .Destination -}}
   {{- with .Resize (printf "%dx webp q80" (math.Min .Width 1200 | int)) -}}
     <img src="{{ .RelPermalink }}" alt="{{ $.Text }}" width="{{ .Width }}" height="{{ .Height }}" loading="lazy" class="post-photo{{ with $.Title }} post-photo--credited{{ end }}">

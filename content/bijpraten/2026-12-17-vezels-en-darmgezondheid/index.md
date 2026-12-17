@@ -5,6 +5,7 @@ description: "Wat zijn vezels, waarom zijn ze goed voor je darmen en hoeveel heb
 summary: "Vezels zijn voeding voor je darmbacteriën en zorgen voor een goede stoelgang. Maar wat zijn het precies, hoeveel heb je per dag nodig en waar zitten ze in?"
 image: "1.jpg"
 imageAnchor: "Top"
+imageCaption: "Romanesco (*Brassica oleracea*)"
 imageAlt: "Een romanesco op een houten snijplank, met een mesje ernaast"
 ---
 

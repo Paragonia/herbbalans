@@ -5,10 +5,14 @@
         <div class="container page-content">
             {{ with .Resources.Get .Params.image }}
                 {{ with .Resize (printf "%dx webp q80" (math.Min .Width 1200 | int)) }}
-                    {{- /* imageCredit: the maker and licence of a photo that isn't Monika's own */}}
-                    {{ with $.Params.imageCredit }}<figure class="post-main-figure">{{ end }}
+                    {{- /* imageCaption: a title shown below the photo; imageCredit: the maker and licence of a photo
+                           that isn't Monika's own, on a line of its own */}}
+                    {{ $caption := slice }}
+                    {{ with $.Params.imageCaption }}{{ $caption = $caption | append (. | markdownify) }}{{ end }}
+                    {{ with $.Params.imageCredit }}{{ $caption = $caption | append (. | markdownify) }}{{ end }}
+                    {{ with $caption }}<figure class="post-main-figure">{{ end }}
                     <img src="{{ .RelPermalink }}" alt="{{ $.Params.imageAlt }}" width="{{ .Width }}" height="{{ .Height }}" class="post-photo post-main-photo" />
-                    {{ with $.Params.imageCredit }}<figcaption class="post-photo-credit">{{ . | markdownify }}</figcaption></figure>{{ end }}
+                    {{ with $caption }}<figcaption class="post-photo-credit">{{ delimit . "<br>" | safeHTML }}</figcaption></figure>{{ end }}
                 {{ end }}
             {{ end }}
             {{ .Content }}
