@@ -1,3 +1,14 @@
+// The template only loads Lato Regular, so browsers faked bold text from it, which barely shows at some sizes.
+// Lato Bold (the Latin set from Google Fonts, SIL Open Font License, see font/OFL-lato.txt) is only downloaded
+// on pages with bold text.
+@font-face {
+    font-family: 'Lato';
+    src: url(/font/lato-bold.woff2) format('woff2');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
 .jumbotron {
     padding: 4rem 2rem;
     margin-bottom: 2rem;

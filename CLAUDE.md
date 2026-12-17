@@ -70,6 +70,9 @@ in an agent's private memory.
   phone) with line height 1.2, item headings (`.text-subtitle`) 24px (20px on a phone), and a heading is 2rem above
   its content (`.mb-heading`). Sections are 144px apart on large screens and 100px on smaller ones (`.width-base`).
   The template's own headings have `line-height: 1,2` with a comma, which browsers ignore; `custom.scss` overrides it.
+- Fonts are served from the site itself (`static/font/`), never from Google: Lato Regular from the template and
+  Lato Bold (the Latin set from Google Fonts, with its licence in `OFL-lato.txt`), declared in `custom.scss`.
+  Without Lato Bold, browsers faked bold text from the regular font, which barely showed at some sizes.
 - Resize images to the size they are shown at, for example a 160px avatar from a 480px crop, not the full-size original.
 
 ## Contact
