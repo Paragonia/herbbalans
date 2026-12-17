@@ -55,7 +55,7 @@ Name the photos by number in the order they appear, starting with the main photo
 name such as `IMG_1234.jpg`. The main photo (`image`) is shown on the overview and at the top of the post. Photos can be
 added at full size: Hugo makes them lighter. Phone photos record where they were taken: remove the location (on an iPhone: *Share →
 Options → Location* off) or ask Claude to strip it, because the original photos are public on GitHub. A post with a date in the future appears on that date: the site is
-built again every morning (6:00 in winter, 7:00 in summer).
+built again every night (around 1:15 in winter, 2:15 in summer) and every morning (6:00 in winter, 7:00 in summer).
 
 ## Cloudflare settings
 
