@@ -24,6 +24,9 @@ in an agent's private memory.
 
 - Hugo 0.172.0 in CI. Sass is compiled with **Dart Sass** (`css.Sass` with `transpiler: dartsass`); newer
   Hugo no longer includes LibSass. Locally you need `brew install sass/sass/sass`.
+- Dart Sass is pinned to 1.x (`DART_SASS_VERSION` in the workflow, from the official release). Dart Sass 2 removed the
+  global colour functions such as `red()` that Bootstrap 5.3 uses, and the unpinned snap broke every build from
+  December 2026 onward. Use a 1.x version locally as well.
 - Node.js 24 everywhere: `.nvmrc` for nvm locally, `engines` in `package.json`, and `actions/setup-node` in CI.
   Keep the GitHub actions on versions that run on Node 24.
 - Dates are Dutch time: `timeZone = "Europe/Amsterdam"` in `hugo.toml` and `TZ: Europe/Amsterdam` in the workflow.
