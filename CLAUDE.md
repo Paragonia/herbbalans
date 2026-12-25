@@ -173,7 +173,8 @@ in an agent's private memory.
   search engines and link previews (WhatsApp, Facebook, LinkedIn), with a canonical address per page.
   A page's `image` + `imageAlt` (a file in its own folder or in `assets/`) is its preview photo, and the home page's
   card for a service; `imageEnhance: true` clears the haze from a dull photo (`partials/page-image.html`). Pages without
-  one, such as the home page and the overview, show the logo. Posts are marked as articles with their date.
+  one, such as the home page and the overview, show `logo-og.png`: the home page's hero (header photo, warm shade, cream
+  logo and hero title) as a 1200x630 image. The title is part of the image, so remake it when the hero's title or photo changes. Posts are marked as articles with their date.
 - Pages other than the home page use `partials/page-banner.html` (the template's inner page banner: header and title;
   no breadcrumb, since the site is one level deep and the menu marks the current page) and put their content in `.page-content`, a readable text column. `layouts/404.html` uses the same layout;
   GitHub Pages shows it for every unknown address, so all its links and assets must use root-relative URLs.
