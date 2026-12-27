@@ -3,6 +3,8 @@ title: "Daglicht in de winter"
 date: 2026-12-31
 description: "Waarom elke dag even naar buiten in de winter? Over daglicht en je biologische klok, serotonine, melatonine, slaap en stemming."
 summary: "Juist in de donkerste maanden is het belangrijk om elke dag even naar buiten te gaan. Wat doet daglicht met je biologische klok, je slaap en je stemming?"
+image: "1.jpg"
+imageAlt: "Besneeuwd wandelpad langs een sloot in de polder, met de zon die door de wolken breekt"
 ---
 
 In de donkerste maand is het extra belangrijk om elke dag wat langer naar buiten te gaan. Ook als het bewolkt is, komt er genoeg daglicht door de wolken heen om van de voordelen te genieten.
