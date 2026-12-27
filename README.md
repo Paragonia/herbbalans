@@ -27,6 +27,7 @@ image: "1.jpg"
 imageAlt: "What the main photo shows"
 imageCaption: "Optional: a title below the main photo, such as Aardpeer (*Helianthus tuberosus*)"
 imageAnchor: "Optional: Top, Bottom, Left or Right, the part of the main photo to keep when the overview crops it"
+imageMaxWidth: 600 # Optional: shows the main photo narrower than the text (712 pixels wide)
 imageCredit: "Optional, for a photo that isn't your own: Foto: name, [licence](https://…)"
 ---
 

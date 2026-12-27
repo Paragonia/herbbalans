@@ -126,7 +126,7 @@ in an agent's private memory.
   their own size. Photos in the text are plain Markdown images;
   `_markup/render-image.html` resizes them, and a photo that isn't Monika's own gets its credit as the image title
   (`![…](2.jpg "Foto: maker, [licence](…)")`), shown below it like `imageCredit`; the same title can be a caption.
-  The main photo's caption is `imageCaption`. Monika's own photos get no credit: the site is hers. Latin plant names
+  The main photo's caption is `imageCaption`; `imageMaxWidth` (pixels) shows it narrower than the text column. Monika's own photos get no credit: the site is hers. Latin plant names
   are in italics. Only used photos are published (`publishResources: false`).
   An overview that readers can open, such as a table, is Hugo's built-in `details` shortcode (`{{< details
   summary="…" >}}` with Markdown inside), allowed anywhere in a post: a native `<details>`, so it works without

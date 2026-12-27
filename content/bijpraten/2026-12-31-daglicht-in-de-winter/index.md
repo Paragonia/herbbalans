@@ -6,6 +6,7 @@ summary: "Juist in de donkerste maanden is het belangrijk om elke dag even naar 
 image: "1.jpg"
 imageAlt: "Besneeuwd wandelpad langs een sloot in de polder, met de zon die door de wolken breekt"
 imageAnchor: "Top"
+imageMaxWidth: 600
 ---
 
 In de donkerste maand is het extra belangrijk om elke dag wat langer naar buiten te gaan. Ook als het bewolkt is, komt er genoeg daglicht door de wolken heen om van de voordelen te genieten.
