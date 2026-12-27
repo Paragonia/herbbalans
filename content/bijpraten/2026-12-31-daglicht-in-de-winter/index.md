@@ -1,5 +1,5 @@
 ---
-title: "Het belang van daglicht in de wintermaanden"
+title: "Daglicht in de winter"
 date: 2026-12-31
 description: "Waarom elke dag even naar buiten in de winter? Over daglicht en je biologische klok, serotonine, melatonine, slaap en stemming."
 summary: "Juist in de donkerste maanden is het belangrijk om elke dag even naar buiten te gaan. Wat doet daglicht met je biologische klok, je slaap en je stemming?"
